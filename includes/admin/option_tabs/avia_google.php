@@ -36,7 +36,7 @@ $avia_elements[] =	array(
 			'name'  => __( 'Google Measurement ID (Google Analytics Tracking Code)', 'avia_framework' ),
 			'desc'  => $desc,
 			'docu'	=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/google-analytics/#enable-google-analytics-from-the-theme-options'
+								'url'	=> ''
 							],
 			'id'    => 'analytics',
 			'type'	=> 'textarea',
@@ -67,7 +67,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Google Maps', 'avia_framework' ),
 			'desc'		=> __( 'Google Maps needs an API key for your site.', 'avia_framework' ) . "<br><a href='{$google_link}' target='_blank' rel='noopener noreferrer'>" . __( 'Register an API Key', 'avia_framework' ) . '</a>',
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/google-map/#how-to-register-a-google-maps-api-key'
+								'url'	=> ''
 							],
 			'id'		=> 'avia_gmaps_heading',
 			'type'		=> 'heading',
@@ -152,7 +152,7 @@ $avia_elements[] = array(
 			'name'          => __( 'Google ReCAPTCHA','avia_framework' ),
 			'desc'          => $recaptcha_desc,
 			'docu'			=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/contact-form/#activate-google-captcha'
+								'url'	=> ''
 							],
 			'id'            => 'avia_recaptcha',
 			'type'          => 'heading',
@@ -166,7 +166,7 @@ $avia_elements[] = array(
 			'desc'     => $recaptcha_v3,
 			'attention' => $recaptcha_v3_att,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/contact-form/#choosing-the-type-of-captcha'
+								'url'	=> ''
 							],
 			'id'       => 'avia_recaptcha_version',
 			'type'     => 'select',
@@ -265,7 +265,7 @@ if( current_theme_supports( 'avia_recaptcha_show_legal_information' ) )
 				'desc'     => $desc,
 				'attention' => $att1,
 				'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/contact-form/#display-default-google-captcha-badge'
+								'url'	=> ''
 							],
 				'id'       => 'avia_recaptcha_badge',
 				'type'     => 'select',
@@ -289,7 +289,7 @@ else
 				'name'		=> '',
 				'desc'		=> $desc,
 				'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/contact-form/#display-default-google-captcha-badge'
+								'url'	=> ''
 							],
 				'id'		=> 'avia_recaptcha_legal_description',
 				'type'		=> 'heading',
