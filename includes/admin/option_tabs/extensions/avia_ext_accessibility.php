@@ -22,7 +22,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/accessibility/#accessibility-conformance-level'
+								'url'	=> ''
 							],
 			'id'		=> 'accessibility_header',
 			'type'		=> 'heading',
