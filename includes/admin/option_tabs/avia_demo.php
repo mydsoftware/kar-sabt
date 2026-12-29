@@ -18,7 +18,7 @@ $avia_elements[] = array(
 						'desc'			=> __( 'Import a demo to see how its pages are built.', 'avia_framework' ),
 						'attention'		=> __( 'Importing replaces your theme settings and adds content. Use a fresh WordPress install if you can.', 'avia_framework' ),
 						'docu'			=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/import-demos/#how-to-import-a-theme-demo'
+												'url'	=> ''
 											],
 						'id'			=> 'demoimportdescription',
 						'std'			=> '',
