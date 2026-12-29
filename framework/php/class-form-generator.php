@@ -1505,14 +1505,6 @@ if( ! class_exists( 'avia_form', false ) )
 
 			foreach( $mail_array['To'] as $send_to_mail )
 			{
-				//if a demo email is mistakenly used change it to the admin url
-				{
-					if( ! defined( 'AV_TESTSERVER' ) )
-					{
-						$send_to_mail = get_option( 'admin_email' );
-					}
-				}
-
 				if( $use_wpmail )
 				{
 					wp_mail( $send_to_mail, $mail_array['Subject'], $mail_array['Message'], $header );
