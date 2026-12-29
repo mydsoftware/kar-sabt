@@ -182,7 +182,7 @@ if( ! class_exists( 'Avia_Import_Quote_Repair', false ) )
 
 			if( $this->totals['repaired'] > 0 )
 			{
-				$msg = __( 'Enfold repaired %1$s element settings in %2$s imported items whose quotes were encoded as &apos;. Each item is listed in the PHP error log, with what encoded them.', 'avia_framework' );
+				$msg = __( 'Kar-Sabt repaired %1$s element settings in %2$s imported items whose quotes were encoded as &apos;. Each item is listed in the PHP error log, with what encoded them.', 'avia_framework' );
 				echo '<p>' . esc_html( sprintf( $msg, number_format_i18n( $this->totals['repaired'] ), number_format_i18n( $this->totals['items'] ) ) ) . '</p>';
 			}
 
@@ -311,7 +311,7 @@ if( ! class_exists( 'Avia_Import_Quote_Repair', false ) )
 
 			if( ! empty( $report['refused'] ) )
 			{
-				$this->log( sprintf( 'Enfold import: left %d shortcodes quoted with &apos; unchanged in %s because they could not be repaired safely - the page will show an error until they are fixed by hand. First one: %s', count( $report['refused'] ), $item, substr( $report['refused'][0], 0, 300 ) ) );
+				$this->log( sprintf( 'Kar-Sabt import: left %d shortcodes quoted with &apos; unchanged in %s because they could not be repaired safely - the page will show an error until they are fixed by hand. First one: %s', count( $report['refused'] ), $item, substr( $report['refused'][0], 0, 300 ) ) );
 			}
 		}
 
@@ -328,10 +328,10 @@ if( ! class_exists( 'Avia_Import_Quote_Repair', false ) )
 		{
 			if( self::CAME_FROM_IMPORT === $came_from )
 			{
-				return 'Enfold import: repaired %1$d element settings in %2$s that the WordPress Importer had encoded as &apos; itself while rewriting urls. The export file is not at fault - untick "rewrite urls" on the import screen to avoid it, or import with WP-CLI, which never rewrites.';
+				return 'Kar-Sabt import: repaired %1$d element settings in %2$s that the WordPress Importer had encoded as &apos; itself while rewriting urls. The export file is not at fault - untick "rewrite urls" on the import screen to avoid it, or import with WP-CLI, which never rewrites.';
 			}
 
-			return 'Enfold import: repaired %1$d element settings in %2$s whose quotes had arrived encoded as &apos;. The export file, and the site it came from, still hold the broken version.';
+			return 'Kar-Sabt import: repaired %1$d element settings in %2$s whose quotes had arrived encoded as &apos;. The export file, and the site it came from, still hold the broken version.';
 		}
 
 		/**
