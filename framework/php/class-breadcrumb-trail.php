@@ -444,7 +444,6 @@ if( ! class_exists( 'avia_breadcrumb_trail', false ) )
 				{
 //					removed 4.7.2.1 as google will deprecate data-vocabulary
 //					https://meetanshi.com/blog/fix-data-vocabulary-org-schema-deprecated-error/
-//					https://github.com/KriesiMedia/wp-themes/issues/2650
 //
 //					if( is_ssl() )
 //					{
@@ -688,7 +687,6 @@ if( ! class_exists( 'avia_breadcrumb_trail', false ) )
 
 				/**
 				 * Allow to translate breadcrumb trail - fixes a problem with parent page for portfolio
-				 * https://kriesi.at/support/topic/parent-page-link-works-correct-but-translation-doesnt/
 				 *
 				 * @used_by				config-wpml\config.php						10
 				 * @since 4.5.1
