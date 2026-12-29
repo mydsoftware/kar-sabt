@@ -31,8 +31,8 @@ $avia_elements[] = array(
 			'blank' 		=> true,
 			'nodescription' => true,
 			'std'			=> array(
-									array( 'social_icon' => 'twitter', 'social_icon_link' => 'https://twitter.com/kriesi' ),
-									array( 'social_icon' => 'dribbble', 'social_icon_link' => 'https://dribbble.com/kriesi' ),
+									array( 'social_icon' => 'twitter', 'social_icon_link' => '' ),
+									array( 'social_icon' => 'dribbble', 'social_icon_link' => '' ),
 								),
 			'subelements' 	=> array(
 
