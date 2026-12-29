@@ -2,9 +2,8 @@
 /**
  * This file holds the class needed to create dynamic option pages and clone, create and remove option arrays from the option pages
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
