@@ -1,5 +1,5 @@
 <?php
-namespace enfold\styling;
+namespace karsabt\styling;
 /*
  * ATTENTION: Changes to this file will only be visible in your frontend after you have re-saved your Themes Styling Page
  * ==========
@@ -22,7 +22,7 @@ if( ! class_exists( __NAMESPACE__ . '\ResponsiveTypo', false ) )
 		 * Holds the instance of this class
 		 *
 		 * @since 4.8.8
-		 * @var \enfold\styling\ResponsiveTypo
+		 * @var \karsabt\styling\ResponsiveTypo
 		 */
 		static private $_instance = null;
 
@@ -61,7 +61,7 @@ if( ! class_exists( __NAMESPACE__ . '\ResponsiveTypo', false ) )
 		 * Return the instance of this class
 		 *
 		 * @since 4.8.8
-		 * @return \enfold\styling\ResponsiveTypo
+		 * @return \karsabt\styling\ResponsiveTypo
 		 */
 		static public function instance()
 		{
@@ -312,7 +312,7 @@ if( ! class_exists( __NAMESPACE__ . '\ResponsiveTypo', false ) )
 								break;
 						}
 
-						$css .= "--enfold-{$var_key}: {$typos[ $id ]};\n";
+						$css .= "--karsabt-{$var_key}: {$typos[ $id ]};\n";
 					}
 				}
 			}
@@ -378,7 +378,7 @@ if( ! class_exists( __NAMESPACE__ . '\ResponsiveTypo', false ) )
 	 * Returns the main instance of ResponsiveTypo to prevent the need to use globals
 	 *
 	 * @since 4.8.8
-	 * @return \enfold\styling\ResponsiveTypo
+	 * @return \karsabt\styling\ResponsiveTypo
 	 */
 	function Responsive_Typo()
 	{
