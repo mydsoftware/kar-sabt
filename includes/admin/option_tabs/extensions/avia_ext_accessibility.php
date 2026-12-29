@@ -13,7 +13,7 @@ $desc  = __( 'Make your site more accessible for people with disabilities.', 'av
 
 $att_resp = __( 'You are responsible for making your layout and content meet the rules that apply to your site. Not every theme feature supports every accessibility need.', 'avia_framework' );
 
-$att1  = '<strong>' . __( 'Enfold does not guarantee that your site meets accessibility laws.', 'avia_framework' ) . '</strong> ';
+$att1  = '<strong>' . __( 'Kar-Sabt does not guarantee that your site meets accessibility laws.', 'avia_framework' ) . '</strong> ';
 $att1 .= $att_resp;
 
 $avia_elements[] = array(
