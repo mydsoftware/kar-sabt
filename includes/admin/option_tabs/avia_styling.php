@@ -549,7 +549,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Heading Font', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/typography/#general-font-options'
+							'url'	=> ''
 						],
 			'id'		=> 'google_webfont',
 			'type'		=> 'select',
@@ -568,7 +568,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Font For Your Body Text', 'avia_framework' ),
 			'desc'		=> $desc . '<br/>',
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/typography/#general-font-options'
+							'url'	=> ''
 						],
 			'id'		=> 'default_font',
 			'type'		=> 'select',
@@ -609,7 +609,7 @@ $avia_elements[] = array(
 			'desc'			=> $desc,
 			'info'			=> $info,
 			'docu'			=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/typography/#advanced-typography-settings'
+								'url'	=> ''
 							],
 			'id'			=> 'styling_header_typo',
 			'type'			=> 'heading',
@@ -782,7 +782,7 @@ $avia_elements[] = array(
 $avia_elements[] = array(
 			'slug'	=> 'styling',
 			'name'	=> __( 'Quick CSS', 'avia_framework' ),
-			'desc'	=> sprintf( __( 'Add small CSS changes for your whole site. For larger changes, use a %s.', 'avia_framework' ), "<a target='_blank' href='https://kriesi.at/documentation/enfold/child-theme/' rel='noopener noreferrer'>" . __( 'child theme', 'avia_framework' ) . '</a>' ),
+			'desc'	=> sprintf( __( 'Add small CSS changes for your whole site. For larger changes, use a %s.', 'avia_framework' ), "<a target='_blank' href='' rel='noopener noreferrer'>" . __( 'child theme', 'avia_framework' ) . '</a>' ),
 			'id'	=> 'quick_css',
 			'type'	=> 'textarea',
 			'std'	=> ''
