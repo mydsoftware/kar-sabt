@@ -1282,7 +1282,7 @@ if( ! function_exists( 'avia_print_tracking_code' ) )
 						}
 					}
 
-					//	allow 3-rd party plugins to hook (see enfold\config-cookiebot\cookiebot.js)
+					//	allow 3-rd party plugins to hook (see karsabt\config-cookiebot\cookiebot.js)
 					if( window['wp'] && wp.hooks )
 					{
 						allow_continue = wp.hooks.applyFilters( 'aviaCookieConsent_allow_continue', allow_continue );
@@ -1389,7 +1389,7 @@ if( ! function_exists( 'avia_header_setting' ) )
 		/**
 		 * Select to display on pages which are not singular (e.g. shop page in WooCommerce)
 		 *
-		 * @used by					enfold\config-woocommerce\config.php							10
+		 * @used by					karsabt\config-woocommerce\config.php							10
 		 * @since 5.6
 		 * @param boolean $force_posts_layout_settings
 		 * @return boolean									return true to use
