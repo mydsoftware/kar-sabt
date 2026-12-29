@@ -24,7 +24,7 @@ $avia_elements[] = array(
 
 $turnstile_admin = 'https://dash.cloudflare.com/?to=/:account/turnstile';
 
-$turnstile_desc  = __( 'Protects Enfold contact forms from spam. You turn it on for each form in the Contact Form element.', 'avia_framework' ) . ' ';
+$turnstile_desc  = __( 'Protects Kar-Sabt contact forms from spam. You turn it on for each form in the Contact Form element.', 'avia_framework' ) . ' ';
 $turnstile_desc .= sprintf( __( 'You need <a href="%s" target="_blank" rel="noopener noreferrer">API keys</a> for your site.', 'avia_framework' ), $turnstile_admin );
 
 $avia_elements[] = array(
