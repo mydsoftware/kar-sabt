@@ -6,7 +6,7 @@ namespace enfoldLegacyFunctions;
  * All code placed here will be removed without any further notice -so do not rely on it
  *
  * @since 5.6.3
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
