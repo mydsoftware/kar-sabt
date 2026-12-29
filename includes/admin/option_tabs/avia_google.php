@@ -141,7 +141,7 @@ $avia_elements[] = array(
 
 $recaptcha_admin = 'https://www.google.com/recaptcha/admin';
 
-$recaptcha_desc  = __( 'Protects Enfold contact forms from spam. You turn it on for each form in the Contact Form element.', 'avia_framework' ) . ' ';
+$recaptcha_desc  = __( 'Protects Kar-Sabt contact forms from spam. You turn it on for each form in the Contact Form element.', 'avia_framework' ) . ' ';
 $recaptcha_desc .= sprintf( __( 'You need <a href="%s" target="_blank" rel="noopener noreferrer">API keys</a> for your site.', 'avia_framework' ), $recaptcha_admin );
 $recaptcha_v3 = __( 'Version 3 falls back to the Version 2 checkbox when it is unsure, so you need Version 2 keys too.', 'avia_framework' );
 $recaptcha_v3_att = __( 'Version 3 monitors visitor behaviour on every page and collects user data.', 'avia_framework' );
