@@ -32,7 +32,7 @@ $avia_elements[] = array(
 			'name'          => __( 'Cloudflare Turnstile', 'avia_framework' ),
 			'desc'          => $turnstile_desc,
 			'docu'			=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/contact-form/#activate-cloudflare-turnstile'
+								'url'	=> ''
 							],
 			'id'            => 'avia_turnstile',
 			'type'          => 'heading',
