@@ -12,6 +12,9 @@ if (!defined('ABSPATH')) {
 	exit;
 }    // Exit if accessed directly
 
+// Kar-Sabt manages its own distribution and update channel.
+add_theme_support( 'avia_manual_updates_only' );
+
 
 global $avia_config;
 
@@ -115,10 +118,6 @@ require_once('includes/classes/class-privacy-class.php'); 			// holds privacy ma
  * that wants to add options has to have registered its filter by now - the same reason
  * config-layerslider/config.php is included above. By admin_init it is far too late.
  */
-if( is_admin() )
-{
-	require_once('includes/admin/class-avia-news.php');					// "What's new" panel and install report - backend only
-}
 
 require_once 'framework/avia_framework.php';
 
