@@ -2,9 +2,8 @@
 /**
  * This file holds various helper functions that are needed by the frameworks FRONTEND
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author		MYD Software
+ * @copyright	Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -115,7 +114,6 @@ if( ! function_exists( 'avia_get_option' ) )
 				$pages[] = 'avia';
 
 				/**
-				 * @since 7.1.2 to fix  https://kriesi.at/support/topic/php-warning-trying-to-access-array-offset-on-value-of-type-null-in-function-set/
 				 */
 				if( isset( $avia->options ) && is_array( $avia->options ) )
 				{
@@ -712,11 +710,9 @@ if( ! function_exists( 'avia_logo' ) )
 					$resp_attr = Av_Responsive_Images()->html_attr_image_src( $logo, true );
 
 					/**
-					 * https://kriesi.at/support/topic/logo-srcset/
 					 *
 					 * Bug that WP removes scrset and sizes when width and/or height is defined
 					 * @since 4.8.3
-					 * @since 4.8.4 removed  (https://kriesi.at/support/topic/logo-srcset/#post-1309955)
 					 */
 					if( false !== strpos( $resp_attr, 'srcset' ) || false !== strpos( $resp_attr, 'sizes' ) )
 					{
@@ -1021,7 +1017,6 @@ if( ! function_exists( 'avia_html5_video_embed' ) )
 			if( ! empty( $autoplay ) )
 			{
 				/**
-				 * Add playsinline for IOS https://kriesi.at/support/topic/autoplay-on-ios/
 				 * Allow to modify if video is hidden on mobile (not done by default because of multiple mobile device selections)
 				 *
 				 * @since 4.8.8.1
@@ -1613,7 +1608,6 @@ if( ! function_exists( 'avia_extended_pagination_link' ) )
 		{
 			/**
 			 * @since 4.8.6.3 added false to fix problem with existing query parameters
-			 * https://kriesi.at/support/topic/pagination-not-working-on-avia_product_slider-in-search-php/
 			 */
 			$url = $method( 1, false );
 
@@ -2259,56 +2253,6 @@ if( ! function_exists( 'avia_clean_string' ) )
 }
 
 
-if( ! function_exists('kriesi_backlink' ) )
-{
-	/**
-	 *
-	 * @param boolean $frontpage_only
-	 * @param string|false $theme_name_passed
-	 * @return string
-	 */
-	function kriesi_backlink( $frontpage_only = false, $theme_name_passed = false )
-	{
-		$no = '';
-		$theme_string = '';
-		$theme_name = $theme_name_passed ? $theme_name_passed : THEMENAME;
-
-		$random_number = get_option( THEMENAMECLEAN . '_fixed_random' );
-
-		$check = $random_number % 3;
-
-		switch( $check )
-		{
-			case 0:
-				$theme_string = $theme_name . ' Theme by Kriesi';
-				break;
-			case 1:
-				$theme_string = $theme_name . ' WordPress Theme by Kriesi';
-				break;
-			case 2:
-			default:
-				$theme_string = 'powered by ' . $theme_name . ' WordPress Theme';
-				break;
-		}
-
-		if( ! empty( $frontpage_only ) && ! is_front_page() )
-		{
-			$no = "rel='nofollow'";
-		}
-
-		$link = " - <a {$no} href='https://kriesi.at'>{$theme_string}</a>";
-
-		/**
-		 * @param string $link
-		 * @return string
-		 */
-		$link = apply_filters( 'kriesi_backlink', $link );
-
-		return $link;
-	}
-}
-
-
 if( ! function_exists( 'avia_header_class_filter' ) )
 {
 	/**
@@ -2354,7 +2298,7 @@ if( ! function_exists( 'avia_enqueue_style_conditionally' ) )
 	 * params are the same as in enque style, only the condition is first: https://core.trac.wordpress.org/browser/tags/4.9/src/wp-includes/functions.wp-styles.php#L164
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param boolean $condition
 	 * @param string $handle
 	 * @param string $src
@@ -2389,7 +2333,7 @@ if( ! function_exists( 'avia_enqueue_script_conditionally' ) )
 	 * params are the same as in enque style, only the condition is first: https://core.trac.wordpress.org/browser/tags/4.9/src/wp-includes/functions.wp-scripts.php#L264
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param boolean $condition
 	 * @param string $handle
 	 * @param string $src
@@ -2422,7 +2366,7 @@ if( ! function_exists( 'avia_disable_query_migrate' ) )
 	 * Makes sure that jquery no longer depends on jquery migrate.
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param array $condition
 	 * @return array
 	 */
@@ -2453,7 +2397,7 @@ if( ! function_exists( 'avia_get_submenu_count' ) )
 	 * Counts the number of submenu items of a menu
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param array $location
 	 * @return int $count
 	 */
@@ -2494,7 +2438,7 @@ if( ! function_exists( 'avia_get_active_widget_count' ) )
 	 * Counts the number of active widget areas (widget areas that got a widget inside them are considered active)
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @return int $count
 	 */
 	function avia_get_active_widget_count()
@@ -2527,7 +2471,7 @@ if( ! function_exists( 'avia_get_theme_version' ) )
 	 * Helper function that returns the (parent) theme version number to be added to scipts and css links
 	 *
 	 * @since 4.3.2
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @param string $which			'parent' | 'current'
 	 * @return string
 	 */
@@ -2550,7 +2494,7 @@ if( ! function_exists( 'avia_get_theme_name' ) )
 	 * Helper function that returns the (parent) theme name
 	 *
 	 * @since 6.0
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @param string $which			'parent' | 'current'
 	 * @return string
 	 */
@@ -2577,7 +2521,7 @@ if( ! function_exists( 'handler_wp_targeted_link_rel' ) )
 	 *
 	 * @since 4.6.3
 	 * @deprecated since version 6.0.7
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @param string $rel				'noopener noreferrer'
 	 * @param string $link_html			space separated string of a attributes
 	 * @return string
@@ -2628,7 +2572,7 @@ if( ! function_exists( 'handler_wp_walker_nav_menu_start_el' ) )
 	 *
 	 * @since 4.6.3
 	 * @deprecated since version 6.0.7
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @param string $item_output			The menu item's starting HTML output.
 	 * @param WP_Post|mixed $item			Menu item data object.
 	 * @param int $depth					Depth of menu item. Used for padding.
@@ -2664,7 +2608,7 @@ if( ! function_exists( 'avia_targeted_link_rel' ) )
 	 * @deprecated since version 6.0.7
 	 * @uses wp_targeted_link_rel				@since 5.1.0
 	 * @uses handler_wp_targeted_link_rel		filter wp_targeted_link_rel
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @param string $text
 	 * @param true|string $exec_call		true | 'translate' | 'reverse'
 	 * @return string
