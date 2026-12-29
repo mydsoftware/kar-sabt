@@ -212,9 +212,6 @@ global $avia_config;
 			//copyright
 			$copyright = do_shortcode( avia_get_option( 'copyright', '&copy; ' . __( 'Copyright', 'avia_framework' ) . "  - <a href='" . home_url( '/' ) . "'>" . get_bloginfo('name') . '</a>' ) );
 
-			// you can filter and remove the backlink with an add_filter function
-			// from your themes (or child themes) functions.php file if you dont want to edit this file
-			// you can also just keep that link. I really do appreciate it ;)
 
 
 			if( $copyright && strpos( $copyright, '[nolink]' ) !== false )
