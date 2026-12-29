@@ -361,7 +361,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_combo_widget', false ) )
 		 * This widget needs tab.css and tab.js to work properly.
 		 *
 		 * @since 4.4.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $disabled
 		 * @return array
 		 */
@@ -385,7 +385,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_combo_widget', false ) )
 		 * (up to 4.4.2 this was function avia_get_post_list( $avia_new_query , $excerpt = false)
 		 *
 		 * @since 4.4.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $args
 		 * @param type $excerpt
 		 */
@@ -481,7 +481,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_combo_widget', false ) )
 		 * (up to 4.4.2 this was function avia_get_comment_list( $avia_new_query )
 		 *
 		 * @since 4.4.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $args
 		 */
 		static public function get_comment_list( array $args )
