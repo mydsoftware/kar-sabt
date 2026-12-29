@@ -1,10 +1,8 @@
 /**
  * This file holds the main javascript functions needed for the option pages. also holds the alert plugin to notify users
  *
- * @author		Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
