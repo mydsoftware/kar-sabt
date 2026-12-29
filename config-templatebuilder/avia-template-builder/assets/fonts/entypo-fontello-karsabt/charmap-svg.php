@@ -1,0 +1,13 @@
+<?php $chars_svg = array();
+$chars_svg['entypo-fontello-karsabt']['ue808'] = 'star';
+$chars_svg['entypo-fontello-karsabt']['ue809'] = 'star-empty';
+$chars_svg['entypo-fontello-karsabt']['ue824'] = 'lock';
+$chars_svg['entypo-fontello-karsabt']['ue825'] = 'lock-open';
+$chars_svg['entypo-fontello-karsabt']['ue832'] = 'forward';
+$chars_svg['entypo-fontello-karsabt']['ue83b'] = 'comment';
+$chars_svg['entypo-fontello-karsabt']['ue83c'] = 'chat';
+$chars_svg['entypo-fontello-karsabt']['ue869'] = 'resize-full';
+$chars_svg['entypo-fontello-karsabt']['ue87c'] = 'left-open-big';
+$chars_svg['entypo-fontello-karsabt']['ue87d'] = 'right-open-big';
+$chars_svg['entypo-fontello-karsabt']['ue897'] = 'play';
+$chars_svg['entypo-fontello-karsabt']['ue899'] = 'pause';

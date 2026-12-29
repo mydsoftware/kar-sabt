@@ -1,0 +1,13 @@
+<?php $chars = array();
+$chars['entypo-fontello-karsabt']['ue808'] = 'ue808';
+$chars['entypo-fontello-karsabt']['ue809'] = 'ue809';
+$chars['entypo-fontello-karsabt']['ue824'] = 'ue824';
+$chars['entypo-fontello-karsabt']['ue825'] = 'ue825';
+$chars['entypo-fontello-karsabt']['ue832'] = 'ue832';
+$chars['entypo-fontello-karsabt']['ue83b'] = 'ue83b';
+$chars['entypo-fontello-karsabt']['ue83c'] = 'ue83c';
+$chars['entypo-fontello-karsabt']['ue869'] = 'ue869';
+$chars['entypo-fontello-karsabt']['ue87c'] = 'ue87c';
+$chars['entypo-fontello-karsabt']['ue87d'] = 'ue87d';
+$chars['entypo-fontello-karsabt']['ue897'] = 'ue897';
+$chars['entypo-fontello-karsabt']['ue899'] = 'ue899';
