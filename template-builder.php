@@ -155,8 +155,6 @@
 	}
 
 /**
- * global fix for https://kriesi.at/support/topic/footer-disseapearing/#post-427764
- * @since 4.8.8 added is_string and is_array check https://kriesi.at/support/topic/error-public_html-sdwo-content-themes-enfold-template-builder-php-on-line-151/
  */
 if( is_array( $last_el ) && is_string( $last_el['tag'] ) && is_array( AviaBuilder::$full_el_no_section ) && in_array( $last_el['tag'], AviaBuilder::$full_el_no_section ) )
 {
