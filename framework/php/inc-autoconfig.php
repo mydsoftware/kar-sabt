@@ -357,5 +357,5 @@ if( defined( 'WP_CLI' ) && WP_CLI )
 
 if( ! defined( 'THEMENAMECLEAN' ) )
 {
-	define( 'THEMENAMECLEAN', avia_clean_string( $avia_base_data['Title'] ) );
+	define( 'THEMENAMECLEAN', 'karsabt' );
 }
