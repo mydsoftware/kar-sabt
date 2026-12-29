@@ -299,7 +299,7 @@ if( $headerS['header_topbar'] == true )
 		 *
 		 * We use the same structure as main menu to be able to use same logic in js to build burger menu
 		 *
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @since 4.5
 		 */
 		$out_alternate = '';
