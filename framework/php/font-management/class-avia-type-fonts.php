@@ -6,7 +6,7 @@
  * Content of this file must follow the structure of Google Fonts METADATA.pb
  * see https://github.com/google/fonts/tree/master/apache/roboto
  *
- * @author		Günter
+ * @author MYD Software
  * @since		4.3
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -1051,7 +1051,6 @@ if( ! class_exists( 'AviaTypeFonts', false ) )
 
 					/**
 					 * Fixes a problem with WMPL and blocked CrossOrigin Requests
-					 * https://kriesi.at/support/topic/cross-origin-request-blocked-fonts-not-loading-on-english-wpml/
 					 *
 					 * @since 4.8.8
 					 */
