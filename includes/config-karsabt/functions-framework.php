@@ -4,7 +4,7 @@
  * Moved from functions.php
  *
  * @since 7.0
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
@@ -177,8 +177,6 @@ if( ! function_exists( 'avia_force_clear_caches' ) )
 	 * Plugins are found in ..\includes\admin\option_tabs\avia_performance.php - not all plugins provide functions.
 	 * Results provided by ChatGTP.
 	 *
-	 * @link https://kriesi.at/support/topic/css-files-are-always-deleted/
-	 * @link solution inspired by marcsteiner1  https://kriesi.at/support/topic/css-files-are-always-deleted/#post-1491455
 	 * @since 7.1.4
 	 * @param array|false $options
 	 */
@@ -216,7 +214,6 @@ if( ! function_exists( 'avia_force_clear_caches' ) )
 		 * WP Super Cache: Clear Supercache + Standard-Cache, no message
 		 * 
 		 * @since 7.1.5		added check for 'get_blog_option' - causes fatal error when updating plugins
-		 *					https://kriesi.at/support/topic/fatal-error-when-updating-plugins-with-enfold-wp-super-cache/#post-1496617
 		 */
 		if( function_exists( 'wp_cache_clear_cache' ) && function_exists( 'get_blog_option' ) )
 		{
