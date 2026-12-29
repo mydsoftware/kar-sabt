@@ -36,7 +36,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/custom-element-templates/'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_element_templates_header',
 			'type'		=> 'heading',
@@ -48,7 +48,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Custom Elements Management', 'avia_framework' ),
 			'desc'		=> __( 'Who can create and edit custom elements.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/custom-element-templates/#overview-and-settings'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_element_templates',
 			'type'		=> 'select',
@@ -196,7 +196,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/custom-element-templates/#custom-post-type-screen'
+								'url'	=> ''
 							],
 			'id'		=> 'custom_el_cpt_screen',
 			'type'		=> 'select',
