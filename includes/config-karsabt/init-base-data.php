@@ -275,13 +275,13 @@ $avia_config['font_icons'] = apply_filters( 'avf_default_icons', array(
 	'sticky_closed'			=> array( 'font' => 'entypo-fontello', 'icon' => 'ue808\ue824' ),
 	'supersticky_closed'	=> array( 'font' => 'entypo-fontello', 'icon' => 'ue809\ue824' ),
 
-	'core__supersticky'			=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue808' ),
-	'core__sticky'				=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue809' ),
-	'core__one_voice'			=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue83b' ),
-	'core__multi_voice'			=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue83c' ),
-	'core__closed'				=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue824' ),
-	'core__sticky_closed'		=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue808\ue824' ),
-	'core__supersticky_closed'	=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue809\ue824' ),
+	'core__supersticky'			=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue808' ),
+	'core__sticky'				=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue809' ),
+	'core__one_voice'			=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue83b' ),
+	'core__multi_voice'			=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue83c' ),
+	'core__closed'				=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue824' ),
+	'core__sticky_closed'		=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue808\ue824' ),
+	'core__supersticky_closed'	=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue809\ue824' ),
 
 	'svg__supersticky'	=> array( 'font' => 'svg_entypo-fontello', 'icon' => 'star' ),
 	'svg__sticky'		=> array( 'font' => 'svg_entypo-fontello', 'icon' => 'star-empty' ),
@@ -300,10 +300,10 @@ $avia_config['font_icons'] = apply_filters( 'avf_default_icons', array(
 	'reload'		=> array( 'font' => 'entypo-fontello', 'icon' => 'ue891' ),
 	'mobile_menu'	=> array( 'font' => 'entypo-fontello', 'icon' => 'ue8a5' ),
 
-	'core__play' 		=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue897' ),
-	'core__pause'		=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue899' ),
-	'core__next_big'  	=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue87d' ),
-	'core__prev_big'  	=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue87c' ),
+	'core__play' 		=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue897' ),
+	'core__pause'		=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue899' ),
+	'core__next_big'  	=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue87d' ),
+	'core__prev_big'  	=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue87c' ),
 
 	'svg__play' 		=> array( 'font' => 'svg_entypo-fontello', 'icon' => 'play' ),
 	'svg__pause'		=> array( 'font' => 'svg_entypo-fontello', 'icon' => 'pause' ),
@@ -321,9 +321,9 @@ $avia_config['font_icons'] = apply_filters( 'avf_default_icons', array(
 	'ov_video'				=> array( 'font' => 'entypo-fontello', 'icon' => 'ue897' ),
 	'lightbox_link'			=> array( 'font' => 'entypo-fontello', 'icon' => 'ue869' ),
 
-	'core__ov_external'		=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue832' ),
-	'core__ov_image'		=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue869' ),
-	'core__ov_video'		=> array( 'font' => 'entypo-fontello-enfold', 'icon' => 'ue897' ),
+	'core__ov_external'		=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue832' ),
+	'core__ov_image'		=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue869' ),
+	'core__ov_video'		=> array( 'font' => 'entypo-fontello-karsabt', 'icon' => 'ue897' ),
 
 	'svg__ov_external'		=> array( 'font' => 'svg_entypo-fontello', 'icon' => 'forward' ),
 	'svg__ov_image'			=> array( 'font' => 'svg_entypo-fontello', 'icon' => 'resize-full' ),
