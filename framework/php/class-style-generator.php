@@ -872,7 +872,7 @@ if( ! class_exists( 'avia_style_generator', false ) )
 
 		/**
 		 * Minify CSS content
-		 * (copied from enfold\config-templatebuilder\avia-template-builder\php\class-asset-manager.php)
+		 * (copied from karsabt\config-templatebuilder\avia-template-builder\php\class-asset-manager.php)
 		 *
 		 * @since 5.3
 		 * @since 7.0							added $no_strip_on_debug
