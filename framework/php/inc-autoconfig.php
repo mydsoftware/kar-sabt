@@ -38,35 +38,6 @@ if( ! defined( 'AVIA_BASE_URL' ) )
 }
 
 
-/**
- * To fix a problem with Envato updater API 3.0 we add the Envato product ID to style.ccs - e.g.:
- * Envato ID: 4519990
- *
- * This allows us to support multiple themes in case we add new themes in future
- *
- * @since 4.5.3
- */
-if( ! function_exists( 'handler_avia_extra_theme_headers' ) )
-{
-	add_filter( 'extra_theme_headers', 'handler_avia_extra_theme_headers', 10, 1 );
-
-	/**
-	 *
-	 * @since 4.5.3
-	 * @param array $extra_headers
-	 * @return array
-	 */
-	function handler_avia_extra_theme_headers( array $extra_headers )
-	{
-		/**
-		 * WP Bug 5.0.2: uses array_combine and makes keys = values
-		 * This does not allow us to use a different key
-		 */
-		$extra_headers[] = 'Envato_ID';
-		return $extra_headers;
-	}
-}
-
 // get themedata version wp 3.4+
 if( function_exists( 'wp_get_theme' ) )
 {
