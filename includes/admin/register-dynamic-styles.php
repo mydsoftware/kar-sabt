@@ -249,8 +249,8 @@ if( ! function_exists( 'avia_prepare_dynamic_styles' ) )
 			/**
 			 * Add calculated colors. Make sure index is unique !!!!
 			 *
-			 * @used_by			enfold\config-events-calendar\event-mod-css-dynamic.php			10
-			 * @used_by			enfold\config-woocommerce\woocommerce-mod-css-dynamic.php		10
+			 * @used_by			karsabt\config-events-calendar\event-mod-css-dynamic.php			10
+			 * @used_by			karsabt\config-woocommerce\woocommerce-mod-css-dynamic.php		10
 			 * @not_used_by		Avia_WC_Block_Editor
 			 *
 			 * @since 5.7
