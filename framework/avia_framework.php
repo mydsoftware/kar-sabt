@@ -5,15 +5,13 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 /**
  * AVIA Framework
  *
- * A flexible Wordpress Framework, created by Kriesi
+ * A flexible WordPress framework maintained by MYD Software
  *
  * This file includes the superobject class and loads the parameters neccessary for the backend pages.
  * A new $avia superobject is then created that holds all data necessary for either front or backend, depending what page you are browsing
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
+ * @author		MYD Software
+ * @copyright	Copyright (c) MYD Software
  * @since		Version 1.0
  * @package 	AviaFramework
  * @version 	5.6
@@ -91,10 +89,8 @@ $avia_base_data = apply_filters( 'avia_filter_base_data', $avia_base_data );
  */
 
 /**
- * This fixes a problem with WP CLI
+ * Compatibility handling for WP-CLI execution
  *
- * https://kriesi.at/support/topic/enfold-produces-php-notices-in-wp-cli/
- * https://kriesi.at/support/topic/trying-to-get-property-of-non-object-5/#post-1164870
  */
 global $avia;
 
