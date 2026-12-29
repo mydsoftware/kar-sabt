@@ -1,6 +1,6 @@
 <?php
 /**
- * Comprehensive RTL support for Enfold theme.
+ * Comprehensive RTL support for karsabt theme.
  *
  * Fixes RTL when site language is RTL but admin user profile is LTR,
  * loads missing RTL stylesheets (grid, shortcodes, ALB builder), and
@@ -12,13 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'enfold_is_rtl' ) ) {
+if ( ! function_exists( 'karsabt_is_rtl' ) ) {
 	/**
 	 * Whether RTL styles should be loaded (site or user locale).
 	 *
 	 * @return bool
 	 */
-	function enfold_is_rtl() {
+	function karsabt_is_rtl() {
 		static $cached = null;
 
 		if ( null !== $cached ) {
@@ -33,7 +33,7 @@ if ( ! function_exists( 'enfold_is_rtl' ) ) {
 		/**
 		 * Allow forcing RTL from child theme / plugin.
 		 */
-		if ( true === apply_filters( 'enfold_force_rtl', false ) ) {
+		if ( true === apply_filters( 'karsabt_force_rtl', false ) ) {
 			$cached = true;
 			return true;
 		}
@@ -78,12 +78,12 @@ if ( ! function_exists( 'enfold_is_rtl' ) ) {
 	}
 }
 
-if ( ! function_exists( 'enfold_fix_rtl_locale' ) ) {
+if ( ! function_exists( 'karsabt_fix_rtl_locale' ) ) {
 	/**
 	 * Align WP locale text direction with site RTL language in admin.
 	 */
-	function enfold_fix_rtl_locale() {
-		if ( is_rtl() || ! enfold_is_rtl() ) {
+	function karsabt_fix_rtl_locale() {
+		if ( is_rtl() || ! karsabt_is_rtl() ) {
 			return;
 		}
 
@@ -94,18 +94,18 @@ if ( ! function_exists( 'enfold_fix_rtl_locale' ) ) {
 		}
 	}
 
-	add_action( 'init', 'enfold_fix_rtl_locale', 0 );
+	add_action( 'init', 'karsabt_fix_rtl_locale', 0 );
 }
 
-if ( ! function_exists( 'enfold_force_admin_html_rtl' ) ) {
+if ( ! function_exists( 'karsabt_force_admin_html_rtl' ) ) {
 	/**
 	 * Set dir="rtl" on admin <html> — required for WP block editor layout flip.
 	 *
 	 * @param string $output
 	 * @return string
 	 */
-	function enfold_force_admin_html_rtl( $output ) {
-		if ( ! is_admin() || ! enfold_is_rtl() ) {
+	function karsabt_force_admin_html_rtl( $output ) {
+		if ( ! is_admin() || ! karsabt_is_rtl() ) {
 			return $output;
 		}
 
@@ -116,15 +116,15 @@ if ( ! function_exists( 'enfold_force_admin_html_rtl' ) ) {
 		return $output . ' dir="rtl"';
 	}
 
-	add_filter( 'language_attributes', 'enfold_force_admin_html_rtl', 999 );
+	add_filter( 'language_attributes', 'karsabt_force_admin_html_rtl', 999 );
 }
 
-if ( ! function_exists( 'enfold_admin_footer_force_rtl' ) ) {
+if ( ! function_exists( 'karsabt_admin_footer_force_rtl' ) ) {
 	/**
 	 * Fallback: ensure dir=rtl on <html> in admin (block editor reads this).
 	 */
-	function enfold_admin_footer_force_rtl() {
-		if ( ! enfold_is_rtl() ) {
+	function karsabt_admin_footer_force_rtl() {
+		if ( ! karsabt_is_rtl() ) {
 			return;
 		}
 		?>
@@ -135,46 +135,46 @@ if ( ! function_exists( 'enfold_admin_footer_force_rtl' ) ) {
 				html.setAttribute('dir', 'rtl');
 			}
 			if (document.body) {
-				document.body.classList.add('rtl', 'enfold-force-rtl');
+				document.body.classList.add('rtl', 'karsabt-force-rtl');
 			}
 		}());
 		</script>
 		<?php
 	}
 
-	add_action( 'admin_head', 'enfold_admin_footer_force_rtl', 1 );
+	add_action( 'admin_head', 'karsabt_admin_footer_force_rtl', 1 );
 }
 
-if ( ! function_exists( 'enfold_admin_body_class_rtl' ) ) {
+if ( ! function_exists( 'karsabt_admin_body_class_rtl' ) ) {
 	/**
 	 * Ensure rtl class is present on admin body for ALB CSS selectors.
 	 *
 	 * @param string $classes
 	 * @return string
 	 */
-	function enfold_admin_body_class_rtl( $classes ) {
-		if ( enfold_is_rtl() ) {
+	function karsabt_admin_body_class_rtl( $classes ) {
+		if ( karsabt_is_rtl() ) {
 			if ( false === strpos( $classes, 'rtl' ) ) {
 				$classes .= ' rtl';
 			}
-			if ( false === strpos( $classes, 'enfold-force-rtl' ) ) {
-				$classes .= ' enfold-force-rtl';
+			if ( false === strpos( $classes, 'karsabt-force-rtl' ) ) {
+				$classes .= ' karsabt-force-rtl';
 			}
 		}
 
 		return $classes;
 	}
 
-	add_filter( 'admin_body_class', 'enfold_admin_body_class_rtl', 999 );
+	add_filter( 'admin_body_class', 'karsabt_admin_body_class_rtl', 999 );
 }
 
-if ( ! function_exists( 'enfold_get_shortcode_rtl_styles_map' ) ) {
+if ( ! function_exists( 'karsabt_get_shortcode_rtl_styles_map' ) ) {
 	/**
 	 * Map of enqueued style handles to their RTL companion files.
 	 *
 	 * @return array<string, string>
 	 */
-	function enfold_get_shortcode_rtl_styles_map() {
+	function karsabt_get_shortcode_rtl_styles_map() {
 		return array(
 			'avia-module-button'                    => 'avia-shortcodes/buttons/buttons-rtl.css',
 			'avia-module-button-fullwidth'          => 'avia-shortcodes/buttons_fullwidth/buttons_fullwidth-rtl.css',
@@ -210,19 +210,19 @@ if ( ! function_exists( 'enfold_get_shortcode_rtl_styles_map' ) ) {
 	}
 }
 
-if ( ! function_exists( 'enfold_enqueue_shortcode_rtl_styles' ) ) {
+if ( ! function_exists( 'karsabt_enqueue_shortcode_rtl_styles' ) ) {
 	/**
 	 * Enqueue RTL companion CSS for any shortcode styles already loaded.
 	 */
-	function enfold_enqueue_shortcode_rtl_styles() {
-		if ( ! enfold_is_rtl() ) {
+	function karsabt_enqueue_shortcode_rtl_styles() {
+		if ( ! karsabt_is_rtl() ) {
 			return;
 		}
 
 		$root = get_template_directory_uri() . '/config-templatebuilder/';
 		$ver  = function_exists( 'avia_get_theme_version' ) ? avia_get_theme_version() : '1.0';
 
-		foreach ( enfold_get_shortcode_rtl_styles_map() as $handle => $path ) {
+		foreach ( karsabt_get_shortcode_rtl_styles_map() as $handle => $path ) {
 			$rtl_handle = $handle . '-rtl';
 
 			if ( wp_style_is( $rtl_handle, 'enqueued' ) ) {
@@ -235,17 +235,17 @@ if ( ! function_exists( 'enfold_enqueue_shortcode_rtl_styles' ) ) {
 		}
 	}
 
-	add_action( 'wp_enqueue_scripts', 'enfold_enqueue_shortcode_rtl_styles', 99999 );
-	add_action( 'admin_enqueue_scripts', 'enfold_enqueue_shortcode_rtl_styles', 99999 );
-	add_action( 'admin_print_scripts', 'enfold_enqueue_shortcode_rtl_styles', 2001 );
+	add_action( 'wp_enqueue_scripts', 'karsabt_enqueue_shortcode_rtl_styles', 99999 );
+	add_action( 'admin_enqueue_scripts', 'karsabt_enqueue_shortcode_rtl_styles', 99999 );
+	add_action( 'admin_print_scripts', 'karsabt_enqueue_shortcode_rtl_styles', 2001 );
 }
 
-if ( ! function_exists( 'enfold_enqueue_admin_builder_rtl' ) ) {
+if ( ! function_exists( 'karsabt_enqueue_admin_builder_rtl' ) ) {
 	/**
 	 * Ensure ALB builder RTL styles load in admin when site is RTL.
 	 */
-	function enfold_enqueue_admin_builder_rtl() {
-		if ( ! is_admin() || ! enfold_is_rtl() ) {
+	function karsabt_enqueue_admin_builder_rtl() {
+		if ( ! is_admin() || ! karsabt_is_rtl() ) {
 			return;
 		}
 
@@ -275,16 +275,16 @@ if ( ! function_exists( 'enfold_enqueue_admin_builder_rtl' ) ) {
 		}
 
 		wp_enqueue_style(
-			'enfold-alb-rtl-fix',
-			"{$template_url}/css/enfold-alb-rtl-fix.css",
+			'karsabt-alb-rtl-fix',
+			"{$template_url}/css/karsabt-alb-rtl-fix.css",
 			array( 'avia-builder-rtl-style', 'avia_gutenberg_rtl_css' ),
 			$ver . '.rtl15'
 		);
 
 		if ( $screen->is_block_editor() ) {
 			wp_enqueue_script(
-				'enfold-alb-panel-rtl',
-				"{$template_url}/js/enfold-alb-panel-rtl.js",
+				'karsabt-alb-panel-rtl',
+				"{$template_url}/js/karsabt-alb-panel-rtl.js",
 				array( 'avia_element_js' ),
 				$ver . '.6',
 				true
@@ -292,19 +292,19 @@ if ( ! function_exists( 'enfold_enqueue_admin_builder_rtl' ) ) {
 		}
 	}
 
-	add_action( 'admin_enqueue_scripts', 'enfold_enqueue_admin_builder_rtl', 99999 );
-	add_action( 'admin_print_styles', 'enfold_enqueue_admin_builder_rtl', 99999 );
+	add_action( 'admin_enqueue_scripts', 'karsabt_enqueue_admin_builder_rtl', 99999 );
+	add_action( 'admin_print_styles', 'karsabt_enqueue_admin_builder_rtl', 99999 );
 }
 
-if ( ! function_exists( 'enfold_preview_window_css_files_rtl' ) ) {
+if ( ! function_exists( 'karsabt_preview_window_css_files_rtl' ) ) {
 	/**
 	 * Add grid-rtl and shortcode RTL files to ALB preview iframe.
 	 *
 	 * @param array $css
 	 * @return array
 	 */
-	function enfold_preview_window_css_files_rtl( $css ) {
-		if ( ! enfold_is_rtl() || ! is_array( $css ) ) {
+	function karsabt_preview_window_css_files_rtl( $css ) {
+		if ( ! karsabt_is_rtl() || ! is_array( $css ) ) {
 			return $css;
 		}
 
@@ -315,22 +315,22 @@ if ( ! function_exists( 'enfold_preview_window_css_files_rtl' ) ) {
 
 		$root = $template_url . '/config-templatebuilder/';
 
-		foreach ( enfold_get_shortcode_rtl_styles_map() as $path ) {
+		foreach ( karsabt_get_shortcode_rtl_styles_map() as $path ) {
 			$css[ $root . $path ] = 1;
 		}
 
 		return $css;
 	}
 
-	add_filter( 'avf_preview_window_css_files', 'enfold_preview_window_css_files_rtl', 20 );
+	add_filter( 'avf_preview_window_css_files', 'karsabt_preview_window_css_files_rtl', 20 );
 }
 
-if ( ! function_exists( 'enfold_enqueue_woocommerce_rtl_styles' ) ) {
+if ( ! function_exists( 'karsabt_enqueue_woocommerce_rtl_styles' ) ) {
 	/**
 	 * Load WooCommerce RTL stylesheet (mirrored rules for shop/single product).
 	 */
-	function enfold_enqueue_woocommerce_rtl_styles() {
-		if ( ! enfold_is_rtl() || is_admin() ) {
+	function karsabt_enqueue_woocommerce_rtl_styles() {
+		if ( ! karsabt_is_rtl() || is_admin() ) {
 			return;
 		}
 
@@ -351,15 +351,15 @@ if ( ! function_exists( 'enfold_enqueue_woocommerce_rtl_styles' ) ) {
 		);
 	}
 
-	add_action( 'wp_enqueue_scripts', 'enfold_enqueue_woocommerce_rtl_styles', 99 );
+	add_action( 'wp_enqueue_scripts', 'karsabt_enqueue_woocommerce_rtl_styles', 99 );
 }
 
-if ( ! function_exists( 'enfold_enqueue_frontend_rtl_fix' ) ) {
+if ( ! function_exists( 'karsabt_enqueue_frontend_rtl_fix' ) ) {
 	/**
 	 * Extra frontend RTL overrides.
 	 */
-	function enfold_enqueue_frontend_rtl_fix() {
-		if ( ! enfold_is_rtl() || is_admin() ) {
+	function karsabt_enqueue_frontend_rtl_fix() {
+		if ( ! karsabt_is_rtl() || is_admin() ) {
 			return;
 		}
 
@@ -373,13 +373,13 @@ if ( ! function_exists( 'enfold_enqueue_frontend_rtl_fix' ) ) {
 			$deps[] = 'avia-woocommerce-css';
 		}
 
-		wp_enqueue_style( 'enfold-rtl-fix', "{$template_url}/css/enfold-rtl-fix.css", $deps, $ver, 'all' );
+		wp_enqueue_style( 'karsabt-rtl-fix', "{$template_url}/css/karsabt-rtl-fix.css", $deps, $ver, 'all' );
 	}
 
-	add_action( 'wp_enqueue_scripts', 'enfold_enqueue_frontend_rtl_fix', 100 );
+	add_action( 'wp_enqueue_scripts', 'karsabt_enqueue_frontend_rtl_fix', 100 );
 }
 
-if ( ! function_exists( 'enfold_replace_admin_styles_with_rtl' ) ) {
+if ( ! function_exists( 'karsabt_replace_admin_styles_with_rtl' ) ) {
 	/**
 	 * Theme options CSS is physical (left/right), and the RTL copies are either
 	 * queued before the LTR files or never queued (modern admin CSS). Swap those
@@ -387,8 +387,8 @@ if ( ! function_exists( 'enfold_replace_admin_styles_with_rtl' ) ) {
 	 *
 	 * Runs after page-specific styles are registered and before they are printed.
 	 */
-	function enfold_replace_admin_styles_with_rtl() {
-		if ( ! is_admin() || ! enfold_is_rtl() ) {
+	function karsabt_replace_admin_styles_with_rtl() {
+		if ( ! is_admin() || ! karsabt_is_rtl() ) {
 			return;
 		}
 
@@ -437,12 +437,12 @@ if ( ! function_exists( 'enfold_replace_admin_styles_with_rtl' ) ) {
 		$ver = function_exists( 'avia_get_theme_version' ) ? avia_get_theme_version() : '1.0';
 
 		wp_enqueue_style(
-			'enfold-admin-options-rtl',
-			get_template_directory_uri() . '/css/enfold-admin-options-rtl.css',
+			'karsabt-admin-options-rtl',
+			get_template_directory_uri() . '/css/karsabt-admin-options-rtl.css',
 			array(),
 			$ver . '.rtl2'
 		);
 	}
 
-	add_action( 'admin_print_styles', 'enfold_replace_admin_styles_with_rtl', 19 );
+	add_action( 'admin_print_styles', 'karsabt_replace_admin_styles_with_rtl', 19 );
 }
