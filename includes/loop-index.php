@@ -138,7 +138,7 @@ if( have_posts() )
 
 		/**
 		 * Allow 3rd party to hook and return a plugin specific content.
-		 * This returned content replaces Enfold's standard content building procedure.
+		 * This returned content replaces Kar-Sabt's standard content building procedure.
 		 *
 		 * @since 4.5.7.2
 		 * @param string
