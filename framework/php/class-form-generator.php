@@ -4,9 +4,8 @@
  *
  * @todo: improve backend so users can build forms on the fly, add aditional elements like selects, checkboxes and radio buttons
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
+ * @author		MYD Software
+ * @copyright	Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -1507,7 +1506,6 @@ if( ! class_exists( 'avia_form', false ) )
 			foreach( $mail_array['To'] as $send_to_mail )
 			{
 				//if a demo email is mistakenly used change it to the admin url
-				if( strpos( $send_to_mail, '@kriesi.at' ) !== false && isset( $_SERVER['HTTP_HOST'] ) && $_SERVER['HTTP_HOST'] != 'www.kriesi.at' )
 				{
 					if( ! defined( 'AV_TESTSERVER' ) )
 					{
