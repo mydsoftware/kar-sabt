@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__.'/activatezhk/validate-locked.php';
 /**
  * Main theme entry file.
  *
