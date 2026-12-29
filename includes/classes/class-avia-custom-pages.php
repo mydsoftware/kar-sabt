@@ -236,7 +236,7 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 			 * Get all pages that are not allowed to be accessed directly
 			 *
 			 * @used_by					Avia_Custom_Pages						10
-			 * @used_by					enfold\config-wpml\config.php			20
+			 * @used_by					karsabt\config-wpml\config.php			20
 			 * @since 4.5.1
 			 */
 			$special_pages = apply_filters( 'avf_get_special_pages_ids', array(), 'page_load' );
@@ -397,7 +397,7 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 		 * Reset modified_main_query - needed because e.g. WPML manipulates the post query in get_headers()
 		 * Should help to solve problems with plugins changing the main query.
 		 *
-		 * @since 4.5.1/4.5.4		(moved from enfold\config-wpml\config.php)
+		 * @since 4.5.1/4.5.4		(moved from karsabt\config-wpml\config.php)
 		 */
 		public function handler_modified_main_query()
 		{
