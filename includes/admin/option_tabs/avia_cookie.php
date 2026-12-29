@@ -3,7 +3,7 @@
  * Privacy and Cookies Tab
  * =======================
  *
- * @author kriesi
+ * @author MYD Software
  * @since 4.4
  * @since 4.8.2 in this file
  */
@@ -244,7 +244,7 @@ $avia_elements[] =	array(
 						'<li><strong>[av_privacy_modal_popup_button wrapper_class="" id="" class=""]your button text[/av_privacy_modal_popup_button]</strong> - ' . __( 'Button that opens the privacy popup. Needs cookie consent messages turned on.', 'avia_framework' ) . '</li>' .
 						'</ul><br>',
 			'docu'	=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#shortcodes'
+								'url'	=> ''
 							],
 			'id'	=> 'gdpr_shortcodes',
 			'type'	=> 'heading',
@@ -285,7 +285,7 @@ $avia_elements[] =	array(
 			'desc'	=> $cookie_desc,
 			'attention'	=> $cookie_att,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#cookie-handling-and-cookie-consent-messages'
+								'url'	=> ''
 							],
 			'type'	=> 'heading',
 			'id'	=> 'cookie_overlay_description',
@@ -324,7 +324,7 @@ $avia_elements[] = array(
 			'desc'		=> __( 'How cookies and external services are handled for new visitors.', 'avia_framework' ),
 			'attention'	=> __( 'You are responsible for meeting the privacy laws that apply to your site.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#default-cookie-and-services-option-settings'
+								'url'	=> ''
 							],
 			'id'		=> 'cookie_default_settings',
 			'type'		=> 'select',
@@ -524,7 +524,7 @@ $avia_elements[] = array(
 			'name'	=> __( 'Modal Popup Window', 'avia_framework' ),
 			'desc'	=> $desc,
 			'docu'	=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#enable-cookie-consent-message-bar-or-modal-window'
+								'url'	=> ''
 							],
 			'id'	=> 'modal_popup_window_headline',
 			'type'	=> 'heading',
@@ -662,7 +662,7 @@ $avia_elements[] = array(
 			'desc'	=> $desc,
 			'attention'	=> $att1,
 			'docu'	=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#shortcodes'
+								'url'	=> ''
 							],
 			'id'	=> 'modal_popup_window_content_headline',
 			'type'	=> 'heading',
@@ -773,7 +773,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Select Use Of The Message Bar', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#enable-cookie-consent-message-bar-or-modal-window'
+								'url'	=> ''
 							],
 			'id'		=> 'cookie_message_bar_only',
 			'type'		=> 'select',
@@ -812,7 +812,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Show Reopen Badge', 'avia_framework' ),
 			'desc'		=> __( 'A small icon that lets visitors reopen the message bar.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#cookie-badge'
+								'url'	=> ''
 							],
 			'id'		=> 'cookie_consent_badge',
 			'type'		=> 'select',
@@ -881,7 +881,7 @@ $avia_elements[] = array(
 			'desc'	=> $desc,
 			'attention'	=> $att1,
 			'docu'	=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#additional-custom-cookies'
+								'url'	=> ''
 							],
 			'id'	=> 'cookie_custom_cookies_headline',
 			'type'	=> 'heading',
@@ -1002,7 +1002,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Use Privacy-Enhanced Video URLs', 'avia_framework' ),
 			'desc'		=> __( 'Check to load YouTube and Vimeo videos in their privacy mode, so fewer cookies are set before a video plays.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/privacy-cookies/#privacyenhanced-video-urls'
+								'url'	=> ''
 							],
 			'id'		=> 'privacy_enhanced_video',
 			'type'		=> 'checkbox',
