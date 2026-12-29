@@ -146,7 +146,7 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Theme_Data_Updater', false ) )
 				/**
 				 * Trigger update scripts
 				 *
-				 * @used_by							\enfold\updates\helperCompatUpdate
+				 * @used_by							\karsabt\updates\helperCompatUpdate
 				 * @since ???
 				 * @param string $this->db_version
 				 * @param string $this->theme_version
