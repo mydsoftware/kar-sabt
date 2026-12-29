@@ -45,7 +45,7 @@ if (isset($avia_config['use_child_theme_functions_only'])) {
 
 
 /**
- * With WP 5.8 block editor was introduced to widget page. This is not supported by Enfold.
+ * With WP 5.8 block editor was introduced to widget page. This feature is not supported by the current widget integration.
  * Based on https://wordpress.org/plugins/classic-widgets/ we disable this feature.
  *
  * For users who need to use it we updated our widgets but preview is not supported properly.
@@ -105,7 +105,7 @@ require_once('includes/classes/class-privacy-class.php'); 			// holds privacy ma
 
 
 /**
- *	AVIA FRAMEWORK by Kriesi
+ *	Core framework bootstrap
  *  ========================
  *
  * this include calls a file that automatically includes all the files within the folder framework and therefore makes
@@ -288,7 +288,7 @@ if (!empty(avia_get_option('old_browser_support'))) {
 }
 
 /**
- * Enable Enfold Advanced Layout Builder on the default WooCommerce shop page.
+ * Enable the layout builder on the default WooCommerce shop page.
  * Default WooCommerce product listing is then replaced by ALB content (add a Product Grid).
  */
 add_theme_support( 'avia_custom_shop_page' );
@@ -308,20 +308,20 @@ add_action( 'admin_init', function() {
 });
 
 /**
- * Allow Enfold Advanced Layout Builder on the default WooCommerce shop page.
+ * Allow the layout builder on the default WooCommerce shop page.
  * Without this, both editors are disabled on that page.
  */
 add_theme_support( 'avia_custom_shop_page' );
 
 add_action( 'woocommerce_init', function() {
 	remove_action( 'woocommerce_before_shop_loop', 'woocommerce_taxonomy_archive_description', 11 );
-	add_action( 'woocommerce_before_shop_loop', 'enfold_wc_taxonomy_description_with_embeds', 11 );
+	add_action( 'woocommerce_before_shop_loop', 'myd_karsabt_wc_taxonomy_description_with_embeds', 11 );
 });
 
 /**
  * Output product taxonomy description without wp_kses_post (same as blog categories).
  */
-function enfold_wc_taxonomy_description_with_embeds() {
+function myd_karsabt_wc_taxonomy_description_with_embeds() {
 	if ( ! is_product_taxonomy() || absint( get_query_var( 'paged' ) ) ) {
 		return;
 	}
@@ -350,12 +350,12 @@ add_action( 'init', function() {
 });
 
 /**
- * Build Aparat iframe HTML for Enfold video element and WordPress oEmbed.
+ * Build Aparat iframe HTML for the video element and WordPress oEmbed.
  *
  * @param string $url Aparat video or embed URL.
  * @return string iframe HTML or empty string.
  */
-function enfold_get_aparat_embed_html( $url ) {
+function myd_karsabt_get_aparat_embed_html( $url ) {
 	if ( preg_match( '#aparat\.com/v/([^/\?&]+)#i', $url, $matches ) ) {
 		$hash = $matches[1];
 	} elseif ( preg_match( '#aparat\.com/video/video/embed/videohash/([^/\?&]+)#i', $url, $matches ) ) {
@@ -396,13 +396,13 @@ add_filter( 'pre_oembed_result', function( $result, $url, $args ) {
 		return $result;
 	}
 
-	$html = enfold_get_aparat_embed_html( $url );
+	$html = myd_karsabt_get_aparat_embed_html( $url );
 
 	return $html ? $html : $result;
 }, 10, 3 );
 
 /**
- * Enfold ALB video element uses lazy-load JS that can block Aparat embeds.
+ * Layout builder video element uses lazy-load JS that can block Aparat embeds.
  * Output the iframe directly on the frontend instead.
  */
 add_filter( 'avf_sc_video_output', function( $output, $atts, $content, $shortcodename, $meta, $video_html_raw ) {
@@ -412,7 +412,7 @@ add_filter( 'avf_sc_video_output', function( $output, $atts, $content, $shortcod
 
 	$html = ( ! empty( $video_html_raw ) && false !== stripos( $video_html_raw, '<iframe' ) )
 		? $video_html_raw
-		: enfold_get_aparat_embed_html( $atts['src'] );
+		: myd_karsabt_get_aparat_embed_html( $atts['src'] );
 
 	if ( empty( $html ) ) {
 		return $output;
