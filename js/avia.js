@@ -657,7 +657,7 @@
 
 			/*
 			 * Hide controls
-			 * https://kriesi.at/support/topic/video-not-appearing-properly-as-color-section-background/#post-1429866
+			 * https:// MYD Software.at/support/topic/video-not-appearing-properly-as-color-section-background/#post-1429866
 			 *
 			 * @since 5.6.10
 			 */
