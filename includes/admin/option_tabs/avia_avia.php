@@ -51,7 +51,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'info'		=> $info,
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/logo/#overview'
+							'url'	=> ''
 						],
 			'id'		=> 'logo',
 			'type'		=> 'upload',
@@ -100,7 +100,7 @@ $avia_elements[] =	array(
 			'name' 	=> __( 'Transparency Logo', 'avia_framework' ),
 			'desc' 	=> $desc,
 			'docu'	=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/logo/#transparency-logo'
+							'url'	=> ''
 						],
 			'id' 	=> 'header_replacement_logo',
 			'type' 	=> 'upload',
@@ -328,7 +328,7 @@ $avia_elements[] = array(
 /**
  * Disable block editor section - since WP 5.0
  *
- * @author Guenter
+ * @author MYD Software
  * @since 4.5.2
  */
 global $wp_version;
