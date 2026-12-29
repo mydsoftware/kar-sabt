@@ -4,7 +4,7 @@ namespace aviaFramework;
 /**
  * Helper class that implements fuctions to support accessibilty
  *
- * @author guenter
+ * @author MYD Software
  * @since 6.0
  */
 if( ! defined( 'ABSPATH' ) ) { exit; }
@@ -48,7 +48,6 @@ if( ! class_exists( __NAMESPACE__ . '\accessibility', false ) )
 		/**
 		 * Returns markup for screenreader to ignore heading when empty
 		 *
-		 * @link https://kriesi.at/support/topic/accessibility-compliance-of-forms-and-tab-elements-in-the-enfold-theme/#post-1443669
 		 * @since 6.0
 		 * @param string $content
 		 * @param string $heading_tag
