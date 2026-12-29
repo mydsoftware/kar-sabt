@@ -1,10 +1,8 @@
 /**
  * This file holds the main javascript functions needed for the functionallity of the widget area creator at wp-admin/widgets.php
  *
- * @author		Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
