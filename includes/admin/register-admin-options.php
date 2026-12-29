@@ -232,7 +232,7 @@ $avia_pages['upload'] = array(
  * =============================
  *
  * 'admin_bar' => false keeps this group out of the WP admin bar only. The pages
- * themselves stay exactly where they were, in the Enfold menu and as tabs.
+ * themselves stay exactly where they were, in the Kar-Sabt menu and as tabs.
  * Its children are skipped with it - they hang off this entry, so a child in the
  * bar without its parent would have nothing to attach to.
  */
