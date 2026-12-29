@@ -1,0 +1,11 @@
+{
+  "name": "Enfold",
+  "slug": "enfold",
+  "author": "Kriesi",
+  "author_profile": "https://kriesi.at",
+  "version": "8.3.2",
+  "requires_php": "7.4",
+  "sections": {
+    "changelog": "<h4>8.3.2</h4><ul><li>fixed: The search in the main menu opened as an empty box since 8.3.1, without a search field</li></ul>"
+  }
+}
