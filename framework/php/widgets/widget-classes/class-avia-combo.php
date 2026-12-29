@@ -464,7 +464,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_combo_widget', false ) )
 		 * This widget needs tab.css and tab.js to work properly.
 		 *
 		 * @since 4.4.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $disabled
 		 * @return array
 		 */
@@ -490,7 +490,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_combo_widget', false ) )
 		 * @since 4.4.2
 		 * @since 5.6				added $instance
 		 * @since 5.6.1				added $widget_args
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $args
 		 * @param boolean $excerpt
 		 * @param array $instance
@@ -655,7 +655,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_combo_widget', false ) )
 		 *
 		 * @since 4.4.2
 		 * @since 5.6.1					added $widget_args
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $args
 		 * @param array $widget_args
 		 */
