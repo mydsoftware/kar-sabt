@@ -1,0 +1,646 @@
+/* 
+	Apply fixes needed for support of RTL languages in backend
+
+    Created on : 22.01.2018, 16:31:10
+    Author     : www.kriesi.at
+
+	@since:		4.2.2
+*/
+
+/*		General Layout		*/
+.rtl div .avia_inner_shortcode img{
+	margin: 0 0 0 10px;
+}
+
+.rtl .avia-tab-title-container a,
+.rtl .avia-modal-tab-titles a{
+	float: right;
+}
+
+.rtl .avia-hotkey-info{
+	left: 14px;
+	right: auto;
+}
+
+.rtl .avia-modal .av-multi-checkbox .avia-name-description > label{
+	padding: 0 30px 0 0;
+}
+
+
+/*		columns (exclude row cells — they use table-cell layout)		*/
+.rtl div.avia_layout_column:not(.avia_layout_cell),
+.rtl div.avia_layout_section,
+.rtl div.avia-highlight{
+	float: right;
+}
+
+.rtl .avia_layout_row > .avia_inner_shortcode > .avia_layout_cell,
+.rtl .avia_layout_row > .avia_inner_shortcode > .avia_layout_column.avia_layout_cell {
+	display: table-cell;
+	float: none;
+	vertical-align: top;
+}
+
+.rtl .avia_layout_row > .avia_inner_shortcode {
+	display: table;
+	table-layout: fixed;
+	width: 100%;
+}
+
+.rtl div.avia_layout_column.avia_layout_tab{
+	float: left;
+	width: 100%;
+}
+
+.rtl div.avia_layout_column.avia-first-col{
+	clear: right;
+}
+
+#avia_builder,
+#avia_sc_parser,
+.avia_layout_builder {
+    float: right;
+    direction: rtl;
+}
+
+.rtl .avia_layout_builder,
+.rtl .avia-controll-bar {
+    left: auto;
+    right: -12px;
+    float: right;
+}
+
+.rtl .avia-undo-button,
+.rtl .avia-redo-button {
+    float: right;
+}
+
+.rtl .avia-redo-button {
+    margin-right: 4px;
+    margin-left: 0;
+}
+
+.rtl .avia-expand-button {
+    right: auto;
+    left: 8px;
+}
+
+/* ALB sorthandle toolbar — exact mirror of avia-builder.css LTR rules */
+.rtl .avia-delete {
+    right: auto;
+    left: 0;
+}
+
+.rtl .avia-new-target {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-save-element {
+    left: auto;
+    right: 1px;
+}
+
+.rtl .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 50px;
+}
+
+.rtl .avia-clone {
+    left: auto;
+    right: 25px;
+}
+
+.rtl .avia-change-col-size {
+    float: right;
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-col-size {
+    float: right;
+    left: auto;
+    right: -20px;
+}
+
+.rtl .avia_layout_column:hover .avia-col-size {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia_layout_column > .avia_sorthandle > .avia-save-element {
+    left: auto;
+    right: 68px;
+}
+
+.rtl .avia_layout_column > .avia_sorthandle > .avia-new-target {
+    left: auto;
+    right: 70px;
+}
+
+.rtl .avia_layout_column > .avia_sorthandle .avia-clone {
+    left: auto;
+    right: 90px;
+}
+
+.rtl .avia_layout_column > .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 113px;
+}
+
+.rtl .avia_layout_cell > .avia_sorthandle > .avia-col-size,
+.rtl .avia_layout_row .avia_layout_cell:hover > .avia_sorthandle > .avia-col-size {
+    float: right;
+    left: auto;
+    right: 6px;
+}
+
+.rtl .avia_layout_cell > .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 71px;
+}
+
+.rtl .avia_layout_row .avia_layout_cell > .avia_sorthandle .avia-clone {
+    left: auto;
+    right: 49px;
+}
+
+.rtl .avia_layout_tab > .avia_sorthandle .avia-clone {
+    left: auto;
+    right: 1px;
+}
+
+.rtl .avia_layout_tab > .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 25px;
+}
+
+.rtl a.avia-toggle-visibility {
+    right: auto;
+    left: 25px;
+    border-right: none;
+    border-left: 1px solid #e1e1e1;
+}
+
+.rtl .avia-element-title {
+    float: right;
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+.rtl .av-no-drag-drop .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 2px;
+}
+
+.rtl .av-no-drag-drop .avia_layout_column > .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 25px;
+}
+
+.rtl .av-no-drag-drop .avia_layout_cell > .avia_sorthandle .avia-edit-element {
+    left: auto;
+    right: 33px;
+}
+
+.rtl .av-no-drag-drop .avia-col-size {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia_tab_section_titles {
+    padding: 14px 16px 0 130px;
+}
+
+.rtl .avia_tab_section_titles .avia-add {
+    right: auto;
+    left: 16px;
+}
+
+.rtl .avia_sortable_element .avia_sorthandle,
+.rtl div .avia_sorthandle {
+    overflow: visible;
+}
+
+.rtl .shortcode_insert_button {
+    float: right;
+    margin: 0 0 3px 3px;
+}
+
+.rtl .avia-template-save-button-container {
+    right: auto;
+    left: 39px;
+}
+
+.rtl #avia_builder a.open-template-button.button {
+    padding-left: 10px;
+    padding-right: 33px;
+    background-position: right 4px top 3px;
+}
+
+.rtl .avia-template-save-button-inner {
+    left: auto;
+    right: -79px;
+}
+
+.rtl .avia-template-save-button-inner .avia-arrow {
+    right: auto;
+    left: 73px;
+}
+
+.rtl .avia-template-save-button-inner ul {
+    text-align: right;
+}
+
+.rtl .avia-template-save-button-inner ul li a {
+    padding: 8px 14px 8px 28px;
+}
+
+.rtl .avia-template-save-button-inner ul li .avia-delete-template {
+    right: auto;
+    left: 2px;
+}
+
+.rtl .avia_inner_shortcode {
+    text-align: right;
+    direction: rtl;
+}
+
+.rtl .avia-element-label {
+    float: right;
+    margin-left: 5px;
+    margin-right: 0;
+}
+
+.rtl .avia-element-title {
+    text-align: right;
+}
+
+.rtl .avia-element-icon {
+    float: right;
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* Fix for nested elements in ALB */
+.rtl .avia_inner_shortcode .avia_inner_shortcode {
+    margin-right: 20px;
+    margin-left: 0;
+    border-right-width: 1px;
+    border-left-width: 0;
+}
+
+/* Sorthandle toolbars use physical LTR coords — mirrored via left/right swap above */
+.rtl .avia_layout_column > .avia_sorthandle,
+.rtl .avia_layout_cell > .avia_sorthandle,
+.rtl .avia_sortable_element > .avia_sorthandle,
+.rtl .avia_layout_section > .avia_sorthandle,
+.rtl .avia_layout_row > .avia_sorthandle {
+    direction: ltr;
+    text-align: left;
+    overflow: visible;
+}
+
+.rtl .avia_sorthandle > a.avia-delete,
+.rtl .avia_sorthandle > a.avia-save-element,
+.rtl .avia_sorthandle > a.avia-clone,
+.rtl .avia_sorthandle > a.avia-edit-element,
+.rtl .avia_sorthandle > a.avia-new-target,
+.rtl .avia_sorthandle > a.avia-toggle-visibility {
+    float: none;
+}
+
+.rtl .avia_sorthandle > a.avia-change-col-size {
+    float: right;
+}
+
+.rtl .avia-element-meta {
+    float: left;
+    text-align: left;
+}
+
+.rtl .avia-modal-inner-content {
+    direction: rtl;
+    text-align: right;
+}
+
+.rtl .avia-modal .avia-form-element-container .avia-name-description {
+    float: right;
+    text-align: right;
+}
+
+.rtl .avia-modal .avia-form-element-container .avia-form-element {
+    float: left;
+}
+
+.rtl .avia-modal-group-wrapper .avia-modal-group-element {
+    float: right;
+}
+
+
+
+
+/*		Table			*/
+.rtl .avia-table-builder-wrapper .avia-table-builder-add-buttons{
+	left: 25px;
+	right: auto;
+}
+
+.rtl .avia-table .avia-table-content select{
+	float: left;
+	margin: 0 0 0 10px;
+}
+
+.rtl .avia-table .avia-table-cell-style select{
+	float: left;
+	margin: 0;
+}
+
+.rtl .avia-table-cell.avia-center-col select{
+	float: none;
+}
+
+.rtl .avia-table .menu-item-handle .avia-edit-element {
+    left: auto;
+    right: 0;
+}
+
+body.block-editor-page.avia-advanced-editor-enabled.rtl .avia_sortable_element,
+body.block-editor-page.avia-advanced-editor-enabled.rtl .avia_layout_column,
+body.block-editor-page.avia-advanced-editor-enabled.rtl .avia_layout_section,
+body.block-editor-page.avia-advanced-editor-enabled.rtl .avia_layout_row {
+    overflow: visible;
+}
+
+
+/* ==========================================================================
+   Extended RTL fixes — shortcode palette, tabs, fixed controls, modals
+   ========================================================================== */
+
+html[dir="rtl"] #avia_builder,
+html[dir="rtl"] #avia_sc_parser,
+html[dir="rtl"] .avia_layout_builder,
+.rtl #avia_builder,
+.rtl #avia_sc_parser,
+.rtl .avia_layout_builder {
+	float: right;
+	width: 100%;
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .shortcode_insert_button,
+.rtl .shortcode_insert_button {
+	float: right;
+	margin: 0 0 3px 3px;
+	text-align: center;
+}
+
+html[dir="rtl"] .shortcode_button_wrap,
+.rtl .shortcode_button_wrap {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-tab-title-container,
+.rtl .avia-tab-title-container {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-tab-title-container a,
+.rtl .avia-tab-title-container a {
+	float: right;
+}
+
+html[dir="rtl"] .avia-tab-title-container a:last-child,
+.rtl .avia-tab-title-container a:last-child {
+	border-left: none;
+	border-right: 1px solid #e1e1e1;
+}
+
+html[dir="rtl"] .avia-tab-title-container a:first-child,
+.rtl .avia-tab-title-container a:first-child {
+	border-right: none;
+}
+
+html[dir="rtl"] .avia-fixed-controls,
+.rtl .avia-fixed-controls {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-fixed-controls #publish,
+html[dir="rtl"] .avia-fixed-controls #post-preview,
+.rtl .avia-fixed-controls #publish,
+.rtl .avia-fixed-controls #post-preview {
+	float: right;
+	margin: 0 0 0 5px;
+}
+
+html[dir="rtl"] .avia-sort-list-container,
+.rtl .avia-sort-list-container {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] #avia-sort-list-dropdown,
+.rtl #avia-sort-list-dropdown {
+	right: auto;
+	left: 55px;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-help-tooltip,
+.rtl .avia-help-tooltip {
+	margin-left: 0;
+	margin-right: -187px;
+	text-align: right;
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-builder-main-wrap,
+.rtl .avia-builder-main-wrap {
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-builder-button,
+.rtl .avia-builder-button {
+	float: right;
+	margin-left: 10px;
+	margin-right: 0;
+}
+
+html[dir="rtl"] .layout-builder-wrap,
+.rtl .layout-builder-wrap {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-modal,
+html[dir="rtl"] .avia-modal-inner-content,
+html[dir="rtl"] .avia-modal-tab-titles,
+.rtl .avia-modal,
+.rtl .avia-modal-inner-content,
+.rtl .avia-modal-tab-titles {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-modal-tab-titles a,
+.rtl .avia-modal-tab-titles a {
+	float: right;
+}
+
+html[dir="rtl"] .avia-modal .avia-form-element-container,
+.rtl .avia-modal .avia-form-element-container {
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-modal .avia-form-element-container .avia-name-description,
+.rtl .avia-modal .avia-form-element-container .avia-name-description {
+	float: right;
+	text-align: right;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+html[dir="rtl"] .avia-modal .avia-form-element-container .avia-form-element,
+.rtl .avia-modal .avia-form-element-container .avia-form-element {
+	float: left;
+}
+
+html[dir="rtl"] .avia_style_wrap input[type=text],
+html[dir="rtl"] .avia_style_wrap textarea,
+html[dir="rtl"] .avia_style_wrap select,
+.rtl .avia_style_wrap input[type=text],
+.rtl .avia_style_wrap textarea,
+.rtl .avia_style_wrap select {
+	text-align: right;
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-tab-container .avia_title_container,
+html[dir="rtl"] .avia-tab-container .avia_content_container,
+.rtl .avia-tab-container .avia_title_container,
+.rtl .avia-tab-container .avia_content_container {
+	text-align: right;
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-tab-container .avia-add,
+.rtl .avia-tab-container .avia-add {
+	right: auto;
+	left: 0;
+}
+
+html[dir="rtl"] .avia-tab-container .avia-modal-group-element,
+.rtl .avia-tab-container .avia-modal-group-element {
+	float: right;
+}
+
+html[dir="rtl"] .avia-table .avia-table-cell,
+.rtl .avia-table .avia-table-cell {
+	text-align: right;
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-table-builder-wrapper .avia-table-builder-add-buttons,
+.rtl .avia-table-builder-wrapper .avia-table-builder-add-buttons {
+	left: 25px;
+	right: auto;
+}
+
+html[dir="rtl"] .avia_layout_cell,
+html[dir="rtl"] .avia_layout_row,
+html[dir="rtl"] .avia_layout_section,
+.rtl .avia_layout_cell,
+.rtl .avia_layout_row,
+.rtl .avia_layout_section {
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia-preview-tooltip,
+.rtl .avia-preview-tooltip {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-controll-bar,
+.rtl .avia-controll-bar {
+	left: auto;
+	right: -12px;
+}
+
+html[dir="rtl"] .avia-undo-button,
+html[dir="rtl"] .avia-redo-button,
+.rtl .avia-undo-button,
+.rtl .avia-redo-button {
+	float: right;
+}
+
+html[dir="rtl"] .avia-expand-button,
+.rtl .avia-expand-button {
+	right: auto;
+	left: 8px;
+}
+
+html[dir="rtl"] .avia-hotkey-info,
+.rtl .avia-hotkey-info {
+	right: auto;
+	left: 18px;
+}
+
+html[dir="rtl"] .avia-template-save-button-container,
+.rtl .avia-template-save-button-container {
+	right: auto;
+	left: 39px;
+}
+
+html[dir="rtl"] #avia_builder a.open-template-button.button,
+.rtl #avia_builder a.open-template-button.button {
+	padding-left: 10px;
+	padding-right: 33px;
+	background-position: right 4px top 3px;
+}
+
+html[dir="rtl"] .avia-meta-display,
+.rtl .avia-meta-display {
+	text-align: right;
+	direction: rtl;
+}
+
+html[dir="rtl"] .avia_sc_info,
+.rtl .avia_sc_info {
+	text-align: right;
+}
+
+html[dir="rtl"] .avia-no-content-message,
+.rtl .avia-no-content-message {
+	text-align: right;
+	direction: rtl;
+}
+
+/* Block editor ALB integration */
+html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled #avia_builder,
+.rtl.block-editor-page.avia-advanced-editor-enabled #avia_builder {
+	float: none;
+	width: 100%;
+}
+
+html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled .edit-post-header .avia-builder-button,
+.rtl.block-editor-page.avia-advanced-editor-enabled .edit-post-header .avia-builder-button {
+	margin: 0 10px 0 3px;
+}
+
+html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled .avia_layout_builder,
+html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled .avia-controll-bar,
+.rtl.block-editor-page.avia-advanced-editor-enabled .avia_layout_builder,
+.rtl.block-editor-page.avia-advanced-editor-enabled .avia-controll-bar {
+	left: auto;
+	right: 0;
+}
+
+.shortcode_button_wrap .avia-tab-title-container {
+    padding-right: 0;
+}

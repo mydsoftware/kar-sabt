@@ -1,0 +1,31 @@
+
+/* Tab Section RTL */
+
+.rtl .av-tab-section-inner-container {
+    left: auto;
+    right: 0%;
+}
+
+.rtl .avia_transform .av-tab-arrow-container span {
+    left: auto;
+    right: 50%;
+    transform: translateX(50%) rotate(45deg);
+}
+
+.rtl #top .av-tabsection-arrow > a.prev-slide {
+    border-radius: 5px 0 0 5px;
+}
+
+.rtl #top .av-tabsection-arrow > a.next-slide {
+    border-radius: 0 5px 5px 0;
+}
+
+.rtl .av-tab-slide-up-transition .av-layout-tab {
+    align-items: end;
+    justify-content: start;
+}
+
+.rtl .av-tab-fade-transition .av-layout-tab {
+    left: auto;
+    right: 0;
+}

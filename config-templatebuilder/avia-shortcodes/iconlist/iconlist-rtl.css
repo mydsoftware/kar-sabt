@@ -1,0 +1,39 @@
+
+/* Icon List RTL */
+
+.rtl .avia-icon-list .iconlist_icon {
+    float: right;
+    margin-left: 30px;
+    margin-right: 2px;
+}
+
+.rtl .avia-icon-list .iconlist_icon svg:first-child,
+.rtl .avia-icon-list .iconlist_icon img[is-svg-img="true"] {
+    margin-left: 0;
+    margin-right: 1px;
+}
+
+.rtl .avia-icon-list .iconlist-timeline {
+    left: auto;
+    right: 32px;
+}
+
+.rtl .av-iconlist-small .iconlist_icon {
+    margin-right: 0;
+    margin-left: 0.25em;
+}
+
+.rtl .avia-icon-list-right {
+    text-align: left;
+}
+
+.rtl .avia-icon-list-right .iconlist_icon {
+    float: left;
+    margin-right: 30px;
+    margin-left: 2px;
+}
+
+.rtl .avia-icon-list-right .iconlist-timeline {
+    right: auto;
+    left: 32px;
+}

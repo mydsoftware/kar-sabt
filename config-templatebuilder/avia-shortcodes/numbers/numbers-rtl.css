@@ -1,0 +1,12 @@
+
+/* Animated Numbers RTL */
+
+.rtl .av-icon-before-number {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+.rtl .av-icon-after-number {
+    margin-left: 0;
+    margin-right: 10px;
+}

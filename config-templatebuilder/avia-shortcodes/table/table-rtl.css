@@ -1,0 +1,54 @@
+
+/* Table RTL */
+
+.rtl .avia-data-table .avia-heading-row .avia-desc-col {
+    border-left: none;
+    border-right: none;
+}
+
+.rtl .avia-data-table .avia-desc-col {
+    text-align: left;
+}
+
+.rtl .avia-data-table .avia-pricing-row .avia-desc-col {
+    text-align: left;
+}
+
+@media only screen and (max-width: 767px) {
+    .rtl.responsive div .avia_responsive_table .avia-data-table table,
+    .rtl.responsive div .avia_responsive_table .avia-data-table tbody,
+    .rtl.responsive div .avia_responsive_table .avia-data-table tr,
+    .rtl.responsive div .avia_responsive_table .avia-data-table td,
+    .rtl.responsive div .avia_responsive_table .avia-data-table th {
+        border-left: none;
+        border-right: none;
+    }
+
+    .rtl.responsive .avia_responsive_table .avia-data-table .avia-pricing-row .avia-desc-col {
+        text-align: center;
+    }
+}
+
+.rtl .pricing-table > li {
+    border-left-style: solid;
+    border-left-width: 1px;
+    border-right-style: solid;
+    border-right-width: 1px;
+}
+
+.rtl .pricing-table > li:first-child,
+.rtl .pricing-extra {
+    border-left-style: solid;
+    border-left-width: 1px;
+    border-right-style: solid;
+    border-right-width: 1px;
+}
+
+.rtl .avia-desc-col.pricing-table li {
+    text-align: left;
+}
+
+.rtl .pricing-table.avia-highlight-col .pricing-extra {
+    left: -1px;
+    right: -1px;
+}

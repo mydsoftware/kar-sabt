@@ -1,0 +1,522 @@
+<?php
+/**
+ * Code Block
+ *
+ * Shortcode which creates a code element wrapped in a div - useful for text withour formatting like pre/code tags or scripts.
+ * Also supports most ALB shortcodes (since 4.2.1) as long as they are not nested same named shortcodes.
+ *
+ * This class does not support post css files
+ * ==========================================
+ */
+if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
+
+
+if ( ! class_exists( 'avia_sc_codeblock', false ) )
+{
+	class avia_sc_codeblock extends aviaShortcodeTemplate
+	{
+		/**
+		 * @since < 4.0
+		 * @var int
+		 */
+		static public $codeblock_id = 0;
+
+		/**
+		 * @since < 4.0
+		 * @var array
+		 */
+		static public $codeblocks = array();
+
+		/**
+		 * @since < 4.0
+		 * @var array
+		 */
+		static public $shortcodes_executed = array();
+
+		/**
+		 * Create the config array for the shortcode button
+		 */
+		protected function shortcode_insert_button()
+		{
+			$this->config['version']		= '1.0';
+			$this->config['self_closing']	= 'no';
+
+			$this->config['name']           = __( 'Code Block', 'avia_framework' );
+			$this->config['tab']            = __( 'Content Elements', 'avia_framework' );
+			$this->config['icon']           = AviaBuilder::$path['iconsURL'] . 'sc-codeblock.svg';
+			$this->config['order']          = 5;
+			$this->config['target']         = 'avia-target-insert';
+			$this->config['shortcode']      = 'av_codeblock';
+			$this->config['tinyMCE']        = array( 'disable' => true );
+			$this->config['tooltip']        = __( 'Adds your own code or text to the page, without any formatting', 'avia_framework' );
+			$this->config['id_name']		= 'id';
+			$this->config['id_show']		= 'yes';
+			$this->config['alb_desc_id']	= 'alb_description';
+		}
+
+		/**
+		 * Popup Elements
+		 *
+		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
+		 * opens a modal window that allows to edit the element properties
+		 *
+		 * @return void
+		 */
+		protected function popup_elements()
+		{
+			$this->elements =  array(
+
+				array(
+						'type' 	=> 'tab_container',
+						'nodescription' => true
+					),
+
+				array(
+						'type' 	=> 'tab',
+						'name'  => __( 'Content', 'avia_framework' ),
+						'nodescription' => true
+					),
+
+					array(
+								'type'			=> 'template',
+								'template_id'	=> $this->popup_key( 'content_code' )
+							),
+
+				array(
+						'type' 	=> 'tab_close',
+						'nodescription' => true
+					),
+
+				array(
+						'type' 	=> 'tab',
+						'name'  => __( 'Advanced', 'avia_framework' ),
+						'nodescription' => true
+					),
+
+					array(
+							'type' 	=> 'toggle_container',
+							'nodescription' => true
+						),
+
+						array(
+								'type'			=> 'template',
+								'template_id'	=> $this->popup_key( 'layout_settings' )
+							),
+
+						array(
+								'type'			=> 'template',
+								'template_id'	=> 'screen_options_toggle'
+							),
+
+						array(
+								'type'			=> 'template',
+								'template_id'	=> 'developer_options_toggle',
+								'args'			=> array( 'sc' => $this )
+							),
+
+					array(
+							'type' 	=> 'toggle_container_close',
+							'nodescription' => true
+						),
+
+				array(
+						'type' 	=> 'tab_close',
+						'nodescription' => true
+					),
+
+				array(
+						'type' 	=> 'tab_container_close',
+						'nodescription' => true
+					)
+
+
+
+		    );
+
+		}
+
+		/**
+		 * Create and register templates for easier maintainance
+		 *
+		 * @since 4.6.4
+		 */
+		protected function register_dynamic_templates()
+		{
+
+			/**
+			 * Content Tab
+			 * ===========
+			 */
+
+			//	users whose role may not publish raw HTML learn before saving that scripts will be removed (@since 8.3.1)
+			$trust_notice = Avia_Content_Trust()->code_block_notice();
+
+			$c = array(
+						array(
+							'name'  => __( 'Code Block Content', 'avia_framework' ),
+							'desc'  => trim( __( 'HTML, CSS, JavaScript, text or shortcodes, including those of plugins.', 'avia_framework' ) . ' ' . $trust_notice ),
+							'id'    => 'content',
+							'container_class' => 'avia-element-fullwidth avia-no-special-character-msg',
+							'type'  => 'textarea',
+							'std'   => '',
+						),
+
+						array(
+							'name'  => __( 'Code Wrapper Element', 'avia_framework' ),
+							'desc'  => __( 'An HTML tag to wrap your code in, for example pre or code. Enter it without <>.', 'avia_framework' ),
+							'id'    => 'wrapper_element',
+							'std'   => '',
+							'type'  => 'input'
+						),
+
+						array(
+							'name'  => __( 'Code Wrapper Element Attributes', 'avia_framework' ),
+							'desc'  => __( 'Attributes for the wrapper tag. Leave empty for none.', 'avia_framework' ),
+							'id'    => 'wrapper_element_attributes',
+							'std'   => '',
+							'required' => array( 'wrapper_element', 'not', '' ),
+							'type'  => 'input'
+						),
+
+				);
+
+			AviaPopupTemplates()->register_dynamic_template( $this->popup_key( 'content_code' ), $c );
+
+			/**
+			 * Layout Tab
+			 * ===========
+			 */
+
+			$c = array(
+						array(
+							'name' 	=> __( 'Action with codeblock', 'avia_framework' ),
+							'desc' 	=> __( 'Run the code on the page, or show it to visitors as text.', 'avia_framework' ),
+							'docu'	=> [
+											'url'	=> 'https://kriesi.at/documentation/enfold/code-block/#code-block-behaviour'
+										],
+							'id' 	=> 'codeblock_type',
+							'type' 	=> 'select',
+							'std' 	=> '',
+							'subtype'	=> array(
+												__( 'Run the code', 'avia_framework' ) => '',
+												__( 'Show as code snippet', 'avia_framework' ) => 'snippet'
+											)
+						),
+
+						array(
+							'name'  => __( 'Escape HTML Code', 'avia_framework' ),
+							'desc'  => __( 'Check to show HTML tags as readable text.', 'avia_framework' ) ,
+							'id'    => 'escape_html',
+							'std'   => false,
+							'required' => array( 'codeblock_type', 'equals', '' ),
+							'type'  => 'checkbox'
+						),
+
+						array(
+							'name'  => __( 'Disable Shortcode Processing', 'avia_framework' ),
+							'desc'  => __( 'Check to show shortcodes as text instead of running them.', 'avia_framework' ),
+							'id'    => 'deactivate_shortcode',
+							'std'   => false,
+							'required' => array( 'escape_html', 'equals', '' ),
+							'type'  => 'checkbox'
+						),
+
+						array(
+							'name'  => __( 'Output Code Only', 'avia_framework' ),
+							'desc'  => __( 'Check to leave out the surrounding containers and structured data. Not recommended.', 'avia_framework' ),
+							'id'    => 'deactivate_wrapper',
+							'std'   => false,
+							'type'  => 'checkbox'
+						),
+
+				);
+
+			$template = array(
+							array(
+								'type'			=> 'template',
+								'template_id'	=> 'toggle',
+								'title'			=> __( 'Codeblock Behaviour', 'avia_framework' ),
+								'content'		=> $c
+							),
+					);
+
+			AviaPopupTemplates()->register_dynamic_template( $this->popup_key( 'layout_settings' ), $template );
+
+		}
+
+		/**
+		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
+		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
+		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
+		 * @param array $params			holds the default values for $content and $args.
+		 * @return array				usually holds an innerHtml key that holds item specific markup.
+		 */
+		/**
+		 * The code itself, shown on the canvas.
+		 *
+		 * A code block is the one element whose content cannot be summarised - it is either the code or
+		 * it is nothing - so the first lines of it are drawn as they are written.
+		 *
+		 * Escaped, and that is the reason this is done by hand: the content is markup as often as not,
+		 * and written into the canvas as markup it becomes part of the builder, where one unclosed tag
+		 * takes the page with it. The live update carries the escape flag for the same reason, so what
+		 * is typed cannot become part of the editor either - see avia-builder.js.
+		 *
+		 * Only the first lines are kept. The rest would be a wall of text on a canvas meant to be
+		 * scanned, and would be sent to the browser for every code block on the page.
+		 *
+		 * @since 8.0
+		 * @param array $params
+		 * @return array
+		 */
+		public function editor_element( $params )
+		{
+			$params = parent::editor_element( $params );
+
+			$code = isset( $params['content'] ) ? (string) $params['content'] : '';
+			$code = trim( html_entity_decode( $code ) );
+
+			$lines = preg_split( '/\r\n|\r|\n/', $code );
+
+			if( count( $lines ) > 8 )
+			{
+				$lines = array_slice( $lines, 0, 8 );
+				$lines[] = '…';
+			}
+
+			/*
+			 * Drawn even while there is no code, and hidden by the stylesheet until there is. A block
+			 * added to the page starts empty, and with nothing here the first thing written would have
+			 * nowhere to go until the page was loaded again.
+			 */
+
+			//	the bound element is the <pre> itself, so the template is what goes inside it - not another one
+			$template = '{{content}}';
+			$update = $this->update_template( 'content', $template );
+
+			$params['innerHtml'] .= "<pre class='avia-element-code' {$update} data-update_escape='1'>" . esc_html( implode( "\n", $lines ) ) . '</pre>';
+
+			return $params;
+		}
+
+		/**
+		 * Frontend Shortcode Handler
+		 *
+		 * @param array $atts array of attributes
+		 * @param string $content text within enclosing form of shortcode element
+		 * @param string $shortcodename the shortcode found, when == callback name
+		 * @return string $output returns the modified html string
+		 */
+		public function shortcode_handler( $atts, $content = '', $shortcodename = '', $meta = '' )
+		{
+			/**
+			 * Fix in case shortcode is called before extraction has taken place. Occurs if post content is
+			 * preprocessed by 3rd party plugins e.g. in get_header().
+			 *
+			 * @since 4.5.3
+			 */
+			if( empty( avia_sc_codeblock::$codeblocks ) || ( ( count( avia_sc_codeblock::$codeblocks ) - 1 ) < avia_sc_codeblock::$codeblock_id ) )
+			{
+				return '';
+			}
+
+			extract( AviaHelper::av_mobile_sizes( $atts ) ); //return $av_font_classes, $av_title_font_classes and $av_display_classes
+
+			$custom_class = ! empty( $meta['custom_class'] ) ? $meta['custom_class'] : '';
+
+			$atts = shortcode_atts( array(
+							'wrapper_element'				=> '',
+							'wrapper_element_attributes'	=> '',
+							'codeblock_type'				=> '',
+							'escape_html'					=> false,
+							'deactivate_shortcode'			=> false,
+							'deactivate_wrapper'			=> false,
+
+					), $atts, $this->config['shortcode'] );
+
+			$content = '[avia_codeblock_placeholder uid="' . avia_sc_codeblock::$codeblock_id . '"]';
+
+			if( ! empty( $atts['codeblock_type'] ) && ( 'snippet' == $atts['codeblock_type'] ) )
+			{
+				$content = '<pre class="avia_codeblock-snippet"><code>' . trim( $content ) . '</code></pre>';
+			}
+
+			if( ! empty( $atts['wrapper_element'] ) )
+			{
+				//	unchanged for trusted content; without event handlers and script links for untrusted (@since 8.3.1)
+				list( $tag, $attributes ) = Avia_Content_Trust()->wrapper_for_display( $atts['wrapper_element'], $atts['wrapper_element_attributes'] );
+
+				if( '' != $tag )
+				{
+					$content = "<{$tag} {$attributes}>{$content}</{$tag}>";
+				}
+			}
+
+			if( empty( $atts['deactivate_wrapper'] ) )
+			{
+				$output = '';
+				$markup = avia_markup_helper(array('context' => 'entry', 'echo' => false, 'custom_markup'=>$meta['custom_markup']));
+				$markup_text = avia_markup_helper(array('context' => 'entry_content', 'echo' => false, 'custom_markup'=>$meta['custom_markup']));
+
+				$output .= '<section class="avia_codeblock_section '.$av_display_classes.' avia_code_block_' . avia_sc_codeblock::$codeblock_id . '" ' . $markup . $meta['custom_el_id'] . '>';
+				$output .=		"<div class='avia_codeblock {$custom_class}' {$markup_text}>{$content}</div>";
+				$output .= '</section>';
+				$content = $output;
+			}
+
+			ShortcodeHelper::$shortcode_index += avia_sc_codeblock::$shortcodes_executed[ avia_sc_codeblock::$codeblock_id ];
+
+			avia_sc_codeblock::$codeblock_id++;
+			return $content;
+		}
+
+		protected function extra_assets()
+		{
+			add_filter( 'avia_builder_precompile', array( $this, 'code_block_extraction' ), 10, 1 );
+			add_filter( 'avf_template_builder_content', array( $this, 'code_block_injection' ), 10, 1 );
+		}
+
+		/**
+		 * Get all codeblocks from content, execute shortcodes inside the content (if requested) and save result into an array.
+		 * These results will replace placeholders created by the shortcode handler before rendering content to output
+		 * ( see avia_sc_codeblock::code_block_injection() ).
+		 *
+		 * @param string $content
+		 * @return string
+		 */
+		public function code_block_extraction( $content )
+		{
+			if ( strpos( $content, '[av_codeblock' ) === false )
+			{
+				return $content;
+			}
+
+			$pattern = '\[(\[?)(av_codeblock)(?![\w-])([^\]\/]*(?:\/(?!\])[^\]\/]*)*?)(?:(\/)\]|\](?:([^\[]*+(?:\[(?!\/\2\])[^\[]*+)*+)\[\/\2\])?)(\]?)';
+			$matches = array();
+			preg_match_all( '/' . $pattern . '/s', $content, $matches, PREG_OFFSET_CAPTURE );
+
+			/**
+			 * Fallback only, if something went wrong with shortcode structure
+			 */
+			if( ! is_array( $matches ) || empty( $matches ) || empty( $matches[0] ) )
+			{
+				return $content;
+			}
+
+				//	save value to be able to restore
+			$old_direct_calls = ShortcodeHelper::$direct_calls;
+			$old_is_direct_call = ShortcodeHelper::$is_direct_call;
+
+			ShortcodeHelper::$is_direct_call = true;
+
+			foreach( $matches[0] as $key => $data )
+			{
+				ShortcodeHelper::$direct_calls = 0;
+
+				if( empty( $matches[5][ $key ] ) )
+				{
+					continue;
+				}
+
+				$codeblock = trim( $matches[5][ $key ][0] );
+
+				if( ! empty( $matches[3][ $key ][0] ) )
+				{
+					$atts = shortcode_parse_atts( $matches[3][ $key ][0]);
+
+					/**
+					 * To keep our internal shortcode counter ShortcodeHelper::$shortcode_index synchronised with our shortcode tree
+					 * we need to execute the shortcodes inside the codeblock section
+					 *
+					 * As our ALB shortcodes also support nesting this allows to increment our shortcode counter correctly even if user only wants to output
+					 * the shortcodes inside the codeblock
+					 */
+					$sc_content = do_shortcode( $codeblock );
+
+					if( isset( $atts['codeblock_type'] ) && ( 'snippet' == $atts['codeblock_type'] ) )
+					{
+						$codeblock = esc_html($codeblock);
+					}
+					else if( ! empty( $atts['escape_html'] ) )
+					{
+						/**
+						 * esc_html breaks all shortcode syntax because '," are converted to hex value
+						 */
+						$codeblock = esc_html($codeblock);
+						$codeblock = empty( $atts['wrapper_element'] ) ? nl2br( $codeblock ) : $codeblock;
+					}
+					else
+					{
+						$codeblock = empty( $atts['deactivate_shortcode'] ) ? $sc_content : $codeblock;
+					}
+				}
+
+				self::$codeblocks[] = $codeblock;
+				avia_sc_codeblock::$shortcodes_executed[] = ShortcodeHelper::$direct_calls;
+			}
+
+			/**
+			 * Problem encountered with WP shortcode parser not recognising js code as content.
+			 * We remove all content inside and insert our saved codeblocks later
+			 *
+			 * @since 4.2.2
+			 */
+			for( $key = count( $matches[0] ) - 1; $key >= 0; $key-- )
+			{
+				if( empty( $matches[5][ $key ] ) )
+				{
+					continue;
+				}
+
+				$code_length = strlen( $matches[5][ $key ][0] );
+				$code_start = $matches[5][ $key ][1];
+
+				$content = substr_replace( $content, '', $code_start, $code_length );
+			}
+
+			ShortcodeHelper::$direct_calls = $old_direct_calls;
+			ShortcodeHelper::$is_direct_call = $old_is_direct_call;
+
+			return $content;
+		}
+
+		/**
+		 * Replaces the placeholders inserted by the shortcodehandler with the generated results from
+		 * avia_sc_codeblock::code_block_extraction.
+		 *
+		 * @param string $content
+		 * @return string
+		 */
+		public function code_block_injection( $content )
+		{
+			if( empty( avia_sc_codeblock::$codeblocks ) )
+			{
+				return $content;
+			}
+
+			$pattern = '\[(\[?)(avia_codeblock_placeholder)(?![\w-])([^\]\/]*(?:\/(?!\])[^\]\/]*)*?)(?:(\/)\]|\](?:([^\[]*+(?:\[(?!\/\2\])[^\[]*+)*+)\[\/\2\])?)(\]?)';
+			$matches = array();
+			preg_match_all( '/' . $pattern . '/s', $content, $matches );
+
+			if( ! empty( $matches) && is_array( $matches ) )
+			{
+			    foreach( $matches[0] as $key => $placeholder )
+			    {
+			        if( ! empty( $matches[3][ $key ] ) )
+					{
+						$atts = shortcode_parse_atts( $matches[3][ $key ] );
+					}
+
+			        $id = ! empty( $atts['uid'] ) ? $atts['uid'] : 0;
+
+			        $codeblock = ! empty( self::$codeblocks[ $id ] ) ? self::$codeblocks[ $id ] : '';
+			        $content = str_replace( $placeholder, $codeblock, $content );
+			    }
+			}
+
+			return $content;
+		}
+	}
+}
+

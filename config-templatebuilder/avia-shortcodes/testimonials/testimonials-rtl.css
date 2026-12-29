@@ -1,0 +1,77 @@
+
+/* Testimonials RTL */
+
+.rtl .avia-testimonial {
+    border-right: none;
+    border-left-style: dashed;
+    border-left-width: 1px;
+}
+
+.rtl .avia-testimonial.avia-last-testimonial,
+.rtl .avia-grid-1-testimonials .avia-testimonial {
+    border-left: none;
+}
+
+.rtl .avia-testimonial-image {
+    float: right;
+    margin: 0 0 0 20px;
+}
+
+.rtl .avia-testimonial-meta {
+    margin-left: 0;
+    margin-right: 100px;
+}
+
+.rtl .av-minimal-grid-style .avia-testimonial-image {
+    margin: 0 0 0 15px;
+}
+
+.rtl .avia-testimonial.avia-first-testimonial {
+    padding-left: 20px;
+    padding-right: 0;
+}
+
+.rtl .avia-testimonial.avia-last-testimonial {
+    padding-right: 20px;
+    padding-left: 0;
+}
+
+.rtl .avia-slider-testimonials .avia-testimonial-meta {
+    margin: 13px 20px 0 0;
+}
+
+.rtl .avia-slider-testimonials .avia-testimonial-meta .avia-testimonial-image {
+    margin: 0 0 0 10px;
+}
+
+.rtl .avia-slider-testimonials .avia-testimonial-arrow-wrap {
+    left: auto;
+    right: 14px;
+}
+
+.rtl #top .avia-slider-testimonials:not(.av-large-testimonial-slider) .avia-slideshow-arrows a.prev-slide {
+    right: auto;
+    left: 45px;
+}
+
+.rtl #top .avia-slider-testimonials:not(.av-large-testimonial-slider) .avia-slideshow-arrows a.next-slide {
+    right: auto;
+    left: 0;
+}
+
+.rtl #top .av-large-testimonial-slider .avia-testimonial-meta-mini {
+    text-align: right;
+    float: right;
+}
+
+@media only screen and (max-width: 767px) {
+    .rtl.responsive .avia-testimonial {
+        border-left: none;
+    }
+}
+
+@media only screen and (max-width: 479px) {
+    .rtl.responsive .avia-grid-testimonials .avia-testimonial-meta {
+        margin-right: 0;
+    }
+}

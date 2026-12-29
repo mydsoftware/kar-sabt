@@ -1,0 +1,38 @@
+
+/* Icon Grid RTL */
+
+.rtl .avia-icongrid .av-icon-cell-item {
+    float: right;
+}
+
+.rtl .avia-icongrid-flipbox .av-icon-cell-item .avia-icongrid-flipback {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-icongrid-flipbox .av-icon-cell-item .avia-icongrid-front .avia-icongrid-inner,
+.rtl .avia-icongrid-flipbox .av-icon-cell-item .avia-icongrid-flipback .avia-icongrid-inner {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-icongrid-tooltip .av-icon-cell-item .avia-icongrid-front {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-icongrid-tooltip .av-icon-cell-item .avia-icongrid-front.bg-img .avia-icongrid-inner {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-icongrid-tooltip .av-icon-cell-item .avia-icongrid-content {
+    left: auto;
+    right: 7.5%;
+}
+
+.rtl .avia-icongrid-tooltip .av-icon-cell-item .avia-icongrid-content:after {
+    left: auto;
+    right: 50%;
+    transform: translateX(50%);
+}

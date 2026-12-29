@@ -1,0 +1,76 @@
+
+/* Slideshow RTL */
+
+.rtl .avia-slideshow-arrows a.next-slide {
+    left: 0;
+    right: auto;
+}
+
+.rtl .avia-slideshow-arrows a.prev-slide {
+    right: 0;
+    left: auto;
+}
+
+.rtl .prev-slide:before {
+    text-indent: 0px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
+
+.rtl .next-slide:before {
+    text-indent: -2px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+.rtl .avia-slideshow-dots {
+    left: auto;
+    right: 0;
+}
+
+.rtl .avia-caption {
+    left: auto;
+    right: 17px;
+}
+
+.rtl .caption_left .slideshow_caption {
+    left: auto;
+    right: 0;
+}
+
+.rtl .caption_right .slideshow_caption {
+    right: auto;
+    left: 0;
+}
+
+.rtl .caption_right .slideshow_caption .slideshow_inner_caption {
+    float: left;
+}
+
+.rtl .caption_bottom .slideshow_caption {
+    left: auto;
+    right: 0;
+}
+
+.rtl .caption_bottom .slideshow_caption .slideshow_inner_caption {
+    left: auto;
+    right: 0;
+}
+
+.rtl #top .avia-slideshow-button {
+    margin-right: 0;
+    margin-left: 20px;
+}
+
+.rtl .avia-multi-slideshow-button.avia-slideshow-button {
+    margin-right: 0;
+    margin-left: 20px;
+}
+
+.rtl .avia-multi-slideshow-button.avia-slideshow-button-2 {
+    margin-left: 0;
+}

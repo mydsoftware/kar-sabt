@@ -1,0 +1,24 @@
+
+/* Team Member RTL */
+
+.rtl .iconbox_icon {
+    float: right;
+    margin: 2px 0 0 10px;
+}
+
+.rtl .team-img-container .team-social {
+    left: 0;
+    right: 0;
+}
+
+.rtl .team-social-inner {
+    left: 0;
+    right: 0;
+}
+
+@media only screen and (max-width: 989px) {
+    .rtl.responsive.av-no-preview #top .avia-team-member .team-social {
+        left: 0;
+        right: 0;
+    }
+}

@@ -1,0 +1,270 @@
+/**
+ * Right-to-left layout for the Enfold theme options screen.
+ * Loaded after the framework admin styles so text, sidebar, and controls
+ * follow Persian/Arabic reading order.
+ */
+
+html[dir="rtl"] #avia_options_page,
+html[dir="rtl"] .avia_meta_box {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] #avia_options_page h1,
+html[dir="rtl"] #avia_options_page h2,
+html[dir="rtl"] #avia_options_page h3,
+html[dir="rtl"] #avia_options_page h4,
+html[dir="rtl"] #avia_options_page h5,
+html[dir="rtl"] #avia_options_page h6,
+html[dir="rtl"] #avia_options_page p,
+html[dir="rtl"] #avia_options_page label,
+html[dir="rtl"] #avia_options_page li,
+html[dir="rtl"] #avia_options_page a,
+html[dir="rtl"] #avia_options_page .avia_description,
+html[dir="rtl"] #avia_options_page .avia_heading,
+html[dir="rtl"] #avia_options_page .avia_logo,
+html[dir="rtl"] #avia_options_page .avia_page_title,
+html[dir="rtl"] #avia_options_page .avia_select_fake_val,
+html[dir="rtl"] #avia_options_page input[type="text"],
+html[dir="rtl"] #avia_options_page input[type="password"],
+html[dir="rtl"] #avia_options_page input[type="search"],
+html[dir="rtl"] #avia_options_page input[type="email"],
+html[dir="rtl"] #avia_options_page input[type="number"],
+html[dir="rtl"] #avia_options_page input[type="url"],
+html[dir="rtl"] #avia_options_page textarea,
+html[dir="rtl"] #avia_options_page select,
+html[dir="rtl"] .avia_meta_box,
+html[dir="rtl"] .avia_meta_box h4,
+html[dir="rtl"] .avia_meta_box label,
+html[dir="rtl"] .avia_meta_box .avia_description,
+html[dir="rtl"] .avia_meta_box input[type="text"],
+html[dir="rtl"] .avia_meta_box textarea,
+html[dir="rtl"] .avia_meta_box select {
+	font-family: inherit !important;
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] #avia_options_page .avia_sidebar_active .avia_options_page_sidebar {
+	float: right !important;
+	border-right: none !important;
+	border-left: 1px solid #e5e5e5 !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_sidebar_active .avia_options_page_content {
+	border-left: none !important;
+	border-right: 1px solid #e1e1e1 !important;
+	left: auto !important;
+	right: -1px !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_page_title {
+	background-position: right center !important;
+	padding: 0 30px 0 0 !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_header .avia_style_wrap {
+	right: auto !important;
+	left: 20px !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_logo {
+	text-align: right;
+}
+
+html[dir="rtl"] #avia_options_page ul.avia_footer_links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+html[dir="rtl"] #avia_options_page .avia_footer_links li {
+	float: right !important;
+	list-style: none;
+}
+
+html[dir="rtl"] #avia_options_page .avia_footer .avia_footer_save {
+	float: left !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_sidebar_active .avia_control,
+html[dir="rtl"] #avia_options_page .avia_control {
+	float: right !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_sidebar_active .avia_description,
+html[dir="rtl"] #avia_options_page .avia_description {
+	float: left !important;
+	padding-left: 0 !important;
+	padding-right: 30px !important;
+	text-align: right !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_sidebar_active .av_full_description .avia_description,
+html[dir="rtl"] #avia_options_page .avia_styling_wizard .avia_description,
+html[dir="rtl"] #avia_options_page .avia_styling_wizard .avia_control {
+	float: none !important;
+	width: 100% !important;
+	padding-right: 0 !important;
+	padding-left: 0 !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_section.avia_checkbox .avia_control {
+	float: right !important;
+	width: auto !important;
+	margin-left: 14px;
+}
+
+html[dir="rtl"] #avia_options_page .avia_section.avia_checkbox .avia_description,
+html[dir="rtl"] #avia_options_page.av-use-toggles .avia_sidebar_active .avia_checkbox .avia_description {
+	float: left !important;
+	width: calc(100% - 90px) !important;
+	position: static !important;
+	left: auto !important;
+	right: auto !important;
+	top: auto !important;
+	padding: 4px 0 0 !important;
+	text-align: right !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_heading ul,
+html[dir="rtl"] #avia_options_page .avia_description ul {
+	padding: 0 20px 0 0;
+}
+
+html[dir="rtl"] #avia_options_page .avia_description .avia-svg-icon {
+	margin-right: 0;
+	margin-left: 4px;
+}
+
+html[dir="rtl"] #avia_options_page .avia_description.av-icons .av-container-icons,
+html[dir="rtl"] #avia_options_page .avia_description.av-icons .av-popup-wrap,
+html[dir="rtl"] #avia_options_page .avia_description.av-icons .av-description-icon-wrap,
+html[dir="rtl"] #avia_options_page .avia_description.av-icons .av-read-more {
+	float: right;
+}
+
+html[dir="rtl"] #avia_options_page .avia_description.av-icons .av-description-icon-wrap {
+	margin-right: 0;
+	margin-left: 5px;
+}
+
+html[dir="rtl"] #wpwrap #avia_options_page .avia_style_wrap select,
+html[dir="rtl"] #wpwrap .avia_meta_box .avia_style_wrap select {
+	background-position: center left !important;
+	padding: 0 10px 0 45px !important;
+	text-align: right;
+}
+
+html[dir="rtl"] #wpwrap .avia_style_wrap .avia_select_unify:before {
+	content: "";
+	position: absolute;
+	top: 6px;
+	right: auto !important;
+	left: 3px !important;
+	width: 30px;
+	height: 18px;
+	margin-top: 7px;
+	opacity: 0.2;
+	border-left: none !important;
+	border-right: 1px solid;
+	background-image: url(../framework/images/layout/svg/select.svg);
+	background-size: 18px;
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+
+html[dir="rtl"] #avia_options_page .avia_select_fake_val,
+html[dir="rtl"] .avia_meta_box .avia_select_fake_val {
+	left: auto !important;
+	right: 0 !important;
+	text-align: right !important;
+	padding: 0 13px 0 42px !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_color_picker_div,
+html[dir="rtl"] .av-wizard-element .avia_color_picker_div {
+	right: auto !important;
+	left: 0 !important;
+}
+
+html[dir="rtl"] #wpwrap .av-wizard-element .avia_style_wrap .avia_color_picker,
+html[dir="rtl"] #avia_options_page .avia_color_picker {
+	padding-right: 13px !important;
+	padding-left: 55px !important;
+	direction: ltr;
+	text-align: left;
+}
+
+html[dir="rtl"] #avia_options_page #avia_quick_css textarea,
+html[dir="rtl"] #avia_options_page textarea.code,
+html[dir="rtl"] #avia_options_page .avia_colorpicker input {
+	direction: ltr;
+	text-align: left;
+}
+
+html[dir="rtl"] #avia_options_page .av-toggle-switch {
+	text-align: right !important;
+}
+
+html[dir="rtl"] #avia_options_page .av-toggle-switch label .toggle-track {
+	float: right !important;
+	margin-right: 0 !important;
+	margin-left: 15px !important;
+}
+
+html[dir="rtl"] #avia_options_page .av-toggle-switch .toggle-track:before {
+	right: auto !important;
+	left: 0 !important;
+}
+
+html[dir="rtl"] #avia_options_page .av-toggle-switch input[type="checkbox"]:checked + .toggle-track:before {
+	right: auto !important;
+	left: 27px !important;
+}
+
+html[dir="rtl"] #wpwrap #wpcontent #avia_options_page .avia_tab_container .tab-title-container {
+	left: auto !important;
+	right: -1px !important;
+}
+
+html[dir="rtl"] #wpwrap #wpcontent #avia_options_page .avia_tab_container .tab-title-container a {
+	float: right !important;
+	margin-right: 0 !important;
+	margin-left: -1px !important;
+}
+
+html[dir="rtl"] #wpwrap #avia_options_page .avia_section.av_2columns,
+html[dir="rtl"] #wpwrap #avia_options_page .avia_section.av_3columns,
+html[dir="rtl"] #wpwrap #avia_options_page .avia_section.av_3col,
+html[dir="rtl"] #avia_options_page .av-wizard-subcontainer,
+html[dir="rtl"] #avia_options_page .av-plugin-check-wrap {
+	float: right !important;
+}
+
+html[dir="rtl"] #wpwrap #avia_options_page .avia_section.av_2columns,
+html[dir="rtl"] #wpwrap #avia_options_page .avia_section.av_3columns,
+html[dir="rtl"] #wpwrap #avia_options_page .avia_section.av_3col {
+	padding: 5px 20px 5px 0 !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_upload_style_wrap .avia_button,
+html[dir="rtl"] #avia_options_page .avia_styling_wizard .avia_button {
+	float: left !important;
+}
+
+html[dir="rtl"] #avia_options_page .avia_section,
+html[dir="rtl"] #avia_options_page .avia_set,
+html[dir="rtl"] #avia_options_page .avia_single_set,
+html[dir="rtl"] #avia_options_page .avia_visual_set,
+html[dir="rtl"] #avia_options_page .avia_subpage_container,
+html[dir="rtl"] #avia_options_page .avia_active_container {
+	float: right;
+}
+
+html[dir="rtl"] .toplevel_page_avia #wpbody-content .notice,
+html[dir="rtl"] #wpwrap .notice.avia-admin-notices {
+	border-left: none;
+	border-right: 4px solid #0285bb;
+	text-align: right;
+}
