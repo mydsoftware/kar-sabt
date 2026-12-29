@@ -1,10 +1,8 @@
 /**
  * This file holds the main javascript functions needed for new version of the avia-media uploads with improved sorting options
  *
- * @author		Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.7
  * @package 	AviaFramework
  */
