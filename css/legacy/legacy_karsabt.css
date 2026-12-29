@@ -170,7 +170,6 @@ pre{
 }
 
 #top .avia-post-nav{
-	-webkit-transform: translate3d(0,0,0); /* fixes: https://kriesi.at/support/topic/next-previous-blog-post-bug/ */
 }
 
 .main_menu a,
