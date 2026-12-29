@@ -5,7 +5,6 @@
  *
  * @author		MYD Software
  * @copyright	Copyright (c) MYD Software
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
@@ -754,7 +753,7 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 
 			if( isset( $element['subtype'] ) )
 			{
-				//	is not used in Enfold up tp 4.8.3 - can be removed in a future version
+				//	is not used in Kar-Sabt up to 4.8.3 - can be removed in a future version
 				$mode = ' avia_advanced_upload';
 
 				if( ! is_numeric( $element['std'] ) && $element['std'] != '' )
