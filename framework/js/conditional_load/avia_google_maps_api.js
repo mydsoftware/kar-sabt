@@ -343,7 +343,6 @@
 		},
 
 		//	fix that maps scroll to marker info on pageload since version > 3.45 - we hide close icon with CSS
-		//	https://kriesi.at/support/topic/page-scrolls-to-google-maps-automatically-when-text-marker-is-shown/
 		_show_close_icon: function()
 		{
 			var _self = this;
