@@ -2,9 +2,8 @@
 /**
  * This file holds various helper functions that are needed by the frameworks BACKEND
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -1123,7 +1122,6 @@ if( ! function_exists( 'avia_backend_create_file' ) )
 				}
 
 				/**
-				 * @link https://kriesi.at/support/topic/bug-latest-update-causes-php-8-3-fatal-error-8-2-works/
 				 * @since 7.1.3
 				 */
 				$filecontent = $fsize > 0 ? fread( $handle, $fsize ) : '';
