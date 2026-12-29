@@ -167,11 +167,8 @@ if( ! class_exists( 'avia_adminpages', false ) )
 			$name = $this->avia_superobject->base_data['Title'];
 			$version = avia_get_theme_version();
 
-			$links = array(
-						'https://kriesi.at/documentation/enfold/'			=> __( 'Documentation', 'avia_framework' ),
-						'https://kriesi.at/support/'						=> __( 'Support', 'avia_framework' ),
-						'https://kriesi.at/documentation/enfold/changelog/'	=> trim( $name . ' ' . $version )
-					);
+			// Product documentation and support endpoints will be configured by Kar-Sabt.
+			$links = array();
 
 			/**
 			 * Allows to change the links shown in the backend footer
