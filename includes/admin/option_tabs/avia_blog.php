@@ -173,7 +173,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Single Post Navigation', 'avia_framework' ),
 			'desc'		=> __( 'Next and previous post links on single posts and portfolio items.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/blog-post/#single-post-navigation-and-swipe'
+								'url'	=> ''
 							],
 			'id'		=> 'disable_post_nav',
 			'type'		=> 'select',
@@ -196,7 +196,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/blog-post/#single-post-navigation-and-swipe'
+								'url'	=> ''
 							],
 			'id'		=> 'post_nav_swipe',
 			'type'		=> 'select',
