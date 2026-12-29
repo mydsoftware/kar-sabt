@@ -917,7 +917,6 @@ body .av-special-heading.blockquote > * {
     text-align: right;
 }
 
-/*	Fix	from https://github.com/KriesiMedia/wp-themes/issues/1194	*/
 #top.rtl .av-subnav-menu > li:first-child a {
     border-left-style: solid;
     border-left-width: 1px;
@@ -927,7 +926,6 @@ body .av-special-heading.blockquote > * {
     border-left: none;
 }
 
-/*	End fix	from https://github.com/KriesiMedia/wp-themes/issues/1194	*/
 
 .html_av-overlay-side-classic #top #wrap_all .av-burger-overlay #av-burger-menu-ul li a {
     text-align: right;
@@ -1001,7 +999,6 @@ body.rtl.rtl_columns  div .no_margin {
 	margin-right: 6%;
 }
 
-/* Fix for Layerslider text not displayed correctly (https://github.com/KriesiMedia/wp-themes/issues/1903)
 ================================================== */
 .rtl .ls-layers * {
 	direction: rtl;
@@ -1082,7 +1079,7 @@ body.rtl.rtl_columns  div .no_margin {
 	/*	fallback only - svg (left arrow for rtl) is set in avia_append_burger_menu() */
 	.html_av-submenu-hidden .av-submenu-indicator:empty:before {
 		content: "\E87c";
-		font-family: 'entypo-fontello-enfold';
+		font-family: 'entypo-fontello-karsabt';
 	}
 }
 
