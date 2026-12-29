@@ -668,12 +668,12 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 			{
 				if( true === $this->get_custom_page_object( 'maintenance', '', 'option_set' ) )
 				{
-					$note .= __( 'This page is set as the maintenance mode page (Enfold &raquo; Theme Options).', 'avia_framework' );
+					$note .= __( 'This page is set as the maintenance mode page (Kar-Sabt &raquo; Theme Options).', 'avia_framework' );
 					$visibiity = __( 'Outside maintenance mode, visitors cannot open this page. Logged-in users who can edit it still see it.', 'avia_framework' );
 				}
 				else
 				{
-					$note .= __( 'This page is set as the maintenance mode page, but it is not active (Enfold &raquo; Theme Options).', 'avia_framework' );
+					$note .= __( 'This page is set as the maintenance mode page, but it is not active (Kar-Sabt &raquo; Theme Options).', 'avia_framework' );
 					$add_visibility = false;
 				}
 
@@ -683,11 +683,11 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 			{
 				if( true === $this->get_custom_page_object( '404', '', 'option_set' ) )
 				{
-					$note .= __( 'This page is set as the custom 404 page (Enfold &raquo; Theme Options).', 'avia_framework' );
+					$note .= __( 'This page is set as the custom 404 page (Kar-Sabt &raquo; Theme Options).', 'avia_framework' );
 				}
 				else
 				{
-					$note .= __( 'This page is set as the custom 404 page, but it is not active (Enfold &raquo; Theme Options).', 'avia_framework' );
+					$note .= __( 'This page is set as the custom 404 page, but it is not active (Kar-Sabt &raquo; Theme Options).', 'avia_framework' );
 					$add_visibility = false;
 				}
 
@@ -698,11 +698,11 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 			{
 				if( true === $this->get_custom_page_object( 'footer_page', '', 'option_set' ) )
 				{
-					$note .= __( 'This page is set as the footer (Enfold &raquo; Footer).', 'avia_framework' );
+					$note .= __( 'This page is set as the footer (Kar-Sabt &raquo; Footer).', 'avia_framework' );
 				}
 				else
 				{
-					$note .= __( 'This page is set as the footer, but it is not active (Enfold &raquo; Footer).', 'avia_framework' );
+					$note .= __( 'This page is set as the footer, but it is not active (Kar-Sabt &raquo; Footer).', 'avia_framework' );
 					$add_visibility = false;
 				}
 
