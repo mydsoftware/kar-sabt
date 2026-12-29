@@ -4,7 +4,6 @@
  *
  * @author		MYD Software
  * @copyright	Copyright (c) MYD Software
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
@@ -2162,45 +2161,7 @@ if( ! function_exists( 'avia_debugging_info' ) )
 
 		$info .= 'Compress: CSS:' . $comp_levels[ avia_get_option( 'merge_css', 'avia-module' ) ] . ' - JS:' . $comp_levels[ avia_get_option( 'merge_js', 'avia-module' ) ] . "\n";
 
-		$token = trim( avia_get_option( 'updates_envato_token' ) );
-		$username = avia_get_option( 'updates_username' );
-		$API = avia_get_option( 'updates_api_key' );
-
-		$updates = 'disabled';
-
-		if( ! empty( $token ) )
-		{
-			$token_state = trim( avia_get_option( 'updates_envato_token_state' ) );
-			$verified_token = trim( avia_get_option( 'updates_envato_verified_token' ) );
-
-			if( empty( $token_state ) )
-			{
-				$updates = 'enabled - unverified Envato token';
-			}
-			else
-			{
-				/**
-				 * Compare the token against the last verified token.
-				 *
-				 * This compared $token_state, which holds a 'Y/m/d H:i' timestamp,
-				 * against a token string - so it could never match and every site
-				 * reported its token as changed and unverified.
-				 */
-				$updates = $token == $verified_token ? 'enabled - verified token' : 'enabled - token has changed and not verified';
-			}
-		}
-		else if( $username && $API )
-		{
-			$updates = 'enabled';
-			if( isset( $_GET['username'] ) )
-			{
-				$updates .=  " ({$username})";
-			}
-
-			$updates .= ' - deprecated Envato API - register Envato Token';
-		}
-
-		$info .= 'Updates: ' . $updates . "\n";
+		$info .= 'Updates: manual installation until the Kar-Sabt updater is released.' . "\n";
 
 		/**
 		 *
