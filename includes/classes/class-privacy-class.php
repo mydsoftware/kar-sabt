@@ -1636,7 +1636,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 *
 		 * @author tinabillinger
 		 * @since 4.3
-		 * @since 4.5.7.2 modified by Günter - moved from functions-enfold.php
+		 * @since 4.5.7.2 maintained by MYD Software - moved from functions-karsabt.php
 		 */
 		public function handler_wp_footer_cookie_consent_bar()
 		{
