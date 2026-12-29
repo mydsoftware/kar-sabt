@@ -4,7 +4,7 @@
  * Moved from functions.php
  *
  * @since 7.0
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
@@ -428,7 +428,7 @@ if( ! function_exists( 'av_comment_field_order_reset' ) )
 	 * Comment form order
 	 * Restore comment form order to look like previous versions were comment field is below name/mail/website
 	 *
-	 * @author Kriesi
+	 * @author MYD Software
 	 * @since 4.5
 	 * @param array $fields
 	 * @return array
