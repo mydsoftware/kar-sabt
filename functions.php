@@ -6,7 +6,7 @@
  * ========================================================================================================
  *
  * @since 1.0
- * @since 7.0			split into several files in /includes/classes, /includes/config-enfold, /includes/helpers
+ * @since 7.0			split into several files in /includes/classes, /includes/config-karsabt, /includes/helpers
  */
 if (!defined('ABSPATH')) {
 	exit;
