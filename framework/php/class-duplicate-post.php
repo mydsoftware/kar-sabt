@@ -5,7 +5,7 @@
  * @based on woocommerce\includes\admin\class-wc-admin-duplicate-product.php
  *
  * @since 5.6.9
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'AVIA_FW' ) ) { exit( 'No direct script access allowed' ); }
 
