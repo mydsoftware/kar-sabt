@@ -105,7 +105,6 @@ if( ! function_exists( 'avia_remove_search_parameter' ) )
 {
 	/**
 	 * Allow ?s=xxx only with homepage url or search page to avoid sql injection
-	 * @link https://kriesi.at/support/topic/cgi-generic-sql-injection-blind/
 	 *
 	 * @since 6.0.4
 	 * @param WP_Query $query
@@ -408,7 +407,7 @@ if( ! function_exists( 'avia_disable_portfolio_sessions' ) )
 	/**
 	 * disbales the session cookie for breadcrumb when breadcrumb navigation is disabled globaly
 	 * 
-	 * @author Kriesi
+	 * @author MYD Software
 	 * @since 4.4
 	 */
 	function avia_disable_portfolio_sessions()
