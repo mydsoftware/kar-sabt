@@ -17,7 +17,7 @@ $avia_elements[] = array(
 			'desc'		=> __( 'Show footer widgets and the socket (bottom bar), or use a page as your footer. Each page can override this.', 'avia_framework' ),
 			'attention'	=> $desc1,
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/footer/#overview-and-settings'
+							'url'	=> ''
 						],
 			'id'		=> 'display_widgets_socket',
 			'type'		=> 'select',
@@ -49,7 +49,7 @@ $avia_elements[] = array(
 			'desc'			=> $desc2,
 			'attention'		=> $att2,
 			'docu'			=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/footer/#use-a-page-as-footer'
+								'url'	=> ''
 							],
 			'id'			=> 'footer_page',
 			'type'			=> 'select',
@@ -76,7 +76,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Footer Behavior', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/footer/#curtain-footer'
+							'url'	=> ''
 						],
 			'id'		=> 'footer_behavior',
 			'type'		=> 'select',
@@ -165,7 +165,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Copyright', 'avia_framework' ),
 			'desc'		=> __( 'Text in the socket at the bottom of your site, for example:', 'avia_framework' ) . '<br/><strong>&copy; ' . __( 'Copyright','avia_framework' ) . '  - ' . get_bloginfo( 'name' ) . '</strong>',
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/footer/#copyrights-info'
+							'url'	=> ''
 						],
 			'id'		=> 'copyright',
 			'type'		=> 'text',
