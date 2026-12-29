@@ -5,7 +5,6 @@
  *
  * @author MYD Software
  * @copyright Copyright (c) MYD Software
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
@@ -105,7 +104,7 @@ if( ! class_exists( 'avia_megamenu', false ) )
 		public function update_menu( $menu_id, $menu_item_db )
 		{
 			/**
-			 * @used_by					functions-enfold.php  avia_menu_button_style_save()			10
+			 * @used_by					functions-karsabt.php  avia_menu_button_style_save()			10
 			 * @used_by					
 			 * @since ???
 			 * @param array $check
