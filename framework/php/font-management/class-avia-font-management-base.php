@@ -3,7 +3,7 @@
  * Base class that handles upload and storage of Fonts (icon-fonts and type-fonts) in backend
  * and provides functions for frontend
  *
- * @author		Günter
+ * @author MYD Software
  * @since		4.3
  */
 
