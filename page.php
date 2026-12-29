@@ -9,7 +9,7 @@
 	get_header();
 
 	/**
-	 * @used_by				enfold\config-wpml\config.php				10
+	 * @used_by				karsabt\config-wpml\config.php				10
 	 * @since 4.5.1
 	 */
 	do_action( 'ava_page_template_after_header' );
