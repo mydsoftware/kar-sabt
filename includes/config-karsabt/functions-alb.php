@@ -4,7 +4,7 @@
  * Moved from functions.php and functions-enfold.php
  *
  * @since 7.0
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
@@ -16,7 +16,7 @@ if( ! function_exists( 'av_builder_meta_box_elements_content' ) )
 	 * e.g. with sdding page as footer feature we need to adjust select box content of footer settings
 	 *
 	 * @since 4.2.7
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @param array $elements
 	 * @return array
 	 */
