@@ -169,7 +169,6 @@ body .unit.alpha, body .units.alpha {
 
 	.responsive #top #wrap_all .av-layout-grid-container .av-break-at-tablet .av_one_full,
 	.responsive #top #wrap_all .av-layout-grid-container .av-break-at-tablet-flextable .av_one_full{
-		margin-bottom: 0;		/*  https://github.com/KriesiMedia/wp-themes/issues/4095  */
 	}
 }
 
@@ -257,7 +256,6 @@ body .unit.alpha, body .units.alpha {
 	}
 
 	.responsive #top #wrap_all .av-layout-grid-container .av_one_full{
-		margin-bottom: 0;		/*  https://github.com/KriesiMedia/wp-themes/issues/4095  */
 	}
 }
 /* #Mobile (Landscape)
@@ -507,7 +505,6 @@ div .av_one_tenth {
 		width: 48%;
 	}
 
-	/* added 4.8.9.1  broken layout with 25% width  https://kriesi.at/support/topic/4-column-layout-issues-on-ipad/  */
 	.responsive #top .no_margin.av_one_fourth{
 		margin-left: 0;
 		width: 50%;
