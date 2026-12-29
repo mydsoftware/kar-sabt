@@ -3,7 +3,7 @@
  * Adds logic for special pages like 404, maintainance mode, footer page
  *
  * @since 4.5.2
- * @author guenter
+ * @author MYD Software
  */
 if( ! defined( 'ABSPATH' ) )   { exit; }		    // Exit if accessed directly
 
@@ -214,7 +214,7 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 		 * Currently only a page that is selected to be used as footer
 		 *
 		 * @since 4.2.7
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param string $original_template
 		 * @return string
 		 */
@@ -326,7 +326,6 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 			}
 
 			/**
-			 * https://kriesi.at/support/topic/exclude-pages-from-maintenance/
 			 *
 			 * @since 5.1
 			 * @param array $excluded_ids
@@ -553,7 +552,6 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 			/**
 			 * Fixes issue which puts page ID to 'post__not_in' even for query, which has it at 'post__in' (query the page object).
 			 * Some plugins (like User Role Editor Pro) respects 'post__not_in' with higher priority than WP_Query does and remove it.
-			 * https://kriesi.at/support/topic/user-role-editor-bug/#post-1179446
 			 *
 			 * @since 4.7.2.1
 			 */
@@ -641,7 +639,7 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 		 * cannot be accessed in frontend by non logged in users
 		 *
 		 * @since 4.2.7
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $params
 		 * @return array
 		 */
@@ -736,7 +734,7 @@ if( ! class_exists( 'Avia_Custom_Pages', false ) )
 		 * On the Page Overview screen in the backend ( wp-admin/edit.php?post_type=page ) this functions appends a descriptive post state to a page for easier recognition
 		 *
 		 * @since 4.3 / 4.5.2
-		 * @author Kriesi / Günter
+		 * @author MYD Software / Günter
 		 * @param array $post_states
 		 * @param WP_Post $post
 		 * @return array
