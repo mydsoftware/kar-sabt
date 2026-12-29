@@ -7,7 +7,7 @@ namespace aviaFramework\base;
  *
  * In case defined( 'WP_DEBUG' ) errorhandling and message are used to show the problem.
  *
- * @added_by Günter
+ * @maintained_by MYD Software
  * @since 5.3
  */
 if( ! defined( 'ABSPATH' ) ) { exit; }
