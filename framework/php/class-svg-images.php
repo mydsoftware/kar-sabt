@@ -4,7 +4,7 @@
  *
  *
  * @since 4.8.7
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'AVIA_FW' ) ) { exit( 'No direct script access allowed' ); }
 
@@ -251,7 +251,6 @@ if( ! class_exists( 'aviaSVGImages', false ) )
 					curl_setopt( $curlSession, CURLOPT_RETURNTRANSFER, true );
 
 					/**
-					 * https://kriesi.at/support/topic/long-page-loading-ends-with-50x-due-to-false-svg-logo-url/
 					 *
 					 * @since 5.6.7
 					 */
