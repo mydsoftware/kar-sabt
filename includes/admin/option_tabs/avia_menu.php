@@ -130,7 +130,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Menu Items For Desktop', 'avia_framework' ),
 			'desc'		=> __( 'Show the menu as text or as a burger icon. The icon is also used on tablets and phones.', 'avia_framework' ),
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/menu/#burgermobile-menu-activation'
+							'url'	=> ''
 						],
 			'id'		=> 'menu_display',
 			'type'		=> 'select',
