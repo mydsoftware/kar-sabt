@@ -41,7 +41,7 @@ if ( ! class_exists( __NAMESPACE__ . '\avia_fb_likebox', false ) )
 			parent::__construct( $id_base, $name, $widget_options );
 
 			$this->defaults = array(
-								'url'				=> 'https://www.facebook.com/kriesi.at',
+								'url'				=> '',
 								'title'				=> __( 'Follow us on Facebook', 'avia_framework' ),
 								'fb_link'			=> '',
 								'fb_banner'			=> '',
