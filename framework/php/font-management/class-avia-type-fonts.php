@@ -970,7 +970,7 @@ if( ! class_exists( 'AviaTypeFonts', false ) )
 					{
 						case 'custom':
 							$fonts = $this->custom_font_select_list();
-							$optgroup = __( 'Uploaded Fonts (located at Enfold -> Import/Export)', 'avia_framework' );
+							$optgroup = __( 'Uploaded Fonts (located at Kar-Sabt -> Import/Export)', 'avia_framework' );
 							break;
 						case 'websafe':
 							$fonts = $this->websafe_fonts_select_list();
