@@ -4,7 +4,7 @@
  * Moved from functions.php
  *
  * @since 7.0
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
