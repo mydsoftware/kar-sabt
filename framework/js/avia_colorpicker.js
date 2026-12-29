@@ -5,7 +5,7 @@
  *
  * Dual licensed under the MIT and GPL licenses
  *
- * Modified by Kriesi:
+ * Maintained by MYD Software:
  * merged all javascript files to one file and added the function call at the beginning. Also renamed the plugin to circumvent compatibility issues
  */
 jQuery(function($)
@@ -314,7 +314,7 @@ jQuery(function($)
 			},
 			hide = function (ev) {
 
-				//Kriesi
+				// MYD Software
 				if($(ev.target).data() && $(ev.target).data('colorpickerId') == ev.data.cal.attr('id')) return;
 
 				if (!isChildOf(ev.data.cal.get(0), ev.target, ev.data.cal.get(0))) {
