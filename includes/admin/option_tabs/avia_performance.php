@@ -34,7 +34,7 @@ $avia_elements[] = array(
 $desc  = __( 'Load smaller CSS and JavaScript files to speed up your site.', 'avia_framework' );
 $att1  = __( 'Merging can cause problems on some servers and while you are still editing CSS or scripts.', 'avia_framework' );
 
-// $desc .= '<strong>' . __( 'Starting with Enfold 5.2:', 'avia_framework' ) . ' </strong>';
+// $desc .= '<strong>' . __( 'Starting with Kar-Sabt 5.2:', 'avia_framework' ) . ' </strong>';
 // $desc .= __( 'Minified versions of all theme css and js files have been added which are also used when you choose file merging. If you make changes to a core theme files and cannot provide a correct minimized file and use merging please delete the .min file and we will minify the original file for you on the fly.', 'avia_framework' );
 
 $avia_elements[] = array(
