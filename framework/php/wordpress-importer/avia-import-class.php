@@ -572,7 +572,7 @@ if( ! class_exists( 'avia_wp_import', false ) )
 			@ini_set( 'max_execution_time', 300 );
 
 			$slider = urlencode( $layerslider );
-			$remoteURL = 'https://kriesi.at/themes/wp-content/uploads/avia-sample-layerslides/' . $slider . '.zip';
+			$remoteURL = '' . $slider . '.zip';
 
 			$uploads = wp_upload_dir();
 			$downloadPath = $uploads['basedir'] . '/lsimport.zip';
