@@ -3,7 +3,6 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 /*
 * Please do not modify this file on your child theme to add scripts to Footer (before closing of Body tag) section.
-* Refer to this post - https://kriesi.at/documentation/enfold/add-custom-js-or-php-script/#add-a-script-to-footer-section and use functions.php file instead
 */
 
 global $avia_config;
@@ -89,7 +88,6 @@ global $avia_config;
 
 				/**
 				 * Remove leading <p> tag that is added by 'the_content' filter
-				 * https://kriesi.at/support/topic/small-gutenburg-issue/
 				 *
 				 * @since 4.8.8
 				 */
@@ -216,14 +214,11 @@ global $avia_config;
 
 			// you can filter and remove the backlink with an add_filter function
 			// from your themes (or child themes) functions.php file if you dont want to edit this file
-			// you can also remove the kriesi.at backlink by adding [nolink] to your custom copyright field in the admin area
 			// you can also just keep that link. I really do appreciate it ;)
-			$kriesi_at_backlink = kriesi_backlink( get_option( THEMENAMECLEAN . "_initial_version" ), 'Enfold' );
 
 
 			if( $copyright && strpos( $copyright, '[nolink]' ) !== false )
 			{
-				$kriesi_at_backlink = '';
 				$copyright = str_replace( '[nolink]', '', $copyright );
 			}
 
@@ -255,7 +250,6 @@ global $avia_config;
 				<footer class='container_wrap socket_color' id='socket' <?php echo $aria_label . ' ' . avia_markup_helper( array( 'context' => 'footer' ) ); ?>>
                     <div class='container'>
 
-                        <span class='copyright'><?php echo $copyright . $kriesi_at_backlink; ?></span>
 
                         <?php
                         	if( avia_get_option( 'footer_social', 'disabled' ) != 'disabled' )
