@@ -104,7 +104,7 @@ if( ! class_exists( 'avia_responsive_mega_menu', false ) )
 			$this->top_menu = avia_get_option( 'header_position', 'header_top' ) == 'header_top' ? true : false;
 
 			/**
-			 * Allows to alter default settings Enfold-> Main Menu -> General -> Menu Items for Desktop
+			 * Allows to alter default settings Kar-Sabt -> Main Menu -> General -> Menu Items for Desktop
 			 * @since 4.4.2
 			 */
 			$this->icon_menu = apply_filters( 'avf_burger_menu_active', avia_is_burger_menu(), $this );
@@ -198,7 +198,7 @@ if( ! class_exists( 'avia_responsive_mega_menu', false ) )
 			}
 
 			/**
-			 * @used_by			..\includes\config-enfold\functions-enfold.php    avia_menu_item_filter()    10
+			 * @used_by			..\includes\config-karsabt\functions-karsabt.php    avia_menu_item_filter()    10
 			 * @since ?????
 			 * @param object $item
 			 * @return object
