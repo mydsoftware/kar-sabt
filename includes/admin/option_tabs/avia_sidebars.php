@@ -96,7 +96,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Sidebar On Smartphones', 'avia_framework' ),
 			'desc'		=> __( 'Show the sidebar on phones, below the content.', 'avia_framework' ),
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/sidebar/#show-or-hide-sidebar-on-mobile-devices'
+							'url'	=> ''
 						],
 			'id'		=> 'smartphones_sidebar',
 			'type'		=> 'checkbox',
