@@ -52,7 +52,7 @@ if( ! function_exists( 'portfolio_register' ) )
 				);
 
 		/**
-		 * Custom value added by Enfold:
+		 * Custom value added by Kar-Sabt:
 		 *
 		 *  - supress "Edit Table" selectbox in WP write settings screen and ignore modify of CPT edit table columns
 		 *
