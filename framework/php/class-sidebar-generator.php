@@ -2,9 +2,8 @@
 /**
  * This file holds the avia_sidebar class which is needed to build sidebars on the fly
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.9
  * @package 	AviaFramework
@@ -90,7 +89,6 @@ if( ! class_exists( 'avia_sidebar', false ) )
 			add_action( 'load-widgets.php', array( $this, 'add_sidebar_area' ), 100);
 
 			/**
-			 * https://github.com/KriesiMedia/wp-themes/issues/4217
 			 * Scripts get enqueued twice ( class avia_adminpages reads all directory files !! )
 			 *
 			 * @since 5.6.6  removed
