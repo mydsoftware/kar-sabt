@@ -2,9 +2,8 @@
 /**
  * This file holds various ajax functions that hook into wordpress admin-ajax.php script with the generic "wp_".$_POST['action'] hook
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -636,7 +635,7 @@ if( ! function_exists( 'avia_ajax_delete_demo_files' ) )
 	 * Delete downloaded demo files from user server
 	 *
 	 * @since 4.8.2
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 */
 	function avia_ajax_delete_demo_files()
 	{
