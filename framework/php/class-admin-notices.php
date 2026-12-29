@@ -553,7 +553,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaAdminNotices', false ) )
 			 * Add custom definition files for admin notice boxes messages.
 			 * Make sure to return valid file paths as there is no check if the file exists
 			 *
-			 * @used_by								\enfold\updates\helperCompatUpdate		10
+			 * @used_by								\karsabt\updates\helperCompatUpdate		10
 			 * @since 6.0
 			 * @param string[] $custom_include_files
 			 * @return string[]
@@ -942,7 +942,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaAdminNotices', false ) )
 
 			/**
 			 * see WP core ..\wp-admin\js\common.js makeNoticesDismissible()
-			 * To avoid DOM problems we add this here hardcoded and in ..\enfold\framework\js\conditional_load\avia_admin_notices.js
+			 * To avoid DOM problems we add this here hardcoded and in ..\karsabt\framework\js\conditional_load\avia_admin_notices.js
 			 */
 			$output = '';
 			$output .= "<div {$classes} {$data_settings} {$data_nonce}>";
