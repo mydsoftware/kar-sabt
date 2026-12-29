@@ -12,7 +12,7 @@
  *
  * Currntly only support for icon fonts that follow the standards of http://fontello.com/
  *
- * @author		Günter
+ * @author MYD Software
  * @since		4.3
  */
 
