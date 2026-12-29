@@ -3,7 +3,7 @@
  * Contains the Welcome Notice for a new installed theme
  *
  * @since 6.0
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
