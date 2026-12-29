@@ -15,9 +15,6 @@ $avia_elements[] = array(
 			'slug'		=> 'newsletter',
 			'name'		=> 	__( 'Newsletter Via Mailchimp', 'avia_framework' ),
 			'desc'		=> __( 'To use newsletter features, create a Mailchimp account and enter your API key below.', 'avia_framework' ) . "<br/><br/><a href='https://admin.mailchimp.com/account/api' target='_blank' rel='noopener noreferrer'>" . __( 'You can find your API key here', 'avia_framework' ) . '</a>',
-			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/mailchimp-signup/#finding-and-entering-your-api-key'
-							],
 			'type'		=> 'heading',
 			'std'		=> '',
 			'nodescription'	=> true
