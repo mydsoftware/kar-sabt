@@ -2,10 +2,8 @@
  * This file holds the main javascript functions needed to clone option groups and improve those form elements with
  * js behaviour
  *
- * @author		Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
