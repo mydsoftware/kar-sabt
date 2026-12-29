@@ -70,13 +70,13 @@ if (!current_theme_supports('avia_enable_widgets_block_editor')) {
  *
  * @since 7.0
  */
-require_once('includes/config-enfold/init-exclude-plugin-configs.php');
-require_once('includes/config-enfold/init-base-data.php');
-require_once('includes/config-enfold/init-support.php');
-require_once('includes/config-enfold/functions-wp-core.php');
-require_once('includes/config-enfold/functions-framework.php');
-require_once('includes/config-enfold/functions-enqueue.php');
-require_once('includes/config-enfold/functions-alb.php');
+require_once('includes/config-karsabt/init-exclude-plugin-configs.php');
+require_once('includes/config-karsabt/init-base-data.php');
+require_once('includes/config-karsabt/init-support.php');
+require_once('includes/config-karsabt/functions-wp-core.php');
+require_once('includes/config-karsabt/functions-framework.php');
+require_once('includes/config-karsabt/functions-enqueue.php');
+require_once('includes/config-karsabt/functions-alb.php');
 
 
 /*
@@ -277,14 +277,14 @@ require_once('includes/admin/class-helper-compat-update.php');			// include help
 /**
  *  register custom functions that are not related to the framework but necessary for the theme to run
  */
-require_once('includes/config-enfold/functions-enfold.php');
+require_once('includes/config-karsabt/functions-karsabt.php');
 
 
 /**
  * disable loading of file when option is not selected
  */
 if (!empty(avia_get_option('old_browser_support'))) {
-	require_once('includes/config-enfold/functions-legacy-browser.php');
+	require_once('includes/config-karsabt/functions-legacy-browser.php');
 }
 
 /**
