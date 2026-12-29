@@ -1,10 +1,8 @@
 /**
  * This file holds the main javascript functions needed for the google maps widget in backend (get coordinates from address, etc.)
  *
- * @author		Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.1
  * @package 	AviaFramework
  */
