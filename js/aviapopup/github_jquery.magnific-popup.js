@@ -1,7 +1,7 @@
 /*! Magnific Popup - v1.2.2 - 2022-04-11
 * http://dimsemenov.com/plugins/magnific-popup/
 * Copyright (c) 2016 Dmitry Semenov; */
-/* slightly modified by www.kriesi.at / guenter - see changelog		*/
+/* slightly modified by MYD Software - see changelog		*/
 ;(function (factory) {
 if (typeof define === 'function' && define.amd) {
  // AMD. Register as an anonymous module.
