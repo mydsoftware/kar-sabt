@@ -321,9 +321,7 @@ if( ! function_exists( 'avia_fw_load_backend_files' ) )
 		/**
 		 * The optional vendor updater is skipped when Kar-Sabt manages its own updates
 		 */
-		if ( ! current_theme_supports( 'avia_manual_updates_only' ) ) {
-			require( AVIA_PHP . 'auto-updates/class-avia-auto-updates.php' );
-		}
+		// Kar-Sabt updates are managed by the product updater, not the legacy vendor updater.
 	}
 }
 
@@ -345,10 +343,6 @@ else
 	 *
 	 * @since 8.3.1
 	 */
-	if( ( wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) && ! current_theme_supports( 'avia_manual_updates_only' ) )
-	{
-		require_once( AVIA_PHP . 'auto-updates/class-avia-auto-updates.php' );
-	}
 }
 
 /**
