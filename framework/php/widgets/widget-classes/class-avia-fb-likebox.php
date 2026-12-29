@@ -339,7 +339,7 @@ if ( ! class_exists( __NAMESPACE__ . '\avia_fb_likebox', false ) )
 			/**
 			 * Change language code for facebook page widget
 			 *
-			 * @used_by		enfold\config-wpml\config.php				10
+			 * @used_by		karsabt\config-wpml\config.php				10
 			 * @since 4.3.2
 			 */
 			$langcode = apply_filters( 'avf_fb_widget_lang_code', $langcode, 'fb-page' );
