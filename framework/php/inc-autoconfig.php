@@ -42,7 +42,19 @@ if( ! defined( 'AVIA_BASE_URL' ) )
 if( function_exists( 'wp_get_theme' ) )
 {
 	$wp_theme_obj = wp_get_theme();
-	$avia_base_data['prefix'] = $avia_base_data['Title'] = $wp_theme_obj->get( 'Name' );
+	$avia_base_data['Title'] = $wp_theme_obj->get( 'Name' );
+
+	// Keep the internal option namespace stable and migrate existing installations safely.
+	$avia_base_data['prefix'] = 'karsabt';
+
+	if ( function_exists( 'get_option' ) && function_exists( 'add_option' ) ) {
+		$legacy_options = get_option( 'avia_options_enfold', null );
+		$current_options = get_option( 'avia_options_karsabt', null );
+
+		if ( null === $current_options && is_array( $legacy_options ) ) {
+			add_option( 'avia_options_karsabt', $legacy_options, '', 'no' );
+		}
+	}
 }
 
 // get themedata lower versions
