@@ -3,7 +3,7 @@
  * Download demo files from external server
  *
  * @since 4.8.2
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'AVIA_FW' ) )	{	exit( 'No direct script access allowed' );	}
 
@@ -46,14 +46,13 @@ if( '' === $import_dir )
 }
 
 /**
- * Only allow downloads from the first party demo download server. Self hosted demos ( set up via
- * the 'avf_demo_import_settings' filter ) can add their host with this filter.
+ * Only allow explicitly configured first-party demo download hosts.
  *
  * @since 8.1
  * @param string[] $hosts
  * @return string[]
  */
-$allowed_hosts = apply_filters( 'avf_demo_import_download_hosts', array( 'kriesi.at' ) );
+$allowed_hosts = apply_filters( 'avf_demo_import_download_hosts', array() );
 $allowed_hosts = array_map( 'strtolower', (array) $allowed_hosts );
 $download_host = strtolower( (string) wp_parse_url( $_REQUEST['download_url'], PHP_URL_HOST ) );
 
