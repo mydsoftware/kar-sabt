@@ -3,7 +3,6 @@
 
 	/*
 	* Please do not modify this file on your child theme to add scripts to Head section.
-	* Refer to this post - https://kriesi.at/documentation/enfold/add-custom-js-or-php-script/#add-a-script-to-head-section and use functions.php file instead
 	*/
 
 	global $avia_config;
@@ -15,7 +14,7 @@
 	 * Allow to overwrite the option setting for using the standard lightbox
 	 * Make sure to return 'disabled' to deactivate the standard lightbox - all checks are done against this string
 	 *
-	 * @added_by Günter
+	 * @maintained_by MYD Software
 	 * @since 4.2.6
 	 * @param string $use_standard_lightbox				'lightbox_active' | 'disabled'
 	 * @return string									'lightbox_active' | 'disabled'
