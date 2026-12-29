@@ -27,7 +27,7 @@ if( ! function_exists( 'avia_lang_setup' ) )
 	 * Only way to avoid this is to check if file exists and do not call load_theme_textdomain()
 	 * And we also need to check that we do not load it twice.
 	 *
-	 * @link https://kriesi.at/support/topic/5-6-vs-5-5-upgrade-breaks-site-functions-php-avia_lang_setup/
+	 * @link WordPress language setup compatibility note
 	 *
 	 * @since 5.6.1
 	 */
@@ -135,7 +135,7 @@ if ( ! function_exists( '_wp_render_title_tag' ) )
 if( ! function_exists( 'avia_add_admin_body_class' ) )
 {
 	/**
-	 * Add a class to identify that enfold is used
+	 * Add a class to identify that Kar-Sabt is active
 	 *
 	 * @since 4.7.4.1
 	 * @param string $classes
