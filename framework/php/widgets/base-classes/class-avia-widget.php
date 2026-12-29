@@ -4,7 +4,7 @@ namespace aviaFramework\widgets\base;
 /**
  * Base class for widgets
  *
- * @author guenter
+ * @author MYD Software
  * @since 4.9				Code was moved from class-framework-widgets.php
  */
 if( ! defined( 'AVIA_FW' ) ) {  exit( 'No direct script access allowed' );  }
@@ -162,7 +162,7 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Widget', false ) )
 		 * Output the <option> tag for a series of numbers and set the selected attribute
 		 *
 		 * @since 4.3.2
-		 * @added_by günter
+		 * @maintained_by MYD Software
 		 * @param int $start
 		 * @param int $end
 		 * @param string $selected
@@ -183,7 +183,7 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Widget', false ) )
 		 * Output the <option> tag for a key - value array and set the selected attribute
 		 *
 		 * @since 4.3.2
-		 * @added_by günter
+		 * @maintained_by MYD Software
 		 * @param array $options
 		 * @param type $selected
 		 * @return string
