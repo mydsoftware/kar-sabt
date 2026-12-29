@@ -569,6 +569,9 @@ if( ! class_exists( 'avia_wp_import', false ) )
 		 */
 		protected function import_layerslides( $layerslider )
 		{
+			// Remote vendor demo packages are not part of Kar-Sabt.
+			return;
+
 			@ini_set( 'max_execution_time', 300 );
 
 			$slider = urlencode( $layerslider );
