@@ -225,7 +225,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Menu And Logo Position', 'avia_framework' ),
 			'desc'		=> __( 'Where the logo and main menu sit in the header.', 'avia_framework' ),
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/header/#header-setup'
+							'url'	=> ''
 						],
 			'id'		=> 'header_layout',
 			'type'		=> 'select',
