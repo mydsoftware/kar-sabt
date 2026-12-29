@@ -7,13 +7,11 @@
  *
  * As first step we limit this to contact forms (context av_contact_form) - but it can be extended in future.
  *
- * @author		Günter for Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
- * @since		Enfold 4.5.7.2
+ * @since		Kar-Sabt 4.5.7.2
  */
 (function($)
 {
@@ -185,7 +183,6 @@
 				new_submit.attr( 'title', this.validate_submit );
 			}
 
-			//	added 4.8.6.4 https://kriesi.at/support/topic/google-analytics-on-click-bug/
 			var analytics_check = new_submit.attr( 'onclick' );
 			if( 'undefined' != typeof analytics_check )
 			{
