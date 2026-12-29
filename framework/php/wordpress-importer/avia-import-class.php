@@ -216,7 +216,7 @@ if( ! class_exists( 'avia_wp_import', false ) )
 		 * The remap is a literal string replace, so an attachment exported as
 		 * http://example.com/x.jpg never matches content that links to
 		 * https://example.com/x.jpg. In the Studio demo that mismatch is exactly why
-		 * three element templates kept loading their images from kriesi.at although the
+		 * three element templates kept loading their images from previous vendor demo server although the
 		 * files were shipped in the package and imported correctly - a customer's site
 		 * silently hotlinked ours, and broke whenever those files moved.
 		 *
@@ -1331,7 +1331,7 @@ if( ! class_exists( 'avia_wp_import', false ) )
 
 			if( $urls_rewritten > 0 )
 			{
-				error_log( sprintf( 'Enfold import: pointed %1$d link(s) from %2$s at %3$s - the demo stored them as full addresses.', $urls_rewritten, $this->demo_blog_url, untrailingslashit( home_url() ) ) );
+				error_log( sprintf( 'Kar-Sabt import: pointed %1$d link(s) from %2$s at %3$s - the demo stored them as full addresses.', $urls_rewritten, $this->demo_blog_url, untrailingslashit( home_url() ) ) );
 			}
 		}
 
@@ -1600,7 +1600,7 @@ if( ! class_exists( 'avia_wp_import', false ) )
 
 			foreach( $item['postmeta'] as $meta )
 			{
-				${$meta['key']} = $meta['value']; //kriesi mod: php 7 fix - added braces
+				${$meta['key']} = $meta['value']; //Kar-Sabt compatibility adjustment: php 7 fix - added braces
 			}
 
 			if( 'taxonomy' == $_menu_item_type && isset( $this->processed_terms[ intval( $_menu_item_object_id ) ] ) )
@@ -1656,7 +1656,7 @@ if( ! class_exists( 'avia_wp_import', false ) )
 			if ( $id && ! is_wp_error( $id ) )
 				$this->processed_menu_items[intval($item['post_id'])] = (int) $id;
 
-			/*kriesi mod: necessary to add custom post meta to the import*/
+			/*Kar-Sabt compatibility adjustment: necessary to add custom post meta to the import*/
 			if ( $id && ! is_wp_error( $id ) )
 			{
 				foreach( $item['postmeta'] as $itemkey => $meta )
