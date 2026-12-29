@@ -21,7 +21,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'OpenStreetMaps (OSM) And Leaflet', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/openstreetmaps-leaflet-maps/#openstreetmaps-theme-options'
+								'url'	=> ''
 							],
 			'id'		=> 'Leaflet_maps_header',
 			'type'		=> 'heading',
@@ -75,7 +75,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Change Leaflet Library Files Location', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/openstreetmaps-leaflet-maps/#maps-do-not-show'
+								'url'	=> ''
 							],
 			'id'		=> 'leaflet_maps_settings_header',
 			'type'		=> 'heading',
