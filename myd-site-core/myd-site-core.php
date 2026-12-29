@@ -4,7 +4,6 @@
  * Plugin URI: https://github.com/mydsoftware/enfold
  * Description: هسته قابلیت‌های مستقل از قالب برای پروژه MYD.
  * Version: 0.1.0
- * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: MYD Software
  * Text Domain: myd-site-core
