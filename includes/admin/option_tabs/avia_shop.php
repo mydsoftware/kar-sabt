@@ -91,7 +91,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Main Shop Page Banner', 'avia_framework' ),
 			'desc'		=> __( 'A full-width banner with a description on the shop page.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/woocommerce-shop/#shop-page-banner'
+								'url'	=> ''
 							],
 			'id'		=> 'shop_banner',
 			'type'		=> 'select',
