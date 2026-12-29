@@ -8,7 +8,7 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
  * @since 4.4
  * @since 4.5.7.2 extended by Günter for new GDPR/DSGVO rules to allow must opt in
  *
- * @added_by Kriesi
+ * @maintained_by MYD Software
  *
  * Shortcodes used:
  *
@@ -165,7 +165,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 
 		/**
 		 *
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @since 4.6.1
 		 */
 		public function handler_wp_init()
@@ -206,7 +206,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 
 		/**
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 */
 		public function handler_register_scripts()
 		{
@@ -227,7 +227,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * When using caching plugins this function is not executed on page load so we also have to implement some client side logic in js.
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 */
 		public function handler_manage_cookies()
 		{
@@ -418,7 +418,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 
 		/**
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 */
 		public function handler_wp_enqueue_scripts()
 		{
@@ -457,7 +457,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * With 4.6.4 added theme support avia_gdpr_permanent_hide_message_bar
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @return string			'disabled' | 'show_bar' | 'hide_bar' | 'message_bar'
 		 */
 		public function get_cookie_consent_message_bar_option()
@@ -485,7 +485,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Returns the option cookie_default_settings
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @return string			'' | 'can_opt_out' | 'needs_opt_in' | 'essential_only'
 		 */
 		public function get_opt_in_setting()
@@ -500,7 +500,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Returns a filterable default privacy message for checkboxes
 		 *
 		 * @since 4.4.1
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @return string
 		 */
 		static public function get_default_privacy_message()
@@ -517,7 +517,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Returns the theme option array for custom cookies to monitor
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @return array
 		 */
 		public function get_custom_cookies()
@@ -612,7 +612,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Returns an array with human readable info for a given theme cookie
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @return array
 		 */
 		public function get_cookie_infos()
@@ -690,7 +690,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Returns an array of cookies that should be kept for admins
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @return array
 		 */
 		public function get_admin_keep_cookies()
@@ -714,7 +714,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Toggle that allows to set/unset a cookie that can then be used for privacy options
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param string $cookie
 		 * @param string $content
 		 * @param string $save_state			'checked' | 'unchecked'
@@ -758,7 +758,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 
 		/**
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -777,7 +777,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		/**
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -796,7 +796,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode that allows to disable google analytics tracking
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -820,7 +820,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode that allows to disable google webfonts loading
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -839,7 +839,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode that allows to disable google maps loading
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -859,7 +859,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode that allows to disable video embeds
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -878,7 +878,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode that allows to disable Google reCaptcha
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -897,7 +897,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode that allows to disable a custom defined cookie in theme options
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -972,7 +972,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode to accept selected cookies and services button
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1011,7 +1011,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode to accept all cookies and services button
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1050,7 +1050,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode for do not accept cookie button ( Do not accept and hide notification )
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1089,7 +1089,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode for button to open modal privacy popup
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1130,7 +1130,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 *
 		 * @since 4.4
 		 * @since 4.4.1				custom page id added
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1172,7 +1172,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Shortcode to output info about used cookies. Adds a container that is filled by js on actual cookies set.
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1266,7 +1266,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Javascript that gets appended to pages that got a privacy shortcode toggle
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @return void
 		 */
 		public function handler_wp_footer_script()
@@ -1375,7 +1375,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Appends a checkbox to the comment form that needs to be checked in order to comment
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $comment_field
 		 * @return array
 		 */
@@ -1399,7 +1399,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * add hidden field fake-comment-form-av-privatepolicy we can check if our form was included at all.
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @param array $args
 		 * @return string
 		 */
@@ -1439,7 +1439,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Checks if the user accepted the privacy policy. If not tell him that he has to if he wants to comment
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @return string
 		 */
 		public function av_privacy_verify_comment_checkbox( $commentdata )
@@ -1457,7 +1457,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Adds a checkbox field to contact forms
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @return string
 		 */
 		public function av_privacy_contactform_checkbox( $fields , $atts )
@@ -1486,7 +1486,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Adds a checkbox field to mailchimp forms. bit more complicated than appending since we need to add the checkbox before the button
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @return string
 		 */
 		public function av_privacy_mailchimp_checkbox( $fields , $atts )
@@ -1528,7 +1528,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Adds a checkbox field to the registration form
 		 *
 		 * @since 4.4.1
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 */
 		public function av_privacy_register_extra()
 		{
@@ -1546,7 +1546,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Adds a checkbox field to the login form
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 */
 		public function av_privacy_login_extra()
 		{
@@ -1564,7 +1564,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Authenticate the extra checkbox in the user login screen
 		 *
 		 * @since 4.4
-		 * @added_by Kriesi
+		 * @maintained_by MYD Software
 		 * @return string
 		 */
 		public function av_authenticate_user_acc( $user, $password )
@@ -1596,7 +1596,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Authenticate the extra checkbox in the registration login screen
 		 *
 		 * @since 4.4.1
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param WP_Error $errors
 		 * @param string $sanitized_user_login
 		 * @param string $user_email
@@ -1741,7 +1741,6 @@ if( ! class_exists( 'av_privacy_class', false ) )
 			/**
 			 * Allow to customize md5 value to check if content has changed.
 			 * Can be useful on multisite installs within same domain
-			 * https://kriesi.at/support/topic/cookie-consent-value-of-the-cookie-md5-multisite/
 			 *
 			 * @used_by				avia_WPML			10
 			 * @since 4.6.4
@@ -1981,7 +1980,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		/**
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $button
 		 * @param int $count
 		 * @param string $class
@@ -2027,7 +2026,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Add an additional class to identify that user has to accept cookies (forced opt in for EU DSGVO) and other frontend behaviour
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param string $classes
 		 * @return string
 		 */
@@ -2236,7 +2235,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Checks if user has opt in for essential cookies and additional deactivate service cookies
 		 *
 		 * @since 4.5.7.2
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param string|array $additional_deactivate_cookies
 		 * @return boolean
 		 */
@@ -2277,7 +2276,6 @@ if( ! class_exists( 'av_privacy_class', false ) )
 		 * Wrapper function to sanitize shortcode array values
 		 * XSS Vulnerabilities Wrapper Class and Class reports by Wordfence, ....
 		 *
-		 * @link https://github.com/KriesiMedia/wp-themes/issues/4514
 		 * @since 6.0.4
 		 * @param array $data
 		 * @return array
