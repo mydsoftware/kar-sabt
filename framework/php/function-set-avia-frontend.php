@@ -2165,7 +2165,7 @@ if( ! function_exists( 'avia_debugging_info' ) )
 
 		/**
 		 *
-		 * @used_by			enfold\includes\helper-assets.php av_untested_plugins_debugging_info()		10
+		 * @used_by			karsabt\includes\helper-assets.php av_untested_plugins_debugging_info()		10
 		 * @param string
 		 * @return string
 		 */
