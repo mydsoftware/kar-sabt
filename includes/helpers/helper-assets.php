@@ -5,7 +5,7 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 * File was added with version 4.3 and holds functions that are related to compressing/merging/enqueing scripts and styles
 *
 * @since 4.3
-* @added_by Kriesi
+* @maintained_by MYD Software
 */
 
 
@@ -37,14 +37,13 @@ if( ! function_exists( 'av_asset_merging_settings' ) )
 	 * Adjust the level of file merging in asset-manager.class.php by taking the backend options into account and filtering the file compression function
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param array $which_files
 	 * @return array
 	 */
 	function av_asset_merging_settings( $which_files )
 	{
 		/**
-		 * @link https://kriesi.at/support/topic/critical-error-after-updating-enfold/
 		 */
 		if( ! is_array( $which_files ) )
 		{
@@ -93,7 +92,7 @@ if( ! function_exists( 'av_delete_asset_switch' ) )
 	 * Changes if the theme deletes generated css and js files
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param bool $delete
 	 * @return bool
 	 */
@@ -126,7 +125,7 @@ if( ! function_exists( 'av_disable_emojis' ) )
 	* Disable the emoji's. based on: https://kinsta.com/knowledgebase/disable-emojis-wordpress/
 	*
 	* @since 4.3
-	* @added_by Kriesi
+	* @maintained_by MYD Software
 	*/
 	function av_disable_emojis()
 	{
@@ -162,7 +161,7 @@ if( ! function_exists( 'av_disable_emojis_tinymce' ) )
  * Filter function used to remove the tinymce emoji plugin.
  *
  * @since 4.3
- * @added_by Kriesi
+ * @maintained_by MYD Software
  * @param array $plugins
  * @return array Difference betwen the two arrays
  */
@@ -186,7 +185,7 @@ if( ! function_exists( 'av_disable_emojis_remove_dns_prefetch' ) )
 	 * Remove emoji CDN hostname from DNS prefetching hints.
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param array $urls URLs to print for resource hints.
 	 * @param string $relation_type The relation type the URLs are printed for.
 	 * @return array Difference betwen the two arrays.
@@ -213,7 +212,7 @@ if( ! function_exists( 'av_disable_unused_assets' ) )
 	 * Disable unused assets based on option settings
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param array $disabled
 	 * @return array
 	*/
@@ -341,7 +340,7 @@ if( ! function_exists( 'av_disable_button_in_backend' ) )
 	 * Disable button in backend if the user has manually set them to be disabled
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param array
 	 * @return array
 	 */
@@ -373,7 +372,7 @@ if( ! function_exists( 'av_video_assets_required' ) )
 	* Checks the entries for the current page for av_video, av_audio, <audio>, <video> and background video elements.
 	*
 	* @since 4.3
-	* @added_by Kriesi
+	* @maintained_by MYD Software
 	* @param array $assets
 	*/
 	function av_video_assets_required()
@@ -388,7 +387,6 @@ if( ! function_exists( 'av_video_assets_required' ) )
 		}
 
 		/**
-		 * https://kriesi.at/support/topic/mediaelement-loading-on-every-page/
 		 * Default values https://  https:// are regarded as video => extended $regex
 		 *
 		 * @since 5.6.7
@@ -425,7 +423,7 @@ if( ! function_exists( 'av_slideshow_required' ) )
 	* Checks the entries for background video elements.
 	*
 	* @since 4.4
-	* @added_by Kriesi
+	* @maintained_by MYD Software
 	* @param array $assets
 	*/
 	function av_slideshow_required()
@@ -440,7 +438,6 @@ if( ! function_exists( 'av_slideshow_required' ) )
 		}
 
 		/**
-		 * https://kriesi.at/support/topic/mediaelement-loading-on-every-page/
 		 * Default values https://  http:// are regarded as video => extended $regex
 		 *
 		 * @since 5.6.7
@@ -470,7 +467,7 @@ if( ! function_exists( 'av_comments_on_builder_posts' ) )
 	 * Checks the entries for the current page for comment list element
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param boolean $open
 	 * @param int $post_id
 	 */
@@ -514,7 +511,7 @@ if( ! function_exists( 'av_move_jquery_into_footer' ) )
 	* either call directly or hook into add_action( 'wp_enqueue_scripts', 'av_move_jquery_into_footer' , 20);
 	*
 	* @since 4.3
-	* @added_by Kriesi
+	* @maintained_by MYD Software
 	* @param array $assets
 	*/
 
@@ -543,7 +540,7 @@ if( ! function_exists( 'av_count_untested_plugins' ) )
 	* the function is used to set certain optimized defaults on small installations that do not use a big amount of plugins
 	*
 	* @since 4.3
-	* @added_by Kriesi
+	* @maintained_by MYD Software
 	* @param array $assets
 	*/
 
@@ -597,7 +594,7 @@ if( ! function_exists( 'av_untested_plugins_debugging_info' ) )
 	 * Adds untested plugin count to debugging info
 	 *
 	 * @since 4.3
-	 * @added_by Kriesi
+	 * @maintained_by MYD Software
 	 * @param string $info
 	 * @return string
 	 */
@@ -618,7 +615,7 @@ if( ! function_exists( 'av_print_above_the_fold_assets' ) )
 	* Currently not used
 	*
 	* @since 4.3
-	* @added_by Kriesi
+	* @maintained_by MYD Software
 	* @param array $assets
 	*/
 	function av_print_above_the_fold_assets( $assets )
