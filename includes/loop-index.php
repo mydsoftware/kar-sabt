@@ -486,7 +486,7 @@ if( have_posts() )
 							/**
 							 * Modify date displayed for meta data of blog
 							 *
-							 * @used_by                enfold\config-events-calendar\config.php  avia_events_modify_event_publish_date()    10
+							 * @used_by                karsabt\config-events-calendar\config.php  avia_events_modify_event_publish_date()    10
 							 * @since 5.3
 							 * @param string $published_time
 							 * @param int $current_post['the_id']
