@@ -74,4 +74,4 @@ if( ! class_exists( 'ACF', false ) )
  *
  * @since 4.5.7.1
  */
-do_action( 'ava_deactivate_enfold_plugin_addons' );
+do_action( 'ava_deactivate_karsabt_plugin_addons' );
