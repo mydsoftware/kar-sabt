@@ -4,7 +4,7 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 
 
-\aviaFramework\avia_AdminNotices()->add_notice( 'enfold_60_welcome', time() + \aviaFramework\avia_AdminNotices()->get_default_expire_time( basename( __FILE__ ) ) );
+\aviaFramework\avia_AdminNotices()->add_notice( 'karsabt_60_welcome', time() + \aviaFramework\avia_AdminNotices()->get_default_expire_time( basename( __FILE__ ) ) );
 \aviaFramework\updates\aviaThemeDataUpdater()->show_default_notice( false );
 
 
