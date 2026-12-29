@@ -322,7 +322,7 @@ if( ! function_exists( 'avia_append_burger_menu' ) )
 		/**
 		 * Allow compatibility with plugins that change menu or third party plugins to manpulate the location
 		 *
-		 * @used_by Enfold config-menu-exchange\config.php			10
+		 * @used_by Kar-Sabt config-menu-exchange\config.php			10
 		 * @since 4.1.3
 		 */
 		$location = apply_filters( 'avf_append_burger_menu_location', $location, $original_location, $items , $args );
@@ -821,7 +821,7 @@ if( ! function_exists( 'avia_wp_get_the_title' ) )
 	/**
 	 * Retrieve post title.
 	 *
-	 * This is a wrapper function for backwards comp. because Enfold did not always use WP function get_the_title() to get post title.
+	 * This is a wrapper function for backwards comp. because Kar-Sabt did not always use WP function get_the_title() to get post title.
 	 * To avoid breaking older sites that rely on unfiltered post title we add a filter here and return unfiltered post title.
 	 *
 	 * @since 4.7.3.1
