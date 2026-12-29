@@ -8,7 +8,7 @@ namespace aviaFramework\widgets;
  *
  * @package AviaFramework
  * @since ???
- * @since 4.9			Code was moved from functions-enfold.php
+ * @since 4.9			Code was moved from functions-karsabt.php
  */
 if( ! defined( 'AVIA_FW' ) ) {  exit( 'No direct script access allowed' );  }
 
