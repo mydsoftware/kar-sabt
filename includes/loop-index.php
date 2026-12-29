@@ -184,7 +184,6 @@ if( have_posts() )
 
 		/**
 		 * Allows to ignore any link setting on featured image
-		 * @link https://kriesi.at/support/topic/remove-featured-image-expand-in-posts/
 		 *
 		 * @since 5.7.1
 		 * @param boolean $ignore_image_links
