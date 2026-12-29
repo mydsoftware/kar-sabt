@@ -22,7 +22,7 @@ if( is_child_theme() )
 				'desc' 	=> __( 'Copy the settings of your parent theme to this child theme.', 'avia_framework' ),
 				'attention'	=> __( 'This overwrites your current child theme settings. Export them first, so you can go back.', 'avia_framework' ),
 				'docu'		=> [
-									'url'	=> 'https://kriesi.at/documentation/enfold/backup-theme-settings/#import-parent-theme-settings'
+									'url'	=> ''
 								],
 				'id' 	=> 'parent_setting_import',
 				'type' 	=> 'parent_setting_import'
@@ -38,7 +38,7 @@ $avia_elements[] = array(
 			'desc' 	=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/backup-theme-settings/#what-the-settings-export-leaves-out'
+								'url'	=> ''
 							],
 			'id' 	=> 'theme_settings_export',
 			'type' 	=> 'theme_settings_export'
@@ -50,7 +50,7 @@ $avia_elements[] = array(
 			'name' 	=> __( 'Select Theme Options To Import', 'avia_framework' ),
 			'desc' 	=> __( 'Check to import only some tabs of a settings file.', 'avia_framework' ),
 			'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/backup-theme-settings/#import-theme-settings'
+							'url'	=> ''
 						],
 			'id' 	=> 'upload_filter_checkbox',
 			'type' 	=> 'checkbox',
@@ -182,7 +182,7 @@ if( ! current_theme_supports( 'avia_disable_reset_options' ) )
 				'name' 	=> __( 'Select Theme Options To Reset', 'avia_framework' ),
 				'desc' 	=> __( 'Check to reset only some tabs.', 'avia_framework' ),
 				'docu'		=> [
-							'url'	=> 'https://kriesi.at/documentation/enfold/backup-theme-settings/#reset-selected-options-in-your-theme'
+							'url'	=> ''
 						],
 				'id' 	=> 'reset_filter_checkbox',
 				'type' 	=> 'checkbox',
@@ -244,7 +244,7 @@ $avia_elements[] = array(
 			'name'				=> __( 'Import Layout Builder Templates File', 'avia_framework' ),
 			'desc'				=> __( 'Adds the templates to your existing ones. A template with a name you already use gets a number added.', 'avia_framework' ),
 			'docu'				=> [
-										'url'	=> 'https://kriesi.at/documentation/enfold/backup-theme-settings/#layout-builder-templates-export-and-import'
+										'url'	=> ''
 									],
 			'id'				=> 'alb_templates_upload',
 			'type'				=> 'file_upload',
@@ -269,7 +269,7 @@ $avia_elements[] = array(
 			'desc'				=> $desc,
 			'attention'			=> $att1,
 			'docu'				=> [
-										'url'	=> 'https://kriesi.at/documentation/enfold/svg-icon-sets/#svg-iconset-and-iconfont-manager'
+										'url'	=> ''
 									],
 			'id'				=> 'iconfont_upload',
 			'type'				=> 'file_upload',
@@ -289,7 +289,7 @@ $avia_elements[] = array(
 			'name'				=> __( 'Custom Type Fonts Manager', 'avia_framework' ),
 			'desc'				=> $desc,
 			'docu'				=> [
-										'url'	=> 'https://kriesi.at/documentation/enfold/typography/#how-to-upload-custom-fonts'
+										'url'	=> ''
 									],
 			'id'				=> 'typefont_upload',
 			'type'				=> 'file_upload',
