@@ -1,0 +1,33 @@
+name: Kar-Sabt PHP Syntax
+
+on:
+  push:
+    branches:
+      - phase-2/kar-sabt-rebrand
+  pull_request:
+
+jobs:
+  php-lint:
+    name: PHP ${{ matrix.php-version }} syntax
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["7.4", "8.3"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      - name: Lint PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          count="$(find . -type f -name '*.php' -not -path './.git/*' | wc -l)"
+          find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /tmp/kar-sabt-php-lint.log
+          echo "Successfully linted ${count} PHP files."
