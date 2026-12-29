@@ -3,9 +3,8 @@
  * This file holds the class that creates the meta boxes for posts, pages and other custom post types
  *
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
