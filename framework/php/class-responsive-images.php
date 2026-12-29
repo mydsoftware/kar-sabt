@@ -10,7 +10,7 @@ if( ! defined( 'AVIA_FW' ) ) {  exit;  }    // Exit if accessed directly
  * With WP 5.5 loading="lazy" attribute was added. This is also supported in this class.
  *
  * @since 4.7.5.1
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 
 if( ! class_exists( 'av_responsive_images', false ) )
@@ -934,7 +934,6 @@ if( ! class_exists( 'av_responsive_images', false ) )
 		 * Tries to convert an URL to an attachment id. If not exist, returns URL
 		 * Uses DB option to store already converted URL's. Option deleted when theme options change.
 		 *
-		 * @link https://kriesi.at/support/topic/performence-issue-in-enfold-7-0-more-than-80-times-the-same-database-query/
 		 * @since 4.8.4
 		 * @since 7.1					added static $cache... and 'no_id' for performance reason
 		 * @param string|int $attachment
