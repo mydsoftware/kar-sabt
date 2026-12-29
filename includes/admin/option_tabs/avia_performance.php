@@ -43,7 +43,7 @@ $avia_elements[] = array(
 			'desc'			=> $desc,
 			'attention'		=> $att1,
 			'docu'			=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#css-and-js-merging'
+								'url'	=> ''
 							],
 			'id'			=> 'performance_header_file_compression',
 			'type'			=> 'heading',
@@ -120,7 +120,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'SSL Check For Merged Files', 'avia_framework' ),
 			'desc'		=> __( 'Skip the SSL check if merged files are not created, for example with a self-signed certificate.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#ssl-check-for-merged-files'
+								'url'	=> ''
 							],
 			'id'		=> 'merge_disable_ssl',
 			'type'		=> 'select',
@@ -143,7 +143,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#unique-timestamps-for-merged-files'
+								'url'	=> ''
 							],
 			'id'		=> 'merge_disable_unique_timestamp',
 			'type'		=> 'select',
@@ -169,7 +169,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#remove-query-strings-from-static-resources'
+								'url'	=> ''
 							],
 			'id'		=> 'remove_query_string_from_resources',
 			'type'		=> 'select',
@@ -192,7 +192,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#custom-font-loading-and-display'
+								'url'	=> ''
 							],
 			'id'		=> 'custom_font_source',
 			'type'		=> 'select',
@@ -212,7 +212,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Custom Font Display Behaviour', 'avia_framework' ),
 			'desc'		=> __( 'How text and icons show while your uploaded fonts are loading.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#custom-font-loading-and-display'
+								'url'	=> ''
 							],
 
 			'id'		=> 'custom_font_display',
@@ -260,7 +260,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Disabling Of Template Builder Elements', 'avia_framework' ),
 			'desc'		=> __( 'By default, only the elements used on your pages are loaded. Change this only if you run into trouble.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#loading-of-layout-builder-elements'
+								'url'	=> ''
 							],
 			'id'		=> 'disable_alb_elements',
 			'type'		=> 'select',
@@ -289,7 +289,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Scan Widgets For Theme Shortcodes', 'avia_framework' ),
 			'desc'		=> __( 'Turn on only if you use theme shortcodes in widgets but not in pages or posts.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#loading-of-layout-builder-elements'
+								'url'	=> ''
 							],
 			'id'		=> 'scan_widgets_for_alb_elements',
 			'type'		=> 'select',
@@ -335,7 +335,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Self-Hosted Video And Audio Player', 'avia_framework' ),
 			'desc'		=> __( 'Loads the player only on pages that need it. Some plugins need it on every page.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#disable-features'
+								'url'	=> ''
 							],
 			'id'		=> 'disable_mediaelement',
 			'type'		=> 'select',
@@ -416,7 +416,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Disable Emoji/Smiley Support', 'avia_framework' ),
 			'desc'		=> __( 'Stops WordPress loading its emoji script. Modern browsers still show emojis.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#wordpress-defaults'
+								'url'	=> ''
 							],
 			'id'		=> 'disable_emoji',
 			'type'		=> 'checkbox',
@@ -490,7 +490,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/image/#lazy-loading-of-images'
+								'url'	=> ''
 							],
 			'id'		=> 'lazy_loading',
 			'type'		=> 'select',
@@ -510,7 +510,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Responsive Images', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/image/#responsive-images'
+								'url'	=> ''
 							],
 			'id'		=> 'responsive_images',
 			'type'		=> 'checkbox',
@@ -558,7 +558,7 @@ $avia_elements[] = array(
 			'name'			=> __( 'Responsive Images Thumbnails Overview:', 'avia_framework' ),
 			'desc'			=> $desc,
 			'docu'			=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/image/#responsive-images'
+								'url'	=> ''
 							],
 			'id'			=> 'performance_header_responsive_img',
 			'type'			=> 'heading',
@@ -846,7 +846,7 @@ $avia_elements[] = array(
 			'desc'		=> __( 'Delete outdated merged files automatically.', 'avia_framework' ),
 			'attention'	=> __( 'Do not use this with a caching plugin. Cached pages may still need the old files.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/optimization/#delete-old-css-and-js-files'
+								'url'	=> ''
 							],
 			'id'		=> 'delete_assets_after_save',
 			'type'		=> 'checkbox',
