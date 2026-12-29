@@ -4,7 +4,6 @@
  *
  * @author MYD Software
  * @copyright Copyright (c) MYD Software
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  */
@@ -1290,7 +1289,7 @@ if( ! function_exists( 'avia_backend_admin_bar_menu' ) )
 
 		/**
 		 * A page can opt out of the admin bar with 'admin_bar' => false without
-		 * disappearing from the Enfold menu or the options page itself.
+		 * disappearing from the Kar-Sabt menu or the options page itself.
 		 *
 		 * @since 8.0
 		 */
