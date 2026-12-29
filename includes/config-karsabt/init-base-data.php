@@ -1,6 +1,6 @@
 <?php
 /*
- * This helper file initialises base data for Enfold.
+ * This helper file initialises base data for Kar-Sabt.
  * Moved from functions.php
  *
  * @since 7.0
