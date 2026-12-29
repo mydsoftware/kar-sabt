@@ -37,7 +37,7 @@ $avia_elements[] = array(
 			'no_first'	=> true,
 			'globalcss'	=> true,
 			'subtype'	=> array(
-								__( 'Use Enfold default settings', 'avia_framework' )	=> '',
+								__( 'Use Kar-Sabt default settings', 'avia_framework' )	=> '',
 								__( 'Let SEO plugin set this tag', 'avia_framework' )	=> 'plugin',
 							)
 		);
