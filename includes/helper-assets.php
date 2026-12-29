@@ -84,7 +84,7 @@ if( ! function_exists( 'av_asset_merging_settings' ) )
 
 	/**
 	 * Filter located in class aviaAssetManager in ALB - but should be moved to framework ????
-	 * with Enfold 2025
+	 * with Kar-Sabt 2025
 	 */
 	add_filter( 'avf_merge_assets', 'av_asset_merging_settings', 10, 1 );
 }
@@ -117,7 +117,7 @@ if( ! function_exists( 'av_delete_asset_switch' ) )
 
 	/**
 	 * Filter located in class aviaAssetManager in ALB - but should be moved to framework ????
-	 * with Enfold 2025
+	 * with Kar-Sabt 2025
 	 */
 	add_filter( 'avf_delete_assets', 'av_delete_asset_switch', 10, 1 );
 }
@@ -357,7 +357,7 @@ if( ! function_exists( 'av_disable_button_in_backend' ) )
 		{
 			$shortcode['disabled'] = array(
 				'condition' => true,
-				'text'   	=> __( 'This element is disabled in your theme options. You can enable it in Enfold &raquo; Performance', 'avia_framework' )
+				'text'   	=> __( 'This element is disabled in your theme options. You can enable it in Kar-Sabt &raquo; Performance', 'avia_framework' )
 				);
 		}
 
