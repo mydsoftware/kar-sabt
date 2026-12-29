@@ -3,9 +3,8 @@
  * This file holds the class that creates styles for the theme based on the backend options
  *
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -776,7 +775,6 @@ if( ! class_exists( 'avia_style_generator', false ) )
 			$font_display = empty( $font_display ) ? 'auto' : $font_display;
 
 			/**
-			 * https://kriesi.at/support/topic/enfold-fontdisplay/
 			 *
 			 * @since 4.9
 			 */
