@@ -5,7 +5,7 @@
  * Currently ununsed
  *
  * @since 5.0
- * @by Kriesi
+ * @by MYD Software
  */
 
 "use strict";
