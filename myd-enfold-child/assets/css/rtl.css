@@ -1,0 +1,23 @@
+/*
+ * MYD RTL refinements.
+ * این فایل فقط پس از تشخیص RTL توسط WordPress بارگذاری می‌شود.
+ */
+
+.myd-site {
+	direction: rtl;
+	text-align: right;
+}
+
+.myd-site .myd-ltr,
+.myd-site [dir="ltr"] {
+	direction: ltr;
+	unicode-bidi: isolate;
+	text-align: left;
+}
+
+.myd-site .myd-inline-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
