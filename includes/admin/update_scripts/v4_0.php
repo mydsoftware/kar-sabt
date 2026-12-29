@@ -113,7 +113,6 @@ foreach($sliders as $key => $item)
 
 					//update image links for old demo sliders in case they are still used by some users
 					//eg old: http://wpoffice/layerslider-test-2/wp-content/themes/enfold/config-layerslider/LayerSlider/avia-samples/slide1_Layer_2.png
-					//to new: http://www.kriesi.at/themes/wp-content/uploads/avia-sample-layerslides/slide1_Layer_2.png
 
 					if(!empty($sublayer->image) && strpos($sublayer->image, "/config-layerslider/LayerSlider/") !== false)
 					{
@@ -131,7 +130,6 @@ foreach($sliders as $key => $item)
 						}
 						else
 						{
-							$full_url 	= "http://www.kriesi.at/themes/wp-content/uploads/avia-sample-layerslides/" . $image_name;
 
 							$new_url = media_sideload_image( $full_url , false, null, 'src');
 
@@ -168,7 +166,6 @@ foreach($sliders as $key => $item)
 					}
 					else
 					{
-						$full_url 	= "http://www.kriesi.at/themes/wp-content/uploads/avia-sample-layerslides/" . $image_name;
 						$new_url = media_sideload_image( $full_url , false, null, 'src');
 
 						if(!is_object($new_url) && !empty($new_url))
