@@ -2,7 +2,7 @@
 /**
  * Repairs shortcode attributes whose quotes arrived encoded as &apos;
  *
- * The layout builder writes every setting as name='value', and nothing in WordPress or Enfold
+ * The layout builder writes every setting as name='value', and nothing in WordPress or the theme
  * ever encodes that apostrophe - their escapers emit &#039;. When a page has been through an
  * HTML rewrite somewhere else, every one of those quotes comes back as &apos;. WordPress then
  * reads each value as the literal text &apos;4&apos;, and an element that does arithmetic on
@@ -18,7 +18,7 @@
  *   - the result has to read back as clean name='value' pairs, bare flags such as "first"
  *     included, or the tag is left exactly as it was and reported
  *
- * Checked against every post on the kriesi.at demo network: 12,722 occurrences, every one of
+ * Checked against every post on the legacy theme test dataset: 12,722 occurrences, every one of
  * them a quote around a value, and on each affected page the repair produced the same layout
  * the builder had stored for it.
  *
