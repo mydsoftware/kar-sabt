@@ -157,7 +157,7 @@
 	$html_classes[] = ( '' != trim( avia_get_option( 'header_slot_content', '' ) ) && '' != avia_get_option( 'header_slot_display', '' ) ) ? 'av-header-slot-active' : '';
 
 	/**
-	 * Allows to alter default settings Enfold-> Main Menu -> General -> Menu Items for Desktop
+	 * Allows to alter default settings Kar-Sabt -> Main Menu -> General -> Menu Items for Desktop
 	 * @since 4.4.2
 	 */
 	$is_burger_menu = apply_filters( 'avf_burger_menu_active', avia_is_burger_menu(), 'header' );
