@@ -12,7 +12,6 @@ if( ! defined( 'AVIA_FW' ) )	{	exit( 'No direct script access allowed' );	}
  *
  * @author MYD Software
  * @copyright Copyright (c) MYD Software
- * @link		http://aviathemes.com
  * @since		Version 1.1
  * @package 	AviaFramework
  */
