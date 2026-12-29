@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: MYD Site Core
+ * Plugin Name: Kar-Sabt Core
  *  * Description: هسته قابلیت‌های مستقل از قالب برای پلتفرم کارثبت.
  * Version: 0.1.0
  * Requires PHP: 7.4
