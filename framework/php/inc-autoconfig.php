@@ -2,10 +2,8 @@
 /**
  * This file first checks if the framework is used as a theme or plugin framework and sets values accordingly
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
+ * @author		MYD Software
+ * @copyright	Copyright (c) MYD Software
  * @since		Version 1.0
  * @package 	AviaFramework
  */
