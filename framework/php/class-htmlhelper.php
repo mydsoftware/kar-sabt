@@ -2794,7 +2794,6 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 			$output .= '		<div class="avia_options_page_content">';
 			$output .= '			<div class="avia_header">';
 			$output .= '			<h2 class="avia_logo">' . $the_title . ' ' . $this->avia_superobject->currentpage . '</h2>';
-			$output .= '				</ul>';
 			$output .= '				<a class="avia_shop_option_link" href="#">' . __( 'Show all Options [+]', 'avia_framework' ) . '</a>';
 			$output .= '				<span class="avia_loading"></span>';
 			$output .= 					$this->save_button();
@@ -2826,7 +2825,6 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 			}
 
 			$output .= '					<li class="avia_footer_save">' . $this->save_button() . '</li>';
-			$output .= '				</ul>';
 			$output .= '			</div>';
 			$output .= '		</div>'; // <!--end avia_options_page_content-->
 			$output .= '		<div class="avia_clear"></div>';
