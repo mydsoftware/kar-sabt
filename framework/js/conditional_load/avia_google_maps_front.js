@@ -2,10 +2,8 @@
  * This file holds javascript functions needed in frontend for the functionallity of the Google Maps widgets and shortcodes
  * Handles conditional loading of Google API script.
  *
- * @author		Christian "Kriesi" Budschedl
+ * @author MYD Software
  * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  *
@@ -98,7 +96,7 @@
 				}
 			}
 
-			//	allow 3-rd party plugins to hook (see enfold\config-cookiebot\cookiebot.js)
+			//	allow 3-rd party plugins to hook (see Kar-Sabt\config-cookiebot\cookiebot.js)
 			if( window['wp'] && wp.hooks )
 			{
 				allow_continue = wp.hooks.applyFilters( 'aviaCookieConsent_allow_continue', allow_continue );
