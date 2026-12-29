@@ -749,11 +749,6 @@ div .av-text-notice ul{
 	padding-left: 25px;
 }
 
-div #avia_options_page .avia_envato_deprecated-section{
-	background: #f8f8f8;
-	border:1px solid #e1e1e1;
-}
-
 .avia_notification{
 	padding:20px;
 	background: #000;
@@ -2181,7 +2176,7 @@ div .avia_editor_button.avia_table_button{
 }
 
 
-/*enfold addition*/
+/* Kar-Sabt addition */
 .group_inside{
 	padding-top:0 !important;
 	padding-bottom:0 !important;
@@ -2693,7 +2688,7 @@ div .avia_typefont_manager .avia-del-font:hover{
 }
 
 
-/*added with enfold 4.3: plugin check*/
+/* Plugin compatibility check */
 #avia_options_page .avia_plugin_check h4 {
     font-size: 18px;
     color: #111;
@@ -2813,7 +2808,7 @@ body .wp-block{
 	display: block;
 }
 
-/*enfold 4.6.3*/
+/* Kar-Sabt compatibility */
 #wpwrap #avia_options_page div .avia_visual_set.avia_boxed_visual_group {
     padding: 1px;
     background: #f8f8f8;
