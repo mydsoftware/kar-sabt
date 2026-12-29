@@ -4,7 +4,7 @@ namespace aviaFramework\widgets;
 /**
  * Base class for managing widgets
  *
- * @author guenter
+ * @author MYD Software
  * @since 4.9
  */
 if( ! defined( 'AVIA_FW' ) ) {  exit( 'No direct script access allowed' );  }
