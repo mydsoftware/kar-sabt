@@ -441,7 +441,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 					'no_cookies_found'				=> __( 'No accessable cookies found in domain', 'avia_framework' ),
 					'admin_keep_cookies'			=> $this->get_admin_keep_cookies(),
 					'remove_custom_cookies'			=> $this->get_custom_cookies(),
-					'no_lightbox'					=> __( 'We need a lightbox to show the modal popup. Please enable the built in lightbox in Theme Options Tab or include your own modal window plugin.\n\nYou need to connect this plugin in JavaScript with callback wrapper functions - see avia_cookie_consent_modal_callback in file enfold\js\avia-snippet-cookieconsent.js ', 'avia_framework' ),
+					'no_lightbox'					=> __( 'We need a lightbox to show the modal popup. Please enable the built in lightbox in Theme Options Tab or include your own modal window plugin.\n\nYou need to connect this plugin in JavaScript with callback wrapper functions - see avia_cookie_consent_modal_callback in file karsabt\js\avia-snippet-cookieconsent.js ', 'avia_framework' ),
 				) );
 
 			wp_localize_script( 'avia-cookie-js', 'AviaPrivacyCookieAdditionalData', $args );
@@ -1198,7 +1198,7 @@ if( ! class_exists( 'av_privacy_class', false ) )
 
 		/**
 		 * Add a script that removes the class av-cookies-user-silent-accept if local browser session has the cookie set
-		 * that user refused cookies. This is a fallback for enfold\js\avia-snippet-cookieconsent.js
+		 * that user refused cookies. This is a fallback for karsabt\js\avia-snippet-cookieconsent.js
 		 *
 		 * As FF throws an error when cookies are disabled we have to add this workaround.
 		 *
