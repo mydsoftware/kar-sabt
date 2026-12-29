@@ -1,5 +1,5 @@
 <?php
-namespace enfoldLegacyFunctions;
+namespace karsabtLegacyFunctions;
 
 /**
  * Hold functions that support fallback to outdated stuff or use of legacy code
@@ -11,7 +11,7 @@ namespace enfoldLegacyFunctions;
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 
-if( ! function_exists( '\enfoldLegacyFunctions\avia_old_browser_support' ) )
+if( ! function_exists( '\karsabtLegacyFunctions\avia_old_browser_support' ) )
 {
 	/**
  	 * Theme option must be enabled for old browser support otherwise this file is not loaded !!!
@@ -32,10 +32,10 @@ if( ! function_exists( '\enfoldLegacyFunctions\avia_old_browser_support' ) )
 		return $fallback;
 	}
 
-	add_filter( 'avf_old_browser_support', '\enfoldLegacyFunctions\avia_old_browser_support', 10, 2 );
+	add_filter( 'avf_old_browser_support', '\karsabtLegacyFunctions\avia_old_browser_support', 10, 2 );
 }
 
-if( ! function_exists( '\enfoldLegacyFunctions\avia_load_legacy_assets' ) )
+if( ! function_exists( '\karsabtLegacyFunctions\avia_load_legacy_assets' ) )
 {
 	/**
 	 * @used_by				functions-legacy-browser.php / avia_old_browser_support()     10
@@ -51,12 +51,12 @@ if( ! function_exists( '\enfoldLegacyFunctions\avia_load_legacy_assets' ) )
 	{
 		if( is_admin() )
 		{
-			add_action( 'ava_framework_before_print_admin_page_styles', '\enfoldLegacyFunctions\avia_load_legacy_assets', 1 );
-			add_filter( 'avf_preview_window_css_files', '\enfoldLegacyFunctions\avia_load_preview_window_css_files', 1 );
+			add_action( 'ava_framework_before_print_admin_page_styles', '\karsabtLegacyFunctions\avia_load_legacy_assets', 1 );
+			add_filter( 'avf_preview_window_css_files', '\karsabtLegacyFunctions\avia_load_preview_window_css_files', 1 );
 		}
 		else
 		{
-			add_action( 'init', '\enfoldLegacyFunctions\avia_load_legacy_assets', 1 );
+			add_action( 'init', '\karsabtLegacyFunctions\avia_load_legacy_assets', 1 );
 		}
 	}
 
@@ -80,14 +80,14 @@ if( ! function_exists( '\enfoldLegacyFunctions\avia_load_legacy_assets' ) )
 		}
 		else
 		{
-			wp_enqueue_style( 'avia-legacy_enfold',  $template_url . '/css/legacy/legacy_enfold.css', array(), $vn, 'all' );
+			wp_enqueue_style( 'karsabt-legacy',  $template_url . '/css/legacy/legacy_karsabt.css', array(), $vn, 'all' );
 			wp_enqueue_style( 'avia-legacy_template_builder_shortcodes',  $template_url . '/css/legacy/legacy_template_builder_shortcodes.css', array(), $vn, 'all' );
 			wp_enqueue_style( 'avia-legacy_configs',  $template_url . '/css/legacy/legacy_configs.css', array(), $vn, 'all' );
 		}
 	}
 }
 
-if( ! function_exists( '\enfoldLegacyFunctions\avia_load_preview_window_css_files' ) )
+if( ! function_exists( '\karsabtLegacyFunctions\avia_load_preview_window_css_files' ) )
 {
 	/**
 	 * Load legacy assets for modal preview window
@@ -101,7 +101,7 @@ if( ! function_exists( '\enfoldLegacyFunctions\avia_load_preview_window_css_file
 		$template_url = get_template_directory_uri();
 
 		$add = [
-				$template_url . '/css/legacy/legacy_enfold.css'							=> 1,
+				$template_url . '/css/legacy/legacy_karsabt.css'							=> 1,
 				$template_url . '/css/legacy/legacy_template_builder_shortcodes.css'	=> 1
 			];
 
