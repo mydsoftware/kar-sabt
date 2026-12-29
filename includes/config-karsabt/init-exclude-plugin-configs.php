@@ -4,7 +4,7 @@
  *
  * @since 4.5.7.1
  * @since 7.0			moved location
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
