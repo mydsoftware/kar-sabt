@@ -99,7 +99,7 @@ if( ! class_exists( 'WP_Importer', false ) )
 }
 
 //check if the wp import class is available, this class handles the wordpress XML files. If not include it
-//make sure to exclude the init function at the end of the file in kriesi_importer
+//make sure to exclude the init function at the end of the file in karsabt_importer
 if( ! class_exists( 'WP_Import', false ) )
 {
 	$class_wp_import = AVIA_PHP . 'wordpress-importer/wordpress-importer.php';
@@ -300,7 +300,7 @@ else
 		 * generic hook. example use: after demo setting import we want to regen cached stylesheet
 		 *
 		 * @used_by			class aviaElementManager				10
-		 * @used_by			functions-enfold.php					30
+		 * @used_by			functions-karsabt.php					30
 		 * @used_by			includes\helper-assets.php				100
 		 */
 		do_action( 'ava_after_import_demo_settings' );
