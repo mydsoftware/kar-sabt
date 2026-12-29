@@ -2,10 +2,8 @@
 /**
  * This file holds the avia_adminpages class which is needed to build the avia admin option pages for the wordpress backend
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
- * @link		http://aviathemes.com
+ * @author		MYD Software
+ * @copyright	Copyright (c) MYD Software
  * @since		Version 1.0
  * @package 	AviaFramework
  */
