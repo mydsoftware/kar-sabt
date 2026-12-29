@@ -706,7 +706,7 @@ if( ! class_exists( 'avia_style_generator', false ) )
 				$this->output .= "
 
 :root {
---enfold-font-family-{$var_key}: {$family};
+--karsabt-font-family-{$var_key}: {$family};
 }
 
 ";
