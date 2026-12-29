@@ -3,9 +3,8 @@
  * This file holds the avia_htmlhelper class which renders html elements based on the options passed.
  * Basically all backend html output for the option pages is defined within this file
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright ( c ) Christian Budschedl
- * @link		http://kriesi.at
+ * @author		MYD Software
+ * @copyright	Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -1380,7 +1379,7 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		 * Takes care of complete output
 		 *
 		 * @since 4.2.7
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $element
 		 * @param string $post_type
 		 * @return string|false
@@ -1520,7 +1519,7 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		 * Add post status in case of non public
 		 *
 		 * @since 4.2.7
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param string $title
 		 * @param object $page
 		 * @return string
@@ -1542,7 +1541,7 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		 * Return an indented dropdown list of terms for hierarchical $taxonomy
 		 *
 		 * @since 4.2.7
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $element
 		 * @param string $taxonomy
 		 * @return string|false
@@ -1662,7 +1661,7 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		 * Returns the HTML template for a hierarchical select dropdown
 		 *
 		 * @since 4.2.7
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $element
 		 * @param string $html
 		 * @param string $multi_class
@@ -1722,7 +1721,7 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		 * In case you need extra options in front add them to subtype array. Menus will be appended.
 		 *
 		 * @since 4.5
-		 * @added_by Günter
+		 * @maintained_by MYD Software
 		 * @param array $element
 		 * @return string
 		 */
@@ -1878,7 +1877,6 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 				//	Demo can be downloaded
 				$image_url = isset( $element['demo_img'] ) ? $element['demo_img'] : AVIA_IMG_URL . 'misc/placeholder.jpg';
 
-				//	e.g. https://kriesi.at/themes/demo-downloads/download/180/
 				$data .= ' data-download="' . trailingslashit( $avia_config['demo_import']['download_manager_url'] . $element['download'] ) . '/' . '"';
 
 				$import = trailingslashit( $avia_config['demo_import']['upload_folders']['main_dir'] . $element['demo_name'] );
@@ -2224,7 +2222,6 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		/**
 		 * The plugin_check method checks if a type of plugin is active and displays a suggestion to activate the plugin if not
 		 *
-		 * @since 4.3 - by Kriesi
 		 * @param array $element		holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				contains the html code generated within the method
 		 */
@@ -2428,7 +2425,6 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 		/**
 		 * The template_builder_element_loader iterates over all template builder elements that can be disabled and lists them
 		 *
-		 * @since 4.3 - by Kriesi
 		 * @since 4.8.2 - added info about usage - by Guenter
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string $output		contains the html code generated within the method
@@ -2798,9 +2794,6 @@ if( ! class_exists( 'avia_htmlhelper', false ) )
 			$output .= '		<div class="avia_options_page_content">';
 			$output .= '			<div class="avia_header">';
 			$output .= '			<h2 class="avia_logo">' . $the_title . ' ' . $this->avia_superobject->currentpage . '</h2>';
-			$output .= '				<ul class="avia_help_links">';
-			$output .= '					<li><a class="thickbox" onclick="return false;" href="http://docs.kriesi.at/' . avia_backend_safe_string( $this->avia_superobject->base_data['prefix'] ) . '/changelog/index.php?TB_iframe=1">' . __( 'Changelog', 'avia_framework' ) . '</a> |</li>';
-			$output .= '					<li><a target="_blank" href="http://docs.kriesi.at/' . avia_backend_safe_string( $this->avia_superobject->base_data['prefix'] ) . '/documentation/" rel="noopener noreferrer">' . __( 'Docs', 'avia_framework' ) . '</a></li>';
 			$output .= '				</ul>';
 			$output .= '				<a class="avia_shop_option_link" href="#">' . __( 'Show all Options [+]', 'avia_framework' ) . '</a>';
 			$output .= '				<span class="avia_loading"></span>';
