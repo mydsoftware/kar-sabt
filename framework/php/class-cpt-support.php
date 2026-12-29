@@ -3,7 +3,7 @@
  * Extends built in CPT functionality - allows better integration of ACF plugin CPT's
  *
  * @since 6.0
- * @added_by Günter
+ * @maintained_by MYD Software
  */
 if( ! defined( 'AVIA_FW' ) ) { exit( 'No direct script access allowed' ); }
 
