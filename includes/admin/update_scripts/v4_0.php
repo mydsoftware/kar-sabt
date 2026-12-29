@@ -111,7 +111,7 @@ foreach($sliders as $key => $item)
 						$sublayer->transition = json_encode($sublayer->transition);
 					}
 
-					//update image links for old demo sliders in case they are still used by some users
+					//update image links for legacy imported sliders in case they are still used by some users
 
 					if(!empty($sublayer->image) && strpos($sublayer->image, "/config-layerslider/LayerSlider/") !== false)
 					{
