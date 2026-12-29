@@ -59,7 +59,7 @@
 	display: none;
 }
 
-/*enfold 5.7.1   */
+/* Kar-Sabt compatibility */
 .wp-admin #the-list .has-media-icon img[src*=".svg"] {
 	width: 60px;
 	height: auto;
