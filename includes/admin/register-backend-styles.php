@@ -4,11 +4,11 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 $bg_png_folder = 'images/background-images/';
 
 
-$styles['Enfold Classic'] = array(
+$styles['Kar-Sabt Classic'] = array(
 						'style'				=> 'background-color:#c3512f;',
 						'default_font'		=> 'Open Sans:400,600',
 						'google_webfont'	=> 'Open Sans:400,600',
-						'color_scheme'		=> 'Enfold Classic',
+						'color_scheme'		=> 'Kar-Sabt Classic',
 
 						// header
 						'colorset-header_color-bg'				=> '#ffffff',
@@ -99,11 +99,11 @@ $styles['Enfold Classic'] = array(
 
 
 
-$styles['Enfold 2017'] = array(
+$styles['Kar-Sabt Modern'] = array(
 						'style'				=> 'background-color:#ffffff; color:#777; box-shadow: 0px 0px 1px #D5D5D5;',
 						'default_font'		=> 'Open Sans:400,600',
 						'google_webfont'	=> 'Lato:300,400,700' ,
-						'color_scheme'		=> 'Enfold 2017',
+						'color_scheme'		=> 'Kar-Sabt Modern',
 
 						// header
 						'colorset-header_color-bg'				=> '#ffffff',
