@@ -1,7 +1,7 @@
 <?php
 /*
  * This helper file holds functions to integrate ALB in theme
- * Moved from functions.php and functions-enfold.php
+ * Moved from functions.php and functions-karsabt.php
  *
  * @since 7.0
  * @maintained_by MYD Software
