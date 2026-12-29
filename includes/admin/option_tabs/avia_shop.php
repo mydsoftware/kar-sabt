@@ -81,7 +81,7 @@ $avia_elements[] = array(
 			'std'		=> '',
 			'no_first'	=> true,
 			'subtype'	=> array(
-								__( 'Enfold gallery (default)', 'avia_framework' )	=> '',
+								__( 'Kar-Sabt gallery (default)', 'avia_framework' )	=> '',
 								__( 'WooCommerce gallery', 'avia_framework' )	=> 'wc_30_gallery',
 							)
 		);
