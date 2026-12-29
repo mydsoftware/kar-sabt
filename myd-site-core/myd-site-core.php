@@ -1,26 +1,25 @@
 <?php
 /**
  * Plugin Name: MYD Site Core
- * Plugin URI: https://github.com/mydsoftware/enfold
- * Description: هسته قابلیت‌های مستقل از قالب برای پروژه MYD.
+ *  * Description: هسته قابلیت‌های مستقل از قالب برای پلتفرم کارثبت.
  * Version: 0.1.0
  * Requires PHP: 7.4
  * Author: MYD Software
  * Text Domain: myd-site-core
  * Domain Path: /languages
  *
- * @package MYD_Site_Core
+ * @package KAR_SABT_Core
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'MYD_SITE_CORE_VERSION' ) ) {
+if ( ! defined( 'KAR_SABT_CORE_VERSION' ) ) {
 	define( 'MYD_SITE_CORE_VERSION', '0.1.0' );
 }
 
-if ( ! defined( 'MYD_SITE_CORE_FILE' ) ) {
+if ( ! defined( 'KAR_SABT_CORE_FILE' ) ) {
 	define( 'MYD_SITE_CORE_FILE', __FILE__ );
 }
 
@@ -29,7 +28,7 @@ if ( ! defined( 'MYD_SITE_CORE_FILE' ) ) {
  *
  * Keep business rules and content types here rather than in the parent theme.
  */
-final class MYD_Site_Core {
+final class KAR_SABT_Core {
 
 	/**
 	 * Register plugin initialization hooks.
@@ -47,7 +46,7 @@ final class MYD_Site_Core {
 	 */
 	public static function load_textdomain() {
 		load_plugin_textdomain(
-			'myd-site-core',
+			'kar-sabt-core',
 			false,
 			dirname( plugin_basename( MYD_SITE_CORE_FILE ) ) . '/languages'
 		);
