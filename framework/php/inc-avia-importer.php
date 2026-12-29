@@ -135,7 +135,7 @@ else
 
 	if( ! is_file( $import_filepath . '.xml' ) )
 	{
-		$msg = sprintf( __( 'The demo content file %s is missing or cannot be read. Check its file permissions, or import it manually with the WordPress importer.', 'avia_framework' ), '<pre>' . $import_filepath . '.xml</pre>' ) . ' <a href="https://kriesi.at/documentation/enfold/import-demos/#how-to-manually-import-a-theme-demo" target="_blank" rel="noopener noreferrer">' . __( 'Learn more', 'avia_framework' ) . '</a>';
+		$msg = sprintf( __( 'The demo content file %s is missing or cannot be read. Check its file permissions, or import it manually with the WordPress importer.', 'avia_framework' ), '<pre>' . $import_filepath . '.xml</pre>' ) . ' <a href="" target="_blank" rel="noopener noreferrer">' . __( 'Learn more', 'avia_framework' ) . '</a>';
 		if( defined( 'WP_DEBUG' ) && WP_DEBUG )
 		{
 			error_log( $debug_prefix . $msg );
