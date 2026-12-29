@@ -418,7 +418,7 @@ if( ! class_exists( 'av_responsive_images', false ) )
 		 * Sets the default image to our default quality (100%) for more beautiful images when used in conjunction with img optimization plugins
 		 *
 		 * @since 4.7.5.1
-		 * @since 4.3 in functions-enfold added_by MYD Software
+		 * @since 4.3 in functions-karsabt added_by MYD Software
 		 * @param int $quality
 		 * @param string $mime_type
 		 * @return int
@@ -474,7 +474,7 @@ if( ! class_exists( 'av_responsive_images', false ) )
 		 * Sets the default image to our default quality (100%) for more beautiful images when used in conjunction with img optimization plugins
 		 *
 		 * @since 4.7.5.1
-		 * @since 4.3 in functions-enfold added_by MYD Software
+		 * @since 4.3 in functions-karsabt added_by MYD Software
 		 * @param int $quality
 		 * @param string $context				edit_image | image_resize
 		 * @return int
