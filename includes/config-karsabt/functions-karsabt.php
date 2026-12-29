@@ -1162,7 +1162,6 @@ if( ! function_exists( 'avia_get_tracking_code' ) )
 {
 	/**
 	 * Make google analytics code work, even if the user only enters the UA id (UA-[0-9]*-[0-9]*).
-	 * With 4.8 support is extended for new GA4 tracking code G-[0-9A-Za-z] (Jan. 2021 - https://github.com/KriesiMedia/wp-themes/issues/3032 )
 	 *
 	 * The async tracking code is placed in the header (GDPR is supported to only load when allowed).
 	 *
