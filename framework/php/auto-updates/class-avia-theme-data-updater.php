@@ -77,8 +77,9 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Theme_Data_Updater', false ) )
 			}
 
 			$this->theme_version = $theme->get( 'Version' );
-			$this->option_key = $theme->get( 'Name' ) . '_version';
-			$this->db_version = get_option( $this->option_key, '0' );
+			$this->option_key = 'karsabt_version';
+			$legacy_version = get_option( 'Enfold_version', get_option( 'enfold_version', '0' ) );
+			$this->db_version = get_option( $this->option_key, $legacy_version );
 			$this->show_default_notice_flag = true;
 
 //			$this->db_version = '5.2';		// for testing
