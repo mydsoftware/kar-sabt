@@ -3,9 +3,8 @@
  * This file holds various classes and methods necessary to hijack the wordpress menu and improve it with mega menu capabilities
  *
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
