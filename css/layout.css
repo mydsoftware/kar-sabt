@@ -1504,7 +1504,7 @@ html.av-burger-overlay-active #top .social_bookmarks{
 /*	fallback if no svg is provided (e.g. avia_append_burger_menu() overridden) - only then the icon font is loaded */
 .html_av-submenu-hidden .av-submenu-indicator:empty:before{
 	content:"\E87d";
-	font-family: 'entypo-fontello-enfold';
+	font-family: 'entypo-fontello-karsabt';
 }
 
 .html_av-submenu-hidden .av-show-submenu > a > .av-submenu-indicator{
@@ -3153,8 +3153,6 @@ div #menu-item-shop.cart_dropdown{
 	margin-top:-55px;
 	padding:15px;
 	text-decoration: none;
-	z-index: 501; /*fixes: https://github.com/AviaThemes/wp-themes/issues/807 */
-	transform: translate3d(0,0,0); /* fixes: https://kriesi.at/support/topic/next-previous-blog-post-bug/ */
 }
 
 #top .avia-post-nav:hover{
@@ -4192,7 +4190,6 @@ a:hover .image-overlay .image-overlay-inside{
 		display: none;
 	}
 
-	/*	@since 4.9 https://kriesi.at/support/topic/remove-sidebar-from-blog-on-mobile/	*/
 	.sidebar_shadow#top #main .sidebar_right.av-enable-shadow,
 	.sidebar_shadow#top #main .sidebar_left.av-enable-shadow,
 	.sidebar_shadow .sidebar_right .content.av-enable-shadow,
@@ -4790,7 +4787,6 @@ a:hover .image-overlay .image-overlay-inside{
 	}
 }
 
-/*	https://kriesi.at/support/topic/open-street-map-marker-line-brakes  */
 .leaflet-popup-content br:nth-child(even) {
 	display: none !important;
 }
