@@ -6,9 +6,8 @@
  * It utilizes custom posts to create a gallerie for each upload field.
  * Kudos to woothemes for this great idea :)
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
@@ -229,7 +228,6 @@ if( ! class_exists( 'avia_media_gallery', false ) )
 				{
 					/**
 					 * @since 7.1.5
-					 * @link https://github.com/KriesiMedia/wp-themes/issues/4700  Patchstack Cross Site Scripting vulnerability
 					 */
 //					$label = $_REQUEST['avia_gallery_label'];
 					$label = esc_html( sanitize_text_field( $_REQUEST['avia_gallery_label'] ) );
