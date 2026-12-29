@@ -177,7 +177,7 @@ if( ! function_exists( 'avia_register_frontend_scripts' ) )
 		avia_enqueue_style_conditionally( $load_rtl, 'avia-grid-rtl', "{$template_url}/css/grid-rtl{$min_css}.css", array( 'avia-grid' ), $vn, 'all' );
 
 
-		//disable jquery migrate if no plugins are active (enfold does not need it) or if user asked for it in optimization options
+		//disable jquery migrate if no plugins are active (Kar-Sabt core does not need it) or if user asked for it in optimization options
 		$condition = avia_count_active_plugins() == 0 || ( isset( $options['disable_jq_migrate'] ) && $options['disable_jq_migrate'] != 'disable_jq_migrate' );
 		if( ! $condition )
 		{
