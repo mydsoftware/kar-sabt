@@ -54,7 +54,7 @@ add_theme_support( 'post-formats', array( 'link', 'quote', 'gallery', 'video', '
 add_theme_support( 'avia_post_meta_compat' );
 
 /*
- * make sure that enfold widgets dont use the old slideshow parameter in widgets, but default post thumbnails
+ * make sure that Kar-Sabt widgets dont use the old slideshow parameter in widgets, but default post thumbnails
  */
 add_theme_support( 'force-post-thumbnails-in-widget' );
 
