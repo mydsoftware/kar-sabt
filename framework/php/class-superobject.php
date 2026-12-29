@@ -4,9 +4,8 @@ if( ! defined( 'AVIA_FW' ) )	{	exit( 'No direct script access allowed' );	}
 /**
  * This file holds the avia_superobject class which is the core of the framework
  *
- * @author		Christian "Kriesi" Budschedl
- * @copyright	Copyright (c) Christian Budschedl
- * @link		http://kriesi.at
+ * @author MYD Software
+ * @copyright Copyright (c) MYD Software
  * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
