@@ -143,7 +143,7 @@ if( ! function_exists( 'avia_add_admin_body_class' ) )
 	 */
 	function avia_add_admin_body_class( $classes )
 	{
-		$classes .= ' enfold-active';
+		$classes .= ' karsabt-active';
 
 		return $classes;
 	}
