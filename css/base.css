@@ -770,7 +770,7 @@ sub{
 
 .image-overlay .image-overlay-inside:before{
 	content:"\E869";
-	font-family: 'entypo-fontello-enfold';
+	font-family: 'entypo-fontello-karsabt';
 	font-size: 18px;
 	font-weight: normal;
 }
