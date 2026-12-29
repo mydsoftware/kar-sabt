@@ -244,7 +244,7 @@ else
 		 * Additional output when nothing found in search
 		 *
 		 * @since 4.1.2
-		 * @added_by günter
+		 * @maintained_by MYD Software
 		 * @return string			cutom HTML escaped for echo | ''
 		 */
 		$custom_no_earch_result = apply_filters( 'avf_search_results_pagecontent', '' );
