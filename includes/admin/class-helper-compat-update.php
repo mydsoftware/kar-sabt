@@ -1,5 +1,5 @@
 <?php
-namespace enfold\updates;
+namespace karsabt\updates;
 /**
  * This file holds all hooks to keep options, .... compatible between theme versions
  *
@@ -18,18 +18,18 @@ if( ! class_exists( __NAMESPACE__ . '\helperCompatUpdate', false ) )
 	}
 
 	/**
-	 * Returns the main instance of \enfold\updates\helperCompatUpdate to prevent the need to use globals.
+	 * Returns the main instance of \karsabt\updates\helperCompatUpdate to prevent the need to use globals.
 	 *
 	 * @since 6.0
-	 * @return \enfold\updates\helperCompatUpdate
+	 * @return \karsabt\updates\helperCompatUpdate
 	 */
-	function avia_helperCompatUpdate()
+	function karsabt_helperCompatUpdate()
 	{
 		return helperCompatUpdate::instance();
 	}
 
 	//	activate class
-	avia_helperCompatUpdate();
+	karsabt_helperCompatUpdate();
 
 }
 
