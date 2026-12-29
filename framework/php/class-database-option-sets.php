@@ -4,7 +4,6 @@
  *
  * @author MYD Software
  * @copyright Copyright (c) MYD Software
- * @link		http://aviathemes.com
  * @since		Version 1.0
  * @package 	AviaFramework
  * @since 5.6	copied to /legacy and not needed functions removed
