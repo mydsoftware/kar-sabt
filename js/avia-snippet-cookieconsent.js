@@ -19,7 +19,7 @@ var avia_cookie_consent_modal_callback = window.avia_cookie_consent_modal_callba
 	"use strict";
 
 	/**
-	 * enfold\includes\helper-privacy.php  handler_manage_cookies() also checks cookies with php
+	 * Kar-Sabt\includes\helper-privacy.php  handler_manage_cookies() also checks cookies with php
 	 * =========================================================================================
 	 */
 
@@ -257,7 +257,7 @@ var avia_cookie_consent_modal_callback = window.avia_cookie_consent_modal_callba
 			$('.avia-cookie-consent-button.avia-cookie-info-btn').on( 'click', function(e) {
 						e.preventDefault();
 
-						var def_msg = "We need a lightbox to show the modal popup. Please enable the built in lightbox in Theme Options Tab or include your own modal window plugin.\n\nYou need to connect this plugin in JavaScript with callback wrapper functions - see avia_cookie_consent_modal_callback in file enfold\js\avia-snippet-cookieconsent.js";
+						var def_msg = "We need a lightbox to show the modal popup. Please enable the built in lightbox in Theme Options Tab or include your own modal window plugin.\n\nYou need to connect this plugin in JavaScript with callback wrapper functions - see avia_cookie_consent_modal_callback in file Kar-Sabt\js\avia-snippet-cookieconsent.js";
 						var msg = 'string' == typeof AviaPrivacyCookieAdditionalData.no_lightbox ? AviaPrivacyCookieAdditionalData.no_lightbox : def_msg;
 
 						alert( msg );
