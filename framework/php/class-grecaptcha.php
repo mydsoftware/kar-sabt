@@ -230,7 +230,6 @@ if( ! class_exists( 'av_google_recaptcha', false ) )
 			$api_url = apply_filters( 'avf_google_recaptcha_apiurl', av_google_recaptcha::API_URL, 'frontend' );
 
 
-			//	@since 5.6.1 https://kriesi.at/support/topic/ubersetzungsfehler-translation-mistake/#post-1404182
 			$local = get_locale();
 			$api_url_lang = ( empty( $local ) ) ? av_google_recaptcha::API_URL_LANG : substr( $local, 0, 2 );
 
@@ -307,7 +306,6 @@ if( ! class_exists( 'av_google_recaptcha', false ) )
 			 */
 			$api_url = apply_filters( 'avf_google_recaptcha_apiurl', av_google_recaptcha::API_URL, 'backend' );
 
-			//	@since 5.6.1 https://kriesi.at/support/topic/ubersetzungsfehler-translation-mistake/#post-1404182
 			$local = get_locale();
 			$api_url_lang = ( empty( $local ) ) ? av_google_recaptcha::API_URL_LANG : substr( $local, 0, 2 );
 
