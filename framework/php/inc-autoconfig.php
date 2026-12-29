@@ -45,12 +45,35 @@ if( function_exists( 'wp_get_theme' ) )
 	// Keep the internal option namespace stable and migrate existing installations safely.
 	$avia_base_data['prefix'] = 'karsabt';
 
-	if ( function_exists( 'get_option' ) && function_exists( 'add_option' ) ) {
+	if ( ! function_exists( 'karsabt_migrate_legacy_option_values' ) ) {
+		function karsabt_migrate_legacy_option_values( $value ) {
+			$aliases = array(
+				'Enfold Classic' => 'Kar-Sabt Classic',
+				'Enfold 2017'    => 'Kar-Sabt Modern',
+			);
+
+			if ( is_array( $value ) ) {
+				foreach ( $value as $key => $item ) {
+					$value[ $key ] = karsabt_migrate_legacy_option_values( $item );
+				}
+				return $value;
+			}
+
+			return is_string( $value ) && isset( $aliases[ $value ] ) ? $aliases[ $value ] : $value;
+		}
+	}
+
+	if ( function_exists( 'get_option' ) && function_exists( 'add_option' ) && function_exists( 'update_option' ) ) {
 		$legacy_options = get_option( 'avia_options_enfold', null );
 		$current_options = get_option( 'avia_options_karsabt', null );
 
 		if ( null === $current_options && is_array( $legacy_options ) ) {
-			add_option( 'avia_options_karsabt', $legacy_options, '', 'no' );
+			add_option( 'avia_options_karsabt', karsabt_migrate_legacy_option_values( $legacy_options ), '', 'no' );
+		} elseif ( is_array( $current_options ) ) {
+			$migrated_options = karsabt_migrate_legacy_option_values( $current_options );
+			if ( $migrated_options !== $current_options ) {
+				update_option( 'avia_options_karsabt', $migrated_options );
+			}
 		}
 	}
 }
@@ -59,7 +82,7 @@ if( function_exists( 'wp_get_theme' ) )
 if( ! isset( $avia_base_data['Title'] ) )
 {
 	$avia_base_data = get_theme_data( AVIA_BASE . 'style.css' );
-	$avia_base_data['prefix'] = $avia_base_data['Title'];
+	$avia_base_data['prefix'] = 'karsabt';
 }
 
 /*if we use a beta build remove the beta string so the theme saves all options for the actual release- beta builds use an _av_beta string at the end of the theme name*/
