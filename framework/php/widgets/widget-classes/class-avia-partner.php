@@ -73,7 +73,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_partner_widget', false ) )
 		 */
 		public function widget( $args, $instance )
 		{
-			global $kriesiaddwidget, $firsttitle;
+			global $karsabtaddwidget, $firsttitle;
 
 			$instance = $this->parse_args_instance( $instance );
 
@@ -94,7 +94,7 @@ if( ! class_exists( __NAMESPACE__ . '\avia_partner_widget', false ) )
 
 			echo $before_widget;
 
-			$kriesiaddwidget ++;
+			$karsabtaddwidget ++;
 
 			$title = empty( $instance['title'] ) ? '' : apply_filters( 'widget_title', $instance['title'] );
 			$image_url = empty( $instance['image_url'] ) ? '<span class="avia_parnter_empty"><span>' . __( 'Advertise here', 'avia_framework' ) . '</span></span>' : '<img class="rounded" src="' . $instance['image_url'] . '" title="' . $title . '" alt="' . $title . '"/>';
@@ -107,11 +107,11 @@ if( ! class_exists( __NAMESPACE__ . '\avia_partner_widget', false ) )
 				echo $before_title . $title . $after_title;
 			}
 
-			echo avia_targeted_link_rel( '<a target="_blank" href="' . $ref_url . '" class="preloading_background avia_partner1 link_list_item' . $kriesiaddwidget . ' ' . $firsttitle . '" >' . $image_url . '</a>' );
+			echo avia_targeted_link_rel( '<a target="_blank" href="' . $ref_url . '" class="preloading_background avia_partner1 link_list_item' . $karsabtaddwidget . ' ' . $firsttitle . '" >' . $image_url . '</a>' );
 
 			if( $this->add_cont == 2 )
 			{
-				echo avia_targeted_link_rel( '<a target="_blank" href="' . $ref_url2 . '" class="preloading_background avia_partner2 link_list_item' . $kriesiaddwidget . ' ' . $firsttitle . '" >' . $image_url2 . '</a>' );
+				echo avia_targeted_link_rel( '<a target="_blank" href="' . $ref_url2 . '" class="preloading_background avia_partner2 link_list_item' . $karsabtaddwidget . ' ' . $firsttitle . '" >' . $image_url2 . '</a>' );
 			}
 
 			echo $after_widget;
