@@ -172,7 +172,7 @@ if( ! function_exists( 'avia_register_frontend_scripts' ) )
 
 
 		//rtl inclusion
-		$load_rtl = function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl();
+		$load_rtl = function_exists( 'karsabt_is_rtl' ) ? karsabt_is_rtl() : is_rtl();
 		avia_enqueue_style_conditionally( $load_rtl, 'avia-rtl', "{$template_url}/css/rtl{$min_css}.css", array(), $vn, 'all' );
 		avia_enqueue_style_conditionally( $load_rtl, 'avia-grid-rtl', "{$template_url}/css/grid-rtl{$min_css}.css", array( 'avia-grid' ), $vn, 'all' );
 
