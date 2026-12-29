@@ -54,7 +54,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Position Of The Element Panel', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#position-of-the-element-panel'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_element_panel_layout',
 			'type'		=> 'select',
@@ -204,7 +204,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_dynamic_content',
 			'type'		=> 'select',
@@ -238,7 +238,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Limit Number Of WP Default Custom Fields', 'avia_framework' ),
 			'desc'		=> $desc,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#loading-wp-custom-fields-in-backend'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_dynamic_limit_cf',
 			'type'		=> 'select',
@@ -259,7 +259,7 @@ $avia_elements[] = array(
 			'desc'		=> $desc,
 			'attention'	=> $att1,
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#theme-options-for-dynamic-content-and-post-types'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_active_post_types',
 			'type'		=> 'textarea',
@@ -312,7 +312,7 @@ $avia_elements[] = array(
 			'name'		=> __( 'Hide Advanced Layout Builder Developer Options', 'avia_framework' ),
 			'desc'		=> __( 'Hide developer options such as custom IDs and CSS classes, found on the Advanced tab of each element.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#developer-options'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_developer_options',
 			'type'		=> 'checkbox',
@@ -363,7 +363,7 @@ $avia_elements[] = array(
 			'desc'		=> __( 'Shows the page code below the editor, for developers.', 'avia_framework' ),
 			'attention'	=> __( 'Editing the code there can break your layout.', 'avia_framework' ),
 			'docu'		=> [
-								'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#debug-mode'
+								'url'	=> ''
 							],
 			'id'		=> 'alb_developer_debug_mode',
 			'type'		=> 'select',
