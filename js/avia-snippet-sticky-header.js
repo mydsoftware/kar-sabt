@@ -135,7 +135,7 @@
 						}
 					}
 
-					$(':root')[0].style.setProperty( '--enfold-header-height', Math.round( propHeight ) + 'px' );
+					$(':root')[0].style.setProperty( '--Kar-Sabt-header-height', Math.round( propHeight ) + 'px' );
 				}
 
 				if( unsticktop.length )
