@@ -1,0 +1,55 @@
+/*
+ * MYD presentation foundation for Kar-Sabt.
+ * قواعد عمومی به .myd-site محدود شده‌اند تا با اجزای دیگر سایت تداخل نداشته باشند.
+ */
+
+:root {
+	--myd-color-primary: #2457a6;
+	--myd-color-primary-hover: #19427f;
+	--myd-color-text: #242a33;
+	--myd-color-muted: #687386;
+	--myd-color-surface: #ffffff;
+	--myd-color-surface-soft: #f5f7fa;
+	--myd-color-border: #e3e8ef;
+	--myd-radius-sm: 6px;
+	--myd-radius-md: 12px;
+	--myd-radius-lg: 18px;
+	--myd-shadow-sm: 0 2px 8px rgb(20 35 60 / 6%);
+	--myd-content-width: 1200px;
+}
+
+.myd-site {
+	color: var(--myd-color-text);
+	font-family: inherit;
+	line-height: 1.8;
+}
+
+.myd-site,
+.myd-site * {
+	box-sizing: border-box;
+}
+
+.myd-site img {
+	max-width: 100%;
+	height: auto;
+}
+
+.myd-site a {
+	text-underline-offset: 0.18em;
+}
+
+.myd-site .myd-container {
+	width: min(100% - 32px, var(--myd-content-width));
+	margin-inline: auto;
+}
+
+.myd-site .myd-surface {
+	background: var(--myd-color-surface);
+	border: 1px solid var(--myd-color-border);
+	border-radius: var(--myd-radius-md);
+	box-shadow: var(--myd-shadow-sm);
+}
+
+.myd-site .myd-muted {
+	color: var(--myd-color-muted);
+}
