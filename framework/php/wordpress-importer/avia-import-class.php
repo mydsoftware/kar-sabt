@@ -569,48 +569,9 @@ if( ! class_exists( 'avia_wp_import', false ) )
 		 */
 		protected function import_layerslides( $layerslider )
 		{
-			// Remote vendor demo packages are not part of Kar-Sabt.
+			// Vendor-hosted demo slider packages are intentionally unsupported.
 			return;
-
-			@ini_set( 'max_execution_time', 300 );
-
-			$slider = urlencode( $layerslider );
-			$remoteURL = '' . $slider . '.zip';
-
-			$uploads = wp_upload_dir();
-			$downloadPath = $uploads['basedir'] . '/lsimport.zip';
-
-			// Download package
-			$request = wp_remote_post( $remoteURL, array(
-							'method'	=> 'POST',
-							'timeout'	=> 300,
-							'body'		=> array()
-						));
-
-			$zip = wp_remote_retrieve_body( $request );
-
-			if( ! $zip )
-			{
-				die( __( "LayerSlider couldn't download your selected slider. Please check LayerSlider -> System Status for potential issues. The WP Remote functions may be unavailable or your web hosting provider has to allow external connections to our domain.", 'avia_framework' ) );
-			}
-
-			// Save package
-			if( ! file_put_contents( $downloadPath, $zip ) )
-			{
-				die( __( "LayerSlider couldn't save the downloaded slider on your server. Please check LayerSlider -> System Status for potential issues. The most common reason for this issue is the lack of write permission on the /wp-content/uploads/ directory.", 'avia_framework' ) );
-			}
-
-			// Load importUtil & import the slider
-			include LS_ROOT_PATH . '/classes/class.ls.importutil.php';
-			$import = new LS_ImportUtil( $downloadPath );
-
-			// Remove package
-			if( file_exists( $downloadPath ) )
-			{
-				unlink( $downloadPath );
-			}
 		}
-
 
 		/**
 		 *
