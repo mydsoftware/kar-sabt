@@ -1,8 +1,10 @@
 <?php
 /**
  * Code Block
+ *
  * Shortcode which creates a code element wrapped in a div - useful for text withour formatting like pre/code tags or scripts.
  * Also supports most ALB shortcodes (since 4.2.1) as long as they are not nested same named shortcodes.
+ *
  * This class does not support post css files
  * ==========================================
  */
@@ -54,8 +56,10 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -133,6 +137,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -242,19 +247,24 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
 		/**
 		 * The code itself, shown on the canvas.
+		 *
 		 * A code block is the one element whose content cannot be summarised - it is either the code or
 		 * it is nothing - so the first lines of it are drawn as they are written.
+		 *
 		 * Escaped, and that is the reason this is done by hand: the content is markup as often as not,
 		 * and written into the canvas as markup it becomes part of the builder, where one unclosed tag
 		 * takes the page with it. The live update carries the escape flag for the same reason, so what
 		 * is typed cannot become part of the editor either - see avia-builder.js.
+		 *
 		 * Only the first lines are kept. The rest would be a wall of text on a canvas meant to be
 		 * scanned, and would be sent to the browser for every code block on the page.
+		 *
 		 * @since 8.0
 		 * @param array $params
 		 * @return array
@@ -274,6 +284,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 				$lines[] = '…';
 			}
 
+			/*
 			 * Drawn even while there is no code, and hidden by the stylesheet until there is. A block
 			 * added to the page starts empty, and with nothing here the first thing written would have
 			 * nowhere to go until the page was loaded again.
@@ -290,6 +301,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -300,6 +312,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 			/**
 			 * Fix in case shortcode is called before extraction has taken place. Occurs if post content is
 			 * preprocessed by 3rd party plugins e.g. in get_header().
+			 *
 			 * @since 4.5.3
 			 */
 			if( empty( avia_sc_codeblock::$codeblocks ) || ( ( count( avia_sc_codeblock::$codeblocks ) - 1 ) < avia_sc_codeblock::$codeblock_id ) )
@@ -367,6 +380,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 		 * Get all codeblocks from content, execute shortcodes inside the content (if requested) and save result into an array.
 		 * These results will replace placeholders created by the shortcode handler before rendering content to output
 		 * ( see avia_sc_codeblock::code_block_injection() ).
+		 *
 		 * @param string $content
 		 * @return string
 		 */
@@ -413,6 +427,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 					/**
 					 * To keep our internal shortcode counter ShortcodeHelper::$shortcode_index synchronised with our shortcode tree
 					 * we need to execute the shortcodes inside the codeblock section
+					 *
 					 * As our ALB shortcodes also support nesting this allows to increment our shortcode counter correctly even if user only wants to output
 					 * the shortcodes inside the codeblock
 					 */
@@ -443,6 +458,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 			/**
 			 * Problem encountered with WP shortcode parser not recognising js code as content.
 			 * We remove all content inside and insert our saved codeblocks later
+			 *
 			 * @since 4.2.2
 			 */
 			for( $key = count( $matches[0] ) - 1; $key >= 0; $key-- )
@@ -467,6 +483,7 @@ if ( ! class_exists( 'avia_sc_codeblock', false ) )
 		/**
 		 * Replaces the placeholders inserted by the shortcodehandler with the generated results from
 		 * avia_sc_codeblock::code_block_extraction.
+		 *
 		 * @param string $content
 		 * @return string
 		 */
