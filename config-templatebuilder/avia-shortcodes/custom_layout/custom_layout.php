@@ -103,7 +103,7 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 			$this->config['tooltip']				= __( 'Shows a custom layout or the content of another entry', 'avia_framework' );
 			$this->config['disabled']				= array(
 														'condition'	=> ( false === strpos( avia_get_option( 'alb_dynamic_content' ), 'alb_custom_layout' ) ),
-														'text'		=> __( 'This element is disabled in your theme options. You can enable it in Enfold &raquo; Layout Builder', 'avia_framework' )
+														'text'		=> __( 'This element is disabled in your theme options. You can enable it in Kar-Sabt &raquo; Layout Builder', 'avia_framework' )
 													);
 			$this->config['drag-level']				= 1;
 			$this->config['drop-level']				= 1;
