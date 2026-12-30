@@ -49,7 +49,7 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 			$this->config['disabling_allowed'] = true;
 			$this->config['disabled']		= array(
 													'condition'	=> Av_Google_Maps()->is_loading_prohibited(),
-													'text'		=> __( 'This element has been disabled in your theme options. You can enable it in Enfold &raquo; Google Services.', 'avia_framework' )
+													'text'		=> __( 'This element has been disabled in your theme options. You can enable it in Kar-Sabt &raquo; Google Services.', 'avia_framework' )
 												);
 			$this->config['id_name']		= 'id';
 			$this->config['id_show']		= 'yes';
