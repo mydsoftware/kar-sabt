@@ -18,6 +18,9 @@ const skipped = [
   p => p === 'config-templatebuilder/avia-template-builder/php/external/JSqueeze.php',
   p => p === 'dev/test/brand-audit.js',
   p => p === 'dev/test/phase3-rebrand-sweep.js',
+  p => p === 'framework/php/auto-updates/class-avia-theme-data-updater.php',
+  p => p === 'includes/admin/update_scripts/v4_0.php',
+  p => p === 'wpml-config.xml',
   p => p.endsWith('.svg') || /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|eot|pdf|zip|gz|mo)$/i.test(p),
 ];
 
@@ -42,16 +45,13 @@ function transform(relative, input) {
     source = source.split(token).join(placeholder);
   }
 
+  source = source.replace(/enfold-force-rtl/ig, '__KARSABT_FORCE_RTL__');
   source = source.replace(/EnfoldSans/g, 'KarSabtSans');
-  source = source.replace(/\\enfold\\styling/gi, '\\karsabt\\styling');
-  source = source.replace(/enfold\\styling/gi, 'karsabt\\styling');
-  source = source.replace(/functions-enfold\.php/gi, 'functions-karsabt.php');
+  source = source.replace(/\\enfold\\styling/ig, '\\karsabt\\styling');
+  source = source.replace(/enfold\\styling/ig, 'karsabt\\styling');
+  source = source.replace(/functions-enfold\.php/ig, 'functions-karsabt.php');
   source = source.replace(/ENFOLD_MINIFY_TASK/g, 'KARSABT_MINIFY_TASK');
   source = source.replace(/minifyEnfold\.js/g, 'minifyKarSabt.js');
-
-  if (relative.endsWith('.css')) {
-    source = source.replace(/\.enfold-force-rtl/g, ':is(.karsabt-force-rtl, .enfold-force-rtl)');
-  }
 
   const lines = source.split(/\r?\n/);
   const output = [];
@@ -71,8 +71,12 @@ function transform(relative, input) {
 
     line = line
       .replace(/\bEnfold\b/ig, 'Kar-Sabt')
-      .replace(/\bKriesi\b/ig, 'MYD Software')
-      .replace(/\benfold\b/ig, 'Kar-Sabt');
+      .replace(/\bKriesi\b/ig, 'MYD Software');
+
+    const commentAt = line.search(/\/\*|\/\/|^\s*\*/);
+    if (commentAt >= 0) {
+      line = line.slice(0, commentAt) + line.slice(commentAt).replace(/\benfold\b/ig, 'Kar-Sabt');
+    }
 
     if (/^\s*(?:\/\*|\/\/|\*|#)\s*(?:\*\/)?\s*$/.test(line)) {
       continue;
