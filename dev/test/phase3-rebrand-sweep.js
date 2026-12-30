@@ -60,9 +60,11 @@ function transform(relative, input) {
       continue;
     }
 
-    line = line
-      .replace(/<a\s+href=['"]https?:\/\/(?:www\.)?kriesi\.at\/documentation\/enfold\/[^'"]+['"][^>]*>/ig, '')
-      .replace(/<\/a>/ig, '');
+    if (/<a\s+href=['"]https?:\/\/(?:www\.)?kriesi\.at\/documentation\/enfold\/[^'"]+['"][^>]*>/i.test(line)) {
+      line = line
+        .replace(/<a\s+href=['"]https?:\/\/(?:www\.)?kriesi\.at\/documentation\/enfold\/[^'"]+['"][^>]*>/ig, '')
+        .replace(/<\/a>/ig, '');
+    }
 
     line = line
       .replace(/https?:\/\/(?:www\.)?kriesi\.at\/[^\s'"]*/ig, '')
