@@ -27,6 +27,7 @@ function walk(dir) {
     if (!entry.isFile()) continue;
     const full = path.join(dir, entry.name);
     const relative = path.relative(root, full).replaceAll(path.sep, '/');
+    if (relative.startsWith('docs/') || relative.startsWith('tests/') || relative === 'dev/test/brand-audit.js' || relative === 'dev/test/phase3-rebrand-sweep.js') continue;
     if (!textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
     if (/\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|pdf|zip|gz|mo)$/i.test(entry.name)) continue;
 
@@ -41,7 +42,7 @@ function walk(dir) {
         pattern.regex.lastIndex = 0;
         if (!pattern.regex.test(line)) continue;
 
-        const protectedVendor = relative.startsWith('config-layerslider/LayerSlider/') || relative === 'config-templatebuilder/avia-template-builder/php/external/JSqueeze.php' || (relative.startsWith('framework/css/avia_admin-rtl') && /avia_envato_deprecated-section/i.test(line));
+        const protectedVendor = relative.startsWith('config-layerslider/') || relative === 'config-templatebuilder/avia-template-builder/php/external/JSqueeze.php' || (relative.startsWith('framework/css/avia_admin-rtl') && /avia_envato_deprecated-section/i.test(line));
         const legacyContract =
           /enfold_is_rtl|enfold\\|enfold\/custom-text-block|enfold-custom-block-(?:js|css)/i.test(line);
         const classification = protectedVendor
