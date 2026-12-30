@@ -15,12 +15,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/*
+ * Canonical constants use the Kar-Sabt prefix. Keep the former MYD_SITE
+ * constants as aliases so existing integrations do not break.
+ */
 if ( ! defined( 'KAR_SABT_CORE_VERSION' ) ) {
-	define( 'MYD_SITE_CORE_VERSION', '0.1.0' );
+	define(
+		'KAR_SABT_CORE_VERSION',
+		defined( 'MYD_SITE_CORE_VERSION' ) ? MYD_SITE_CORE_VERSION : '0.1.0'
+	);
 }
 
 if ( ! defined( 'KAR_SABT_CORE_FILE' ) ) {
-	define( 'MYD_SITE_CORE_FILE', __FILE__ );
+	define(
+		'KAR_SABT_CORE_FILE',
+		defined( 'MYD_SITE_CORE_FILE' ) ? MYD_SITE_CORE_FILE : __FILE__
+	);
+}
+
+if ( ! defined( 'MYD_SITE_CORE_VERSION' ) ) {
+	define( 'MYD_SITE_CORE_VERSION', KAR_SABT_CORE_VERSION );
+}
+
+if ( ! defined( 'MYD_SITE_CORE_FILE' ) ) {
+	define( 'MYD_SITE_CORE_FILE', KAR_SABT_CORE_FILE );
 }
 
 /**
@@ -48,9 +66,9 @@ final class KAR_SABT_Core {
 		load_plugin_textdomain(
 			'kar-sabt-core',
 			false,
-			dirname( plugin_basename( MYD_SITE_CORE_FILE ) ) . '/languages'
+			dirname( plugin_basename( KAR_SABT_CORE_FILE ) ) . '/languages'
 		);
 	}
 }
 
-MYD_Site_Core::init();
+KAR_SABT_Core::init();
