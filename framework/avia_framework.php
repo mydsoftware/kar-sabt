@@ -15,7 +15,7 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
  * @since		Version 1.0
  * @package 	KarSabtFramework
  * @version 	5.6
-*/*/
+*/
 define( 'AV_FRAMEWORK_VERSION', '5.6' );
 
 
