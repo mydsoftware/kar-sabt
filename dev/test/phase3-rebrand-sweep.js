@@ -37,6 +37,7 @@ const protectedTokens = [
 ];
 
 function transform(relative, input) {
+  if (!/enfold|kriesi/i.test(input)) return input;
   const eol = input.includes('\r\n') ? '\r\n' : '\n';
   let source = input;
   const protectedValues = [];
