@@ -1,37 +1,44 @@
-This folder /dev is only needed to (re)create minified css and js files.
+پوشه dev فقط برای ساخت و بازتولید فایل‌های CSS و JavaScript فشرده‌شده موردنیاز است.
 
-========================================================
-IT IS SAFE TO DELETE IT IF YOU DO NOT INTEND TO DO THIS.
-========================================================
+اگر قصد اجرای فرایند Build را ندارید، وجود این پوشه برای اجرای عادی قالب ضروری نیست.
 
+## پیش‌نیازها
 
-Instructions to (re)create minified css and js files:
-=====================================================
+- Node.js نسخه ۱۸ یا بالاتر
+- npm
 
-You need to install NodeJS and npm: https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
+## راه‌اندازی
 
-1. Open Command Line or Windows Power Shell (Windows users) or Terminal (MacOS users)
-2. Navigate to ../kar-sabt/dev folder
+در ترمینال وارد پوشه dev شوید و وابستگی‌ها را نصب کنید:
 
-Due to the size of the folder dev/node_modules we removed this from the github repo. Always run the following command before starting a gulp command:
+```bash
+npm ci
+```
 
-3. npm install
+## اجرای آزمون‌ها
 
-4. Minify the files using one of the following commands:
+```bash
+npm test
+```
 
-   - gulp minifyKarSabt ( ---> minifies all files )
-   - gulp minifyKarSabtCSS
-   - gulp minifyKarSabtJS
-   - gulp deleteKarSabt ( ---> deletes all minified files)
-   - gulp deleteKarSabtCSS
-   - gulp deleteKarSabtJS
+## ساخت فایل‌های بهینه‌شده
 
------------------------------------------------------------------------------------------------------------
+```bash
+npx gulp minifyKarSabt
+npx gulp minifyKarSabtCSS
+npx gulp minifyKarSabtJS
+```
 
-In case you want to create a bundled file and avoid to run npm install and the node_modules directory:
+## حذف فایل‌های بهینه‌شده
 
-    Check webpack.config_bundle_gulp.js
+```bash
+npx gulp deleteKarSabt
+npx gulp deleteKarSabtCSS
+npx gulp deleteKarSabtJS
+```
 
+## ساخت نسخه مستقل ابزار Build
 
-------------------------
-@since 5.5  supports ES6 syntax (use of "gulp-terser")  https://www.npmjs.com/package/gulp-terser
+برای ساخت نسخه Bundled ابزارهای Build، فایل webpack.config_bundle_gulp.js را بررسی کنید. Manifest مورد استفاده این فرایند package_bundle_gulp.json است.
+
+تمام ابزارها و اسکریپت‌های توسعه این محصول تحت هویت MYD Software و KAR-SABT نگهداری می‌شوند.
