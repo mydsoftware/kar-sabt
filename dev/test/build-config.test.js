@@ -1,19 +1,18 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const require = createRequire(import.meta.url);
 const css = require('../gulpfile_data_css.js');
 const js = require('../gulpfile_data_js.js');
 const gulpTasks = require('../gulpfile.js');
-const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const packageJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
 
 test('Kar-Sabt build metadata is rebranded and testable', () => {
   assert.equal(packageJson.name, 'kar-sabt-build-tools');
   assert.equal(packageJson.author, 'MYD Software');
   assert.equal(packageJson.scripts.test, 'node --test');
-  assert.ok(Number.parseInt(packageJson.engines.node.replace(/\D/g, ''), 10) >= 18);
+  assert.ok(Number.parseInt(packageJson.engines.node.replace(/\\D/g, ''), 10) >= 18);
 });
 
 test('CSS build configuration exports non-empty groups', () => {
