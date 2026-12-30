@@ -318,17 +318,28 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			 */			
 			if( ! Avia_Config_LayerSlider()->is_active() )
 			{
-				// Block-Skripte und Stile registrieren
-				wp_register_script( 'enfold-custom-block-js', "{$template_url}/wp-blocks/build/textblock/index.js", [ 'wp-blocks', 'wp-element', 'wp-editor' ], $vn, true );
+				/*
+				 * The optional custom text block assets are not shipped in every
+				 * distribution. Do not register missing files or enqueue broken URLs.
+				 * Keep the legacy block name/handles unchanged for content compatibility.
+				 */
+				$custom_block_script = get_template_directory() . '/wp-blocks/build/textblock/index.js';
+				$custom_block_style  = get_template_directory() . '/wp-blocks/src/textblock/style.css';
 
-				wp_register_style( 'enfold-custom-block-css', "{$template_url}/wp-blocks/src/textblock/style.css", [], $vn );
+				if( is_readable( $custom_block_script ) && is_readable( $custom_block_style ) )
+				{
+					wp_register_script( 'enfold-custom-block-js', "${template_url}/wp-blocks/build/textblock/index.js", [ 'wp-blocks', 'wp-element', 'wp-editor' ], $vn, true );
+					wp_register_style( 'enfold-custom-block-css', "${template_url}/wp-blocks/src/textblock/style.css", [], $vn );
 
-				// Block-Typ registrieren
-				register_block_type('enfold/custom-text-block', [
-											'editor_script' => 'enfold-custom-block-js',
-											'editor_style'  => 'enfold-custom-block-css',
-											'style'         => 'enfold-custom-block-css',
-									]);
+					register_block_type(
+						'enfold/custom-text-block',
+						array(
+							'editor_script' => 'enfold-custom-block-js',
+							'editor_style'  => 'enfold-custom-block-css',
+							'style'         => 'enfold-custom-block-css',
+						)
+					);
+				}
 			}
 		}
 
