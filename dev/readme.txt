@@ -11,7 +11,7 @@ Instructions to (re)create minified css and js files:
 You need to install NodeJS and npm: https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
 
 1. Open Command Line or Windows Power Shell (Windows users) or Terminal (MacOS users)
-2. Navigate to ../enfold/dev folder
+2. Navigate to ../kar-sabt/dev folder
 
 Due to the size of the folder dev/node_modules we removed this from the github repo. Always run the following command before starting a gulp command:
 
@@ -19,12 +19,12 @@ Due to the size of the folder dev/node_modules we removed this from the github r
 
 4. Minify the files using one of the following commands:
 
-   - gulp minifyEnfold ( ---> minifies all files )
-   - gulp minifyEnfoldCSS
-   - gulp minifyEnfoldJS
-   - gulp deleteEnfold ( ---> deletes all minified files)
-   - gulp deleteEnfoldCSS
-   - gulp deleteEnfoldJS
+   - gulp minifyKarSabt ( ---> minifies all files )
+   - gulp minifyKarSabtCSS
+   - gulp minifyKarSabtJS
+   - gulp deleteKarSabt ( ---> deletes all minified files)
+   - gulp deleteKarSabtCSS
+   - gulp deleteKarSabtJS
 
 -----------------------------------------------------------------------------------------------------------
 
