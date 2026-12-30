@@ -87,7 +87,6 @@ jQuery( function($)
 						the_val = 0;
 					}
 
-					//	https://github.com/KriesiMedia/enfold-library/pull/24/files
 					let new_step = parseInt( newNum.attr( 'step' ), 10 );
 					if( isNaN( new_step ) )
 					{
@@ -109,7 +108,6 @@ jQuery( function($)
 						the_val = 0;
 					}
 
-					//	https://github.com/KriesiMedia/enfold-library/pull/24/files
 					let new_step = parseInt( newNum.attr( 'step' ), 10 );
 					if( isNaN( new_step ) )
 					{
@@ -143,7 +141,7 @@ jQuery( function($)
 	$('.avia_mobile .sort-param').on('touchstart', function(){});
 
 	/**
-	 * see: https://kriesi.at/support/topic/bug-abuse-of-avia_extended_shop_select-queries/
+	 * see: 
 	 */
 	function routeSorting()
 	{

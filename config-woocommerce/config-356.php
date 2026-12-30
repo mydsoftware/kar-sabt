@@ -1,10 +1,8 @@
 <?php
 /**
  * File is valid for WC < 3.5.7
- *
  * Logic for sortig has changed - not sure when - tested and changed for Kar-Sabt with 3.5.7
  * =======================================================================================
- *
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
@@ -177,7 +175,6 @@ if( ! function_exists( 'avia_woocommerce_product_gallery_support_setup' ) )
 ######################################################################
 # Allow to add WC structured data on template builder page
 ######################################################################
-#
 
 add_action( 'get_footer', 'avia_activate_wc_structured_data', 10, 1 );
 
@@ -185,7 +182,6 @@ add_action( 'get_footer', 'avia_activate_wc_structured_data', 10, 1 );
 if( ! function_exists( 'avia_activate_wc_structured_data' ) )
 {
 	/**
-	 *
 	 * @param type $name
 	 */
 	function avia_activate_wc_structured_data( $name )
@@ -271,9 +267,7 @@ remove_action( 'woocommerce_after_shop_loop', 'woocommerce_pagination', 10 ); //
 # FUNCTIONS
 ######################################################################
 
-#
 # set the shop page id, otherwise avia_get_the_ID() can return a wrong id on the shop page
-#
 add_filter('avf_avia_get_the_ID','avia_set_shop_page_id', 10, 1);
 function avia_set_shop_page_id($id)
 {
@@ -281,9 +275,7 @@ function avia_set_shop_page_id($id)
     return $id;
 }
 
-#
 # removes the default post image from shop overview pages and replaces it with this image
-#
 add_action( 'woocommerce_before_shop_loop_item_title', 'avia_woocommerce_thumbnail', 10);
 remove_action( 'woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail', 10);
 
@@ -342,9 +334,7 @@ function avia_woocommerce_gallery_first_thumbnail($id, $size, $id_only = false)
 
 
 
-#
 # add ajax cart / options buttons to the product
-#
 
 add_action( 'woocommerce_after_shop_loop_item', 'avia_add_cart_button', 16);
 function avia_add_cart_button()
@@ -398,9 +388,7 @@ function avia_add_cart_button()
 
 
 
-#
 # wrap products on overview pages into an extra div for improved styling options. adds "product_on_sale" class if prodct is on sale
-#
 
 add_action( 'woocommerce_before_shop_loop_item', 'avia_shop_overview_extra_div', 5);
 function avia_shop_overview_extra_div()
@@ -419,9 +407,7 @@ function avia_close_div()
 }
 
 
-#
 # wrap product titles and sale number on overview pages into an extra div for improved styling options
-#
 
 add_action( 'woocommerce_before_shop_loop_item_title', 'avia_shop_overview_extra_header_div', 20);
 function avia_shop_overview_extra_header_div()
@@ -436,16 +422,12 @@ add_action( 'woocommerce_after_shop_loop_item_title',  'avia_close_div', 1001);
 add_action( 'woocommerce_after_shop_loop_item_title',  'avia_close_div', 1002);
 
 
-#
 # remove on sale badge from usual location and add it to the bottom of the product
-#
 remove_action( 'woocommerce_before_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash', 10);
 add_action( 'woocommerce_after_shop_loop_item_title', 'woocommerce_show_product_loop_sale_flash', 10);
 
 
-#
 # create the shop navigation with account links, as well as cart and checkout, called as fallback function by the wp_nav_menu function in header.php
-#
 function avia_shop_nav($args)
 {
 	$output = "";
@@ -503,9 +485,7 @@ function avia_shop_nav($args)
 }
 
 
-#
 # helper function that collects all the necessary urls for the shop navigation
-#
 
 function avia_collect_shop_urls()
 {
@@ -525,9 +505,7 @@ function avia_collect_shop_urls()
 
 
 
-#
 # check which page is displayed and if the automatic sidebar menu for subpages should be prevented
-#
 add_filter( 'avf_sidebar_menu_filter', 'avia_woocommerce_sidebar_filter');
 
 function avia_woocommerce_sidebar_filter($menu)
@@ -538,9 +516,7 @@ function avia_woocommerce_sidebar_filter($menu)
 }
 
 
-#
 # check if a single product is displayed and always set the sidebar styling to that of a right sidebar
-#
 add_filter( 'avf_sidebar_position', 'avia_woocommerce_sidebar_pos');
 
 function avia_woocommerce_sidebar_pos($sidebar)
@@ -564,10 +540,7 @@ function avia_add_to_cart($post, $product )
 
 
 
-#
 # replace thumbnail image size with full size image on single pages
-#
-/*
 
 add_filter( 'single_product_small_thumbnail_size', 'avia_woocommerce_thumb_size');
 
@@ -580,9 +553,7 @@ function avia_woocommerce_thumb_size()
 
 
 
-#
 # if we are viewing a woocommerce page modify the breadcrumb nav
-#
 
 if(!function_exists('avia_woocommerce_breadcrumb'))
 {
@@ -667,7 +638,6 @@ if(!function_exists('avia_woocommerce_breadcrumb'))
 
 			/**
 			 * Allow to remove "Shop" in breadcrumb when shop page is frontpage
-			 *
 			 * @since 4.2.7
 			 */
 			$trail_count = count( $trail );
@@ -699,9 +669,7 @@ if(!function_exists('avia_woocommerce_breadcrumb'))
 
 
 
-#
 # creates the avia framework container around the shop pages
-#
 add_action( 'woocommerce_before_main_content', 'avia_woocommerce_before_main_content', 10);
 
 
@@ -768,9 +736,7 @@ function avia_woocommerce_before_main_content()
 		if(!is_singular()) { $avia_config['overview'] = true; }
 }
 
-#
 # closes the avia framework container around the shop pages
-#
 
 add_action( 'woocommerce_after_main_content', 'avia_woocommerce_after_main_content', 10);
 function avia_woocommerce_after_main_content()
@@ -808,9 +774,7 @@ function avia_woocommerce_custom_sidebar($sidebar)
 
 
 
-#
 # wrap an empty product search into extra div
-#
 add_action( 'woocommerce_before_main_content', 'avia_woocommerce_404_search', 9111);
 function avia_woocommerce_404_search()
 {
@@ -839,9 +803,7 @@ function avia_woocommerce_404_search_close()
 
 
 
-#
 # modifies the class of a page so we can display single login and single register
-#
 add_filter( 'avia_layout_class_filter_main', 'avia_register_login_class');
 
 function avia_register_login_class($layout)
@@ -861,9 +823,7 @@ function avia_register_login_class($layout)
 
 
 
-#
 # creates the avia framework content container around the shop loop
-#
 add_action( 'woocommerce_before_shop_loop', 'avia_woocommerce_before_shop_loop', 1);
 
 function avia_woocommerce_before_shop_loop()
@@ -875,9 +835,7 @@ function avia_woocommerce_before_shop_loop()
 	echo "<main class='template-shop content ".avia_layout_class( 'content' , false)." units' $markup><div class='entry-content-wrapper'>";
 }
 
-#
 # closes the avia framework content container around the shop loop
-#
 add_action( 'woocommerce_after_shop_loop', 'avia_woocommerce_after_shop_loop', 10);
 
 function avia_woocommerce_after_shop_loop()
@@ -890,9 +848,7 @@ function avia_woocommerce_after_shop_loop()
 
 
 
-#
 # echo the excerpt
-#
 function avia_woocommerce_overview_excerpt()
 {
 	global $avia_config;
@@ -907,9 +863,7 @@ function avia_woocommerce_overview_excerpt()
 
 
 
-#
 # creates the preview images based on page/category image
-#
 remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
 remove_action( 'woocommerce_product_archive_description', 'woocommerce_product_archive_description', 10 );
 
@@ -1071,9 +1025,7 @@ function avia_woocommerce_parallax_banner($bg, $overlay, $opacity, $description,
 }
 
 
-#
 # creates the title + description for overview pages
-#
 function avia_woocommerce_advanced_title()
 {
 
@@ -1102,9 +1054,7 @@ function avia_woocommerce_advanced_title()
 
 
 
-#
 # modify shop overview column count
-#
 function avia_woocommerce_loop_columns()
 {
 	global $avia_config;
@@ -1112,9 +1062,7 @@ function avia_woocommerce_loop_columns()
 }
 
 
-#
 # modify shop overview product count
-#
 
 function avia_woocommerce_product_count()
 {
@@ -1123,9 +1071,7 @@ function avia_woocommerce_product_count()
 }
 
 
-#
 # filter cross sells on the cart page. display 4 on fullwidth pages and 3 on carts with sidebar
-#
 
 add_filter('woocommerce_cross_sells_total', 'avia_woocommerce_cross_sale_count');
 add_filter('woocommerce_cross_sells_columns', 'avia_woocommerce_cross_sale_count');
@@ -1135,9 +1081,7 @@ function avia_woocommerce_cross_sale_count($count)
 	return 4;
 }
 
-#
 # move cross sells below the shipping
-#
 
 remove_action( 'woocommerce_cart_collaterals', 'woocommerce_cross_sell_display' );
 add_action( 'woocommerce_after_cart', 'woocommerce_cross_sell_display' , 10);
@@ -1145,17 +1089,13 @@ add_action( 'woocommerce_after_cart', 'woocommerce_cross_sell_display' , 10);
 
 
 
-#
 # display tabs and related items within the summary wrapper
-#
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
 add_action(    'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 1 );
 
 
 
-#
 # display upsells and related products within dedicated div with different column and number of products
-#
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products',20);
 remove_action( 'woocommerce_after_single_product', 'woocommerce_output_related_products',10);
 add_action( 'woocommerce_after_single_product_summary', 'avia_woocommerce_output_related_products', 20);
@@ -1240,7 +1180,6 @@ if( ! function_exists( 'avia_before_get_sidebar_template_builder' ) && avia_wooc
 {
 	/**
 	 * Single Product page on ALB: we need to change sidebar - otherwise we have blog or page resulting in a wrong output
-	 *
 	 * @since 4.5.5
 	 */
 	function avia_before_get_sidebar_template_builder()
@@ -1261,9 +1200,7 @@ if( ! function_exists( 'avia_before_get_sidebar_template_builder' ) && avia_wooc
 }
 
 
-#
 # wrap single product image in an extra div
-#
 add_action( 'woocommerce_before_single_product_summary', 'avia_add_image_div', 2);
 add_action( 'woocommerce_before_single_product_summary',  'avia_close_image_div', 20);
 
@@ -1308,9 +1245,7 @@ if(!function_exists('avia_close_image_div'))
 
 
 
-#
 # wrap single product summary in an extra div
-#
 add_action( 'woocommerce_before_single_product_summary', 'avia_add_summary_div', 25);
 add_action( 'woocommerce_after_single_product_summary',  'avia_close_div', 3);
 
@@ -1341,9 +1276,7 @@ if(!function_exists('avia_product_gallery_thumbnail_opener'))
 
 
 
-#
 # displays a front end interface for modifying the shoplist query parameters like sorting order, product count etc
-#
 if(!function_exists('avia_woocommerce_frontend_search_params'))
 {
 	add_action( 'woocommerce_before_shop_loop', 'avia_woocommerce_frontend_search_params', 20);
@@ -1460,7 +1393,6 @@ if(!function_exists('avia_woocommerce_overwrite_catalog_ordering'))
 		/**
 		 * WC added shortcodes that use this filter (e.g. products).
 		 * We only need to alter the query when we have our select boxes.
-		 *
 		 * LINITATION: It is not possible to mix shop overview (= shop) and other shortcodes because we cannot distinguish when this filter is called !!!
 		 */
 		if( ! isset( $_REQUEST['avia_extended_shop_select'] ) || ( 'yes' != $_REQUEST['avia_extended_shop_select'] ) )
@@ -1611,7 +1543,6 @@ if( ! function_exists( 'avia_woocommerce_product_gallery_support' ) )
 	}
 }
 
-/*
 	single page big image and thumbnails are using the same filter now. therefore we need to make sure that the images get the correct size by storing once the
 	woocommerce_product_thumbnails action has been called
 */
@@ -1668,7 +1599,6 @@ if(!function_exists('avia_title_args_woopage'))
 }
 
 
-/*
 Function that is able to overwrite the default "shop" page used by woocommerce so the template builder can be used
 Will only be executed if the user has switched the "shop" page to advanced layout builder. Default products are no longer displayed
 and the user needs to add a product grid element
@@ -1744,7 +1674,7 @@ if(!function_exists('avia_woocommerce_disable_editor'))
     			$params['default_label'] 	= $params['default_label'] . " ".$disabled;
     			$params['button_class'] 	= "av-builder-button-disabled";
     			$params['disabled'] 		= true;
-    			$params['note'] 			= __('This is your WooCommerce shop page, so the Layout Builder is not available here.', 'avia_framework')." <br/><a href='https://kriesi.at/documentation/enfold/custom-woocommerce-shop-overview/' target='_blank'>(".__('Learn more').")</a>";
+    			$params['note'] 			= __('This is your WooCommerce shop page, so the Layout Builder is not available here.', 'avia_framework')." <br/>(".__('Learn more').")";
 
     		}
     	}
@@ -1788,9 +1718,7 @@ if(!function_exists('avia_woocommerce_disable_editor_option'))
 
 
 
-#
 # place the cart button according to the header layout (top/sidebar)
-#
 
 if(!function_exists('avia_woocommerce_cart_placement'))
 {
@@ -1817,9 +1745,7 @@ if(!function_exists('avia_woocommerce_cart_placement'))
 
 
 
-#
 # permanent display of cart button
-#
 
 
 
@@ -1880,7 +1806,6 @@ function avia_woocommerce_cart_dropdown()
 
 }
 
-/*
 	after importing demo pages make sure that if we got multiple shop/my account/etc pages (happens if the user used default woocommerce setup)
 	to remove the duplicates and set the theme options properly
 */
@@ -1972,14 +1897,12 @@ function avia_woocommerce_set_pages()
 /**
  * Helper functions for template builder elements - Product grids, slideshows, ......
  * ==================================================================================
- *
  */
 if( ! function_exists( 'avia_wc_set_out_of_stock_query_params' ) )
 {
 
 	/**
 	 * Returns the query parameters for the "product out of stock" feature for selecting the products
-	 *
 	 * @param array $meta_query
 	 * @param array $tax_query
 	 * @param string $products_visibility					'show'|'hide'|'' for WC default
@@ -2030,7 +1953,6 @@ if( ! function_exists( 'avia_wc_set_hidden_prod_query_params' ) )
 {
 	/**
 	 * Returns the query parameters for the catalog visibility "hidden" feature for selecting the products.
-	 *
 	 * @since 4.1.3
 	 * @param array $meta_query
 	 * @param array $tax_query
@@ -2073,7 +1995,6 @@ if( ! function_exists( 'avia_wc_set_featured_prod_query_params' ) )
 {
 	/**
 	 * Returns the query parameters for the catalog visibility "hidden" feature for selecting the products.
-	 *
 	 * @since 4.1.3
 	 * @param array $meta_query
 	 * @param array $tax_query
@@ -2117,7 +2038,6 @@ if( ! function_exists( 'avia_wc_set_additional_filter_args' ) )
 	/**
 	 * Add additional filters from user selections in widget like
 	 *		- minimum / maximum price filter
-	 *
 	 * @since 4.5.5
 	 * @param array $meta_query
 	 * @param array $tax_query
@@ -2197,7 +2117,6 @@ if( ! function_exists( 'avia_wc_get_product_query_order_args' ) )
 {
 	/**
 	 * Returns the ordering args, either the default catalog settings or the user selected
-	 *
 	 * @param string $order_by
 	 * @param string $order
 	 * @return array
@@ -2224,7 +2143,6 @@ if( ! function_exists( 'avia_wc_get_default_catalog_order_by' ) )
 {
 	/**
 	 * Returns the default settings for catalog order by and clears any set filter hook by this function
-	 *
 	 * @return array
 	 */
 	function avia_wc_get_default_catalog_order_by()
@@ -2271,10 +2189,8 @@ if( ! function_exists( 'avia_wc_product_is_visible' ) )
 {
 	/**
 	 * Allows to change the default visibility for products in catalog.
-	 *
 	 * WC checks this in the loop when showing products on a catalog page - as we allow user to show/hide products out of stock in various
 	 * builder elements we have to force the display even if visibility is false
-	 *
 	 * @param boolean $visible
 	 * @param int $product_id
 	 * @return boolean
@@ -2358,7 +2274,6 @@ if( ! function_exists( 'avia_wc_filter_terms_page_selection' ) )
 
 /**
  * Force WC images in widgets to have Kar-Sabt default image size
- *
  * @since 4.4.2
  * @added_by Günter
  */
@@ -2373,7 +2288,6 @@ if( ! function_exists( 'avia_wc_widget_product_item_start' ) )
 {
 	/**
 	 * Set a global variable to limit changeing to widget areas only
-	 *
 	 * @since 4.4.2
 	 * @added_by Günter
 	 * @param array $args
@@ -2401,7 +2315,6 @@ if( ! function_exists( 'avia_wc_widget_product_image_size' ) )
 	/**
 	 * Modify default WC behaviour.
 	 * Based on the function WC_Product::get_image
-	 *
 	 * @since 4.4.2
 	 * @param string $image
 	 * @param WC_Product $product
@@ -2451,7 +2364,6 @@ if( ! function_exists( 'avia_wc_widget_product_item_end' ) )
 {
 	/**
 	 * Reset a global variable to limit changeing to widget areas only
-	 *
 	 * @since 4.4.2
 	 * @param array $args
 	 */
@@ -2468,9 +2380,7 @@ if( ! function_exists( 'avia_wc_widget_product_item_end' ) )
  * Fix problem with ALB pages used as "Terms and Conditions" page on checkout.
  * WC loads page content above the checkbox with js. With ALB this breaks and might also lead to styling problems.
  * Therefore we link to an external page.
- *
  * Up to WC 3.4.5 no hooks are provided to fix this in php. Therefore we have to add a js snippet.
- *
  * @since 4.4.2
  * @added_by Günter
  */

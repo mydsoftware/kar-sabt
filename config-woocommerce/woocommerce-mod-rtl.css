@@ -1930,7 +1930,6 @@ div .products .product a:hover {
     -webkit-backface-visibility: hidden;
 }
 
-/*
 .avia_cart_buttons{
 width:100%;
 z-index: 9;
@@ -3762,7 +3761,7 @@ form.cart .group_table .price .stock {
     margin-right: -6px;
 }
 
-/*added with enfold 3.0*/
+/*added with Kar-Sabt 3.0*/
 
 #ship-to-different-address {
     padding: 0;
@@ -3818,7 +3817,7 @@ form.cart .group_table .price .stock {
     background: rgba(0, 0, 0, 0);
 }
 
-/*added with enfold 3.0.3*/
+/*added with Kar-Sabt 3.0.3*/
 .woocommerce-tabs #tab-description ul, #top .woocommerce-tabs .commentlist .description ul {
     list-style-type: disc;
     list-style-position: inside;
@@ -3920,7 +3919,7 @@ a.about_paypal {
 }
 
 
-/*woo builder elments added with enfold 3.1*/
+/*woo builder elments added with Kar-Sabt 3.1*/
 .av-woo-product-tabs {
     clear: both;
 }
@@ -4008,7 +4007,7 @@ a.about_paypal {
 }
 
 
-/*enfold v 3.1.4*/
+/*Kar-Sabt v 3.1.4*/
 .av-woo-purchase-button {
     clear: both;
 }
@@ -4036,7 +4035,7 @@ a.about_paypal {
 }
 
 
-/*enfold v3.4*/
+/*Kar-Sabt v3.4*/
 p.order-again {
     clear: both;
     width: 100%;
@@ -4058,7 +4057,7 @@ p.order-again {
     font-size: 0.92em;
 }
 
-/*enfold v3.5*/
+/*Kar-Sabt v3.5*/
 #top .av-product-class-minimal-overlay {
     text-align: center;
     border: none;
@@ -4168,7 +4167,6 @@ p.order-again {
     background-size: cover;
 }
 
-/*
 	Modifications for WooCommerce 3.0 gallery - selectable by option
 	================================================================
 */
@@ -4317,13 +4315,12 @@ p.order-again {
     border-width: 1px;
 }
 
-/*
 	End Modifications for WooCommerce 3.0 gallery
 	=============================================
 */
 
 
-/*enfold 4.2*/
+/*Kar-Sabt 4.2*/
 .html_top_nav_header .cart_dropdown {
     margin: -24px 0 0 0;
 }
@@ -4336,7 +4333,7 @@ p.order-again {
 }
 
 
-/*enfold 4.3*/
+/*Kar-Sabt 4.3*/
 #top .woocommerce-terms-and-conditions-link {
     text-decoration: underline;
 }
@@ -4351,7 +4348,6 @@ p.order-again {
 }
 
 
-/*
 	**************		WC 3.8 Block elements	*****************
 */
 #top .entry-content > div[class*="wc-block-"] {
@@ -4463,7 +4459,6 @@ p.order-again {
 }
 
 
-/*
 	**************		WC 3.8 Block elements end	*****************
 */
 
