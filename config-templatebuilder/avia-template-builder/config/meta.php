@@ -2,6 +2,7 @@
 /**
  * Define backend metabox content
  * ==============================
+ *
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
@@ -24,6 +25,7 @@ if( Avia_Builder()->disable_drag_drop == true )
 $alb_post_types = Avia_Builder()->get_supported_post_types();
 
 /**
+ * 
  * @used_by							..\config-woocommerce\admin-options.php avia_woocommerce_product_metabox_layout()	20
  * @used_by							aviaCPT			1000
  * @since 4.5.5
@@ -81,6 +83,7 @@ $boxes = array(
 /**
  * @used_by:		Kar-Sabt\config-woocommerce\admin-options.php  avia_woocommerce_product_options()			10
  * @used_by:		Kar-Sabt\config-gutenberg\class-avia-gutenberg.php										20
+ *
  * @since ????
  * @param array $boxes
  * @return array
@@ -453,6 +456,7 @@ $elements = apply_filters( 'avf_builder_elements', $elements );
 
 
 
+/*
 array(
 
         'slug'  => 'avia_builder',
