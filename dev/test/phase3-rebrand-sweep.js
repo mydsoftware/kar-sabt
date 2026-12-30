@@ -83,9 +83,6 @@ function transform(relative, input) {
       line = line.slice(0, commentAt) + line.slice(commentAt).replace(/\benfold\b/ig, 'Kar-Sabt');
     }
 
-    if (/^\s*(?:\/\*|\/\/|\*|#)\s*(?:\*\/)?\s*$/.test(line)) {
-      continue;
-    }
     output.push(line);
   }
 
