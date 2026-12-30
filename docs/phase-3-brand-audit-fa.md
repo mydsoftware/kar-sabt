@@ -3,7 +3,7 @@
 تاریخ به‌روزرسانی: ۱۴۰۵/۱۰/۰۹  
 مخزن: `mydsoftware/kar-sabt`  
 شاخه توسعه: `phase-2/kar-sabt-rebrand`  
-آخرین commit ثبت‌شده در این نوبت: `7393e01d0476367947a2b7f3aa24a942bb36de7e`
+آخرین commit ثبت‌شده در این نوبت: `c5d9cddff22f7ec208a5c4d40151b4e9e73491b3`
 
 ## ۱. مرزبندی قطعی فازها
 
@@ -127,3 +127,67 @@
 ## ۹. دامنه فاز ۴
 
 فاز ۴ فقط مهاجرت شناسه‌های Avia خواهد بود؛ با فهرست‌برداری از قراردادهای موجود، طراحی alias/compatibility layer، migration داده‌های ذخیره‌شده، حفظ backward compatibility و اجرای آزمون رگرسیون. موارد عمومی ریبرندینگ نباید به فاز ۴ منتقل شوند.
+
+
+## ۱۰. اصلاحیه وضعیت جاری پس از رفع ایرادهای آزمون
+
+این بخش وضعیت جاری را ثبت می‌کند و در صورت تعارض، بر توضیحات قدیمی‌تر همین گزارش اولویت دارد.
+
+### ۱۰.۱. اصلاح MYD Site Core
+
+فایل `myd-site-core/myd-site-core.php` اصلاح شد:
+
+- ثابت‌های مرجع `KAR_SABT_CORE_VERSION` و `KAR_SABT_CORE_FILE` اکنون واقعاً تعریف می‌شوند.
+- ثابت‌های قدیمی `MYD_SITE_CORE_VERSION` و `MYD_SITE_CORE_FILE` به‌صورت alias حفظ شده‌اند تا یکپارچه‌سازی‌های قبلی نشکنند.
+- فراخوانی bootstrap به کلاس واقعی `KAR_SABT_Core::init()` اصلاح شد.
+- بارگذاری textdomain از ثابت مرجع جدید استفاده می‌کند.
+- تست مستقل `tests/php/test-core-bootstrap.php` اضافه شد؛ این تست تعریف ثابت‌ها، کلاس، ثبت hook و بارگذاری مسیر ترجمه را با WordPress API stub بررسی می‌کند.
+
+### ۱۰.۲. ابزارهای Build و تست JavaScript
+
+- نام npm package به `kar-sabt-build-tools` و Author به `MYD Software` تغییر یافت.
+- دستور `npm test` اکنون `node --test` است و تست‌های واقعی در `dev/test/build-config.test.js` اجرا می‌شوند.
+- metadata فایل `dev/package-lock.json` با package هماهنگ شد.
+- مسیر منبع Lottie در `dev/gulpfile_data_js.js` فعال شد؛ فایل `dotlottie-player.js` در مسیر `config-lottie-animations/assets/lottie-player/` وجود دارد و پیش‌تر گروه Build آن بدون مسیر منبع فعال مانده بود.
+- تست‌ها بارگذاری Gulp، وجود گروه‌های CSS/JS و وجود taskهای Build کارثبت را بررسی می‌کنند.
+
+### ۱۰.۳. جلوگیری از ثبت Assetهای مفقود Gutenberg
+
+در `config-gutenberg/class-avia-gutenberg.php` ثبت Block سفارشی اکنون فقط وقتی انجام می‌شود که هر دو فایل JS و CSS واقعاً قابل خواندن باشند. این کار از ثبت handleهای دارای URL خراب و درخواست فایل‌های 404 جلوگیری می‌کند.
+
+فایل‌های زیر در تاریخچه Git این مخزن وجود نداشته‌اند و در درخت فعلی نیز موجود نیستند:
+
+- `wp-blocks/build/textblock/index.js`
+- `wp-blocks/src/textblock/style.css`
+
+بنابراین پیاده‌سازی اصلی Block از منبع معتبر در دسترس نبوده است. برای جلوگیری از شکستن محتوای ذخیره‌شده، نام قدیمی Block و handleها تغییر نکرده‌اند. **این اقدام خطای ثبت Asset مفقود را مهار می‌کند، اما بازسازی کامل رابط ویرایش Block تا زمان بازیابی سورس اصلی تأییدشده محسوب نمی‌شود.**
+
+### ۱۰.۴. CI و نتایج آزمون اصلاحات
+
+Workflow به `Kar-Sabt Quality Checks` توسعه یافت و شامل سه job است:
+
+- PHP 7.4: lint تمام فایل‌های PHP و تست bootstrap هسته.
+- PHP 8.3: lint تمام فایل‌های PHP و تست bootstrap هسته.
+- Node.js 20: نصب با `npm ci`، بررسی Syntax فایل‌های JavaScript و اجرای `npm test`.
+
+نتیجه اجرای GitHub Actions روی commit `c5d9cddff22f7ec208a5c4d40151b4e9e73491b3`:
+
+- PHP 7.4: موفق.
+- PHP 8.3: موفق.
+- JavaScript syntax: موفق؛ ۳۶۸ فایل بررسی شد.
+- npm build configuration tests: موفق؛ ۴ تست اجرا شد.
+- MYD Site Core bootstrap smoke test: موفق روی هر دو نسخه PHP.
+- `npm ci`: موفق.
+
+Run ID: `52722579846`.
+
+نکته امنیت زنجیره تأمین: خروجی نصب npm تعداد ۱۸ آسیب‌پذیری در dependencyهای ابزار Build (۱ کم‌خطر، ۸ متوسط و ۹ پرخطر) گزارش کرد. این وابستگی‌ها بدون تحلیل breaking changes به‌صورت کورکورانه ارتقا داده نشدند؛ ممیزی و به‌روزرسانی امن آن‌ها باید جداگانه انجام شود.
+
+### ۱۰.۵. وضعیت دامنه و محدودیت باقی‌مانده
+
+- هیچ تصویر، عکس یا SVG ویرایش یا جایگزین نشده است.
+- شناسه‌های Avia تغییر نکرده‌اند.
+- `main` تغییر نکرده است.
+- نصب و فعال‌سازی روی WordPress واقعی و آزمون‌های یکپارچه‌سازی افزونه‌ها هنوز انجام نشده‌اند.
+- Gutenberg custom text block تا بازیابی assetهای اصلی به‌صورت شرطی غیرفعال می‌ماند؛ این مورد را نباید رفع کامل قابلیت تلقی کرد.
+- فاز ۳ همچنان باز است تا ممیزی سراسری باقیمانده‌ها و آزمون runtime در WordPress انجام شود.
