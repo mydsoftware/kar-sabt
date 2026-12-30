@@ -29,7 +29,7 @@ $strings['avia_modal_js']  = array(
 
 				'gmap_api_text'		=> __( 'Google Maps needs a valid Google Maps API key.', 'avia_framework' ) . '<br/><br/>'.
 									   __( 'How to create and enter the key:', 'avia_framework' ) . ' ' .
-									   "<a target='_blank' href='" . admin_url( 'admin.php?page=avia#goto_google' ) . "'>" . __( 'Enfold Google Settings', 'avia_framework' ) . '</a>',
+									   "<a target='_blank' href='" . admin_url( 'admin.php?page=avia#goto_google' ) . "'>" . __( 'Kar-Sabt Google Settings', 'avia_framework' ) . '</a>',
 
 				'gmap_api_wrong'	=> __( 'Your Google API key seems to be set up incorrectly.', 'avia_framework' ) . '<br/><br/>'.
 									   __( 'It is probably limited to the wrong domain, or the domain is entered incorrectly.', 'avia_framework' ) . ' <br><br>' .
