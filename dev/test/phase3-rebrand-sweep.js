@@ -127,5 +127,18 @@ console.log(JSON.stringify({
 }, null, 2));
 
 if (!apply && changed.length) {
+  for (const item of changed.slice(0, 20)) {
+    const before = item.before.split(/\\r?\\n/);
+    const after = item.after.split(/\\r?\\n/);
+    let shown = 0;
+    for (let index = 0; index < Math.max(before.length, after.length) && shown < 2; index++) {
+      if (before[index] !== after[index]) {
+        console.log('CHANGE ' + item.relative + ':' + (index + 1));
+        console.log('- ' + (before[index] || ''));
+        console.log('+ ' + (after[index] || ''));
+        shown++;
+      }
+    }
+  }
   console.log('Run with --apply only after reviewing the proposed file list.');
 }
