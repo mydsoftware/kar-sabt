@@ -67,7 +67,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 			$this->config['disabling_allowed'] = true;
 			$this->config['disabled']		= array(
 													'condition'	=> ! AviaLeafletMaps()->is_enabled(),
-													'text'		=> __( 'This element is turned off. Turn it on in Enfold &raquo; Theme Extensions &raquo; Leaflet Maps.', 'avia_framework' )
+													'text'		=> __( 'This element is turned off. Turn it on in Kar-Sabt &raquo; Theme Extensions &raquo; Leaflet Maps.', 'avia_framework' )
 												);
 			$this->config['id_name']		= 'id';
 			$this->config['id_show']		= 'yes';
