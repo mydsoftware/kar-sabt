@@ -21,23 +21,23 @@ jobs:
           ref: phase-2/kar-sabt-rebrand
           fetch-depth: 1
 
-      - name: Scan tracked repository content
+      - name: Full brand scan
         shell: bash
         run: |
           set +e
+          EXCLUDE=':!.github/workflows/phase-3-brand-audit.yml'
           echo "=== AUDIT COMMIT ==="
           git rev-parse HEAD
-          echo "=== EXACT LEGACY BRAND MATCHES ==="
-          git grep -a -n -i -E 'Enfold|Kriesi|kriesi[.]at|ThemeForest|Envato|Zhaket|zhaket[.]ir' HEAD -- . > /tmp/brand-hits.txt
-          rc=$?
-          if [ -s /tmp/brand-hits.txt ]; then
-            wc -l /tmp/brand-hits.txt
-            cat /tmp/brand-hits.txt
-          else
-            echo "NO_MATCHES"
-          fi
-          echo "=== LEGACY BRAND FILE/PATH NAMES ==="
+          for pattern in 'Enfold|Kriesi|kriesi[.]at' 'ThemeForest|Envato|Zhaket|zhaket[.]ir'; do
+            echo "=== PATTERN: $pattern ==="
+            git grep -a -n -i -E "$pattern" HEAD -- . "$EXCLUDE" > /tmp/hits.txt
+            echo "MATCH_LINES=$(wc -l < /tmp/hits.txt)"
+            echo "UNIQUE_FILES=$(cut -d: -f2 /tmp/hits.txt | sort -u | wc -l)"
+            echo "--- FILE SUMMARY (all matches) ---"
+            cut -d: -f2 /tmp/hits.txt | sort | uniq -c | sort -nr
+            echo "--- NON-MINIFIED SOURCE MATCHES (first 250) ---"
+            grep -vE '\.(min\.(css|js)|mo):' /tmp/hits.txt | head -n 250
+          done
+          echo "=== PATH NAME SCAN ==="
           git ls-tree -r --name-only HEAD | grep -i -E 'enfold|kriesi|themeforest|envato|zhaket' || echo "NO_PATH_MATCHES"
-          echo "=== ATTRIBUTION AND LICENSE MARKERS ==="
-          git grep -a -n -i -E 'theme by|developed by|created by|powered by|copyright|all rights reserved|license' HEAD -- '*.php' '*.js' '*.css' '*.html' '*.md' '*.txt' '*.xml' '*.svg' '*.po' '*.pot' | head -n 500 || true
-          echo "=== SCAN COMPLETE ==="
+          echo "=== COMPLETE ==="
