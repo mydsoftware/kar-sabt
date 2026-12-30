@@ -44,14 +44,14 @@ $boxes = array(
 				'priority'		=> 'high'
 			),
 			array(
-				'title'			=> __( 'Enfold Custom Layout Settings', 'avia_framework' ),
+				'title'			=> __( 'Kar-Sabt Custom Layout Settings', 'avia_framework' ),
 				'id'			=> Avia_Custom_Layout()->alb_metabox_key(),
 				'page'			=> array( Avia_Custom_Layout()->get_post_type() ),
 				'context'		=> 'normal',
 				'priority'		=> 'high'
 			),
 			array(
-				'title'			=> __( 'Enfold Shortcode Parser', 'avia_framework' ),
+				'title'			=> __( 'Kar-Sabt Shortcode Parser', 'avia_framework' ),
 				'id'			=> 'avia_sc_parser',
 				'page'			=> $alb_post_types,
 				'context'		=> 'normal',
@@ -95,14 +95,14 @@ $elements = array(
 
 			array(
 				'slug'	=> Avia_Custom_Layout()->alb_metabox_key(),
-				'name'	=> __( 'Enfold Custom Layout Settings Info Window', 'avia_framework' ),
+				'name'	=> __( 'Kar-Sabt Custom Layout Settings Info Window', 'avia_framework' ),
 				'id'	=> 'dyn_layout_settings',
 				'type'	=> array( Avia_Custom_Layout(), 'custom_layout_settings_meta_panel' )
 			),
 
 			array(
 				'slug'	=> 'avia_sc_parser',
-				'name'	=> __( 'Enfold Shortcode Parser Info Window', 'avia_framework' ),
+				'name'	=> __( 'Kar-Sabt Shortcode Parser Info Window', 'avia_framework' ),
 				'id'	=> 'sc_parser_info',
 				'type'	=> array( Avia_Builder(), 'parser_select_panel' )
 			),
