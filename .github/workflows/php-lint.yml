@@ -238,6 +238,12 @@ jobs:
           wp eval --path="$WP_PATH" 'if ( ! function_exists("\\karsabt\\styling\\Responsive_Typo") ) { fwrite(STDERR, "Missing responsive typography function\n"); exit(1); }'
           wp eval --path="$WP_PATH" 'if ( ! class_exists("KAR_SABT_Core") ) { fwrite(STDERR, "MYD Site Core did not bootstrap\n"); exit(1); }'
 
+      - name: Verify Cookiebot namespace migration
+        env:
+          WP_PATH: \${{ runner.temp }}/wordpress
+        run: |
+          wp eval --path="$WP_PATH" 'require_once get_template_directory() . "/config-cookiebot/class-avia-cookiebot.php"; if ( ! class_exists("\\\\karsabt\\\\Cookiebot\\\\Avia_Cookiebot", false) ) { fwrite(STDERR, "Cookiebot namespace migration failed\n"); exit(1); }'
+
       - name: Verify Gutenberg missing-asset guard
         env:
           WP_PATH: ${{ runner.temp }}/wordpress
