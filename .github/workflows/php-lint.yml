@@ -35,6 +35,9 @@ jobs:
       - name: Test MYD Site Core bootstrap
         run: php tests/php/test-core-bootstrap.php
 
+      - name: Test Kar-Sabt branding integration contracts
+        run: php tests/php/test-brand-integration-contracts.php
+
   javascript-quality:
     name: JavaScript syntax and build configuration tests
     runs-on: ubuntu-22.04
@@ -52,6 +55,30 @@ jobs:
       - name: Install build dependencies
         working-directory: dev
         run: npm ci
+
+      - name: Audit npm dependencies
+        working-directory: dev
+        shell: bash
+        run: |
+          npm audit --json > "$RUNNER_TEMP/kar-sabt-npm-audit.json" || true
+          node - "$RUNNER_TEMP/kar-sabt-npm-audit.json" <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const counts = report.metadata?.vulnerabilities || {};
+          console.log(`npm audit: ${JSON.stringify(counts)}`);
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            const fix = item.fixAvailable === true ? 'available' : item.fixAvailable === false ? 'not available' : JSON.stringify(item.fixAvailable);
+            console.log(`${item.severity}: ${name}; direct=${item.isDirect}; fix=${fix}; range=${item.range}`);
+          }
+          NODE
+
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kar-sabt-npm-audit
+          path: ${{ runner.temp }}/kar-sabt-npm-audit.json
+          if-no-files-found: ignore
 
       - name: Check JavaScript syntax
         shell: bash
