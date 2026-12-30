@@ -39,13 +39,16 @@ function avia_log( text, type )
 }
 /**
  * Redraws the list of items an element holds, from the element's own content.
+ *
  * The names belong to the items, and the items are nested shortcodes inside the content - so this
  * reads them out of it rather than out of a field. Which tag to look for, which of its attributes
  * carries the name, how many to show and the wording for an unnamed item and for the rest all come
  * from the markup, written there by editor_element_items() in PHP. That is what keeps this and the
  * page load drawing the same thing, and leaves the two bits of wording where they are translated.
+ *
  * Returns null when it can make nothing of the content, so the caller can leave the list alone
  * instead of replacing it with something worse.
+ *
  * @since 8.0
  */
 function avia_repeat_update_html( el, content )
@@ -64,6 +67,7 @@ function avia_repeat_update_html( el, content )
 			return null;
 		}
 
+		/*
 		 * Only the opening tags are of interest, and only what stands between the brackets. The builder
 		 * writes attribute values in single quotes and turns any quote inside one into a curly quote
 		 * before it ever gets here, so nothing in a value can close it early.
@@ -76,6 +80,7 @@ function avia_repeat_update_html( el, content )
 			total = 0,
 			shown = 0;
 
+		/*
 		 * The value arrives one way when the element keeps its items as one run of content, and another
 		 * when they come from a modal group, which hands over one entry per item. Both are reduced to a
 		 * list of attribute strings here so the rest of this does not need to know which it was.
@@ -153,25 +158,33 @@ function avia_repeat_update_html( el, content )
 
 /**
  * Names the categories an element draws from, read out of the dropdown they were chosen in.
+ *
  * The value is a list of ids, and on its own it says nothing - but the element window that produced it
  * is still on screen, with every name in it. So the names are taken from there. Nothing is fetched, and
  * the page carries no list of every category on the site for the sake of a line of text.
+ *
  * Two shapes arrive here, as in PHP: bare ids, or a link picker's taxonomy followed by them. A leading
  * part that is not a number is that taxonomy, and is dropped.
+ *
  * Returns null when the dropdown cannot be found, so the caller leaves what is on the canvas alone
  * rather than replacing names with numbers.
+ *
  * @since 8.0
  */
 /**
  * Names the entry an element points at, and links to where it is edited.
+ *
  * The stored value is the post type and the id - "alb_custom_layout,302" - which is what would otherwise
  * land on the canvas the moment a different entry is picked, name and link gone until the page was
  * loaded again. The name is read from the picker the choice was just made in, exactly as the categories
  * are, so nothing is fetched.
+ *
  * The picker writes its own marker after the name of an entry built with the layout builder. It belongs
  * in the dropdown, where it says which entries carry a layout, and not on the canvas - so it is dropped.
+ *
  * Returns null when the picker or the name cannot be found, leaving what is on the canvas alone rather
  * than replacing a name with the value behind it.
+ *
  * @since 8.0
  */
 function avia_entry_update_html( el, value )
@@ -321,15 +334,19 @@ function avia_terms_update_html( el, value )
 
 /**
  * Redraws the thumbnails of an element made of pictures.
+ *
  * What arrives is a list of attachment ids, which say nothing on their own. Two places are asked for
  * the picture behind each one, and neither is the server:
+ *
  *		- the media library's own store, which keeps every attachment picked during this visit, so an
  *		  image chosen a moment ago is already there in every size it has
  *		- the row itself, which still holds the thumbnails drawn when the page was loaded, and is the
  *		  answer for pictures that were there all along and were never picked again
+ *
  * An id neither knows is left out rather than drawn as a broken frame. If none of them can be found
  * the row is left exactly as it was, which is worse than right but better than empty - except when the
  * element genuinely holds nothing now, where empty is the truth.
+ *
  * @since 8.0
  */
 function avia_images_update_html( el, value )
@@ -345,6 +362,7 @@ function avia_images_update_html( el, value )
 
 		if( tag && attribute )
 		{
+			/*
 			 * One picture per nested shortcode. The value arrives either as one run of content or as an
 			 * entry per item, the same two shapes the item names arrive in.
 			 */
@@ -475,9 +493,11 @@ function avia_nl2br (str, is_xhtml)
 /**
  * jQuery.isNumeric() is deprecated with 3.3
  * This is the replacement implementation
+ *
  * As of jQuery 3.0, isNumeric is limited to strings and numbers (primitives or objects) that can be coerced to finite numbers (gh-2662)
  * parseFloat NaNs numeric-cast false positives ("") ...but misinterprets leading-number strings, particularly hex literals ("0x...")
  * subtraction forces infinities to NaN
+ *
  * @since 4.8
  * @param {mixed} obj
  * @returns {boolean}
@@ -592,6 +612,7 @@ function avia_isNumeric( obj )
 
 		/**
 		 * Dispatch event for pure js hooks
+		 *
 		 * @since 6.0
 		 */
 		const opt = {
@@ -609,6 +630,7 @@ function avia_isNumeric( obj )
 
 		/**
 		* Sets up the whole interface
+		*
 		*/
 		set_up: function()
 		{
@@ -629,6 +651,7 @@ function avia_isNumeric( obj )
 
 		/**
 		 * Clear all element unique ID's in shortcode
+		 *
 		 * @since 4.8
 		 * @param {string} shortcode
 		 * @returns {string}
@@ -640,6 +663,7 @@ function avia_isNumeric( obj )
 
 		/**
 		* Moves the editor to the fist position and triggers post box saving, in case it is not already at the first pos :)
+		*
 		*/
 		place_top: function()
 		{
@@ -676,6 +700,7 @@ function avia_isNumeric( obj )
 
 		/**
 		* all event binding goes here
+		*
 		*/
 		add_behavior: function()
 		{
@@ -704,6 +729,7 @@ function avia_isNumeric( obj )
                 // the class has to be removed in order reactive dragging, check ~ line 1074 ~
                 shortcode_buttons.removeClass('ui-draggable');
 
+				/*
 				 * No title on the trigger. It described the sorting back when the trigger was a wide
 				 * dropdown with no hint of its own - now the trigger is an icon that carries one, and a
 				 * title beside it means the browser draws its own tooltip next to ours on every hover.
@@ -814,11 +840,14 @@ function avia_isNumeric( obj )
 				return false;
 			});
 
+			/*
 			 * A link inside an element opens what it points at, and nothing else.
+			 *
 			 * The body of an element on the canvas carries avia-edit-element, which is what opens the
 			 * modal when it is clicked - so a link within it would follow itself and open the element
 			 * for editing in the same breath. Bound on the canvas rather than on the body, because the
 			 * handler that opens the modal is on the body: this one has to see the click first.
+			 *
 			 * @since 8.0
 			 */
 			this.canvas.on( 'click', 'a.av-postcontent-edit, a.avia-element-link', function( e )
@@ -1471,6 +1500,7 @@ function avia_isNumeric( obj )
 
 		/**
 		 * Where draggable things are looked for when no scope is passed in.
+		 *
 		 * The element buttons used to sit inside the metabox and were reached along with the canvas.
 		 * The sidebar layout takes the panel out to <body> so it can be pinned to the viewport, which
 		 * puts the buttons out of that reach and leaves them with no drag behaviour at all. Naming the
@@ -1502,6 +1532,7 @@ function avia_isNumeric( obj )
 					appendTo: this.builder_drag_drop_container,
 					handle: '>.menu-item-handle:not( .av-no-drag-drop .menu-item-handle )',
 					helper: "clone",
+					/*
 					 * jQuery UI scrolls the scroll parent of the element being dragged. For an element
 					 * button that is the side panel, so holding one against the bottom of the screen
 					 * scrolled the panel and never the page. autoscroll_* below drives the box the
@@ -1515,6 +1546,7 @@ function avia_isNumeric( obj )
 					{
 						/**
 						 * The dragged element itself, not whatever was under the cursor.
+						 *
 						 * event.target is the deepest node the press landed on. The element buttons draw
 						 * their icon with an inline svg, so that is a shape inside the icon rather than
 						 * the button - and the drag level, which decides where the element may be
@@ -1544,6 +1576,7 @@ function avia_isNumeric( obj )
 
 						/**
 						 * Make jQuery UI re-read where the helper's container is on every move.
+						 *
 						 * It measures that once when the drag begins and then trusts it. On <body> that
 						 * holds, but the block editor parents the helper into its own metabox area
 						 * instead (see avia_gutenberg.js), and that box travels with the region as it
@@ -1601,12 +1634,14 @@ function avia_isNumeric( obj )
 
 		/**
 		 * The box the canvas scrolls in.
+		 *
 		 * Which element that is depends on the editor - the block editor scrolls a region of its
 		 * own, the classic editor scrolls the page - and the block editor has renamed it more than
 		 * once. Walking up from the canvas finds whichever it currently is without naming any of
 		 * them, and starting at the canvas rather than at the dragged element is the whole point:
 		 * the element may well be a button in the side panel, which scrolls too and is never what
 		 * should move.
+		 *
 		 * @returns {HTMLElement}
 		 */
 		find_canvas_scroll_container: function()
@@ -1627,6 +1662,7 @@ function avia_isNumeric( obj )
 
 				/**
 				 * Room to scroll is not enough on its own to be the right box.
+				 *
 				 * The editor wraps the metaboxes in a box laid out around the whole canvas, which is
 				 * as tall as its contents and so has nowhere to scroll to - but a stray pixel of
 				 * overflow still makes it look scrollable, and driving it moves nothing at all. The
@@ -1659,6 +1695,7 @@ function avia_isNumeric( obj )
 
 		/**
 		 * Remembers where the pointer is and makes sure the loop is running.
+		 *
 		 * Only the position is taken from the event - the scrolling itself is driven by animation
 		 * frames, because a pointer held still against the edge sends no more events and the page
 		 * has to keep moving anyway.
@@ -1750,6 +1787,7 @@ function avia_isNumeric( obj )
 
 			/**
 			 * Redraw the drag itself against the page in its new position.
+			 *
 			 * Nothing is moving the mouse while it is held at the edge, so jQuery UI gets no events
 			 * and would leave the helper and the highlighted drop target where they were before the
 			 * page moved underneath them. The guard is because this asks jQuery UI to run a drag step,
@@ -1996,6 +2034,7 @@ function avia_isNumeric( obj )
 
 		/**
 		* Switches between the wordpress editor and the AviaBuilder editor
+		*
 		*/
 		switch_layout_mode: function(event)
 		{
@@ -2029,6 +2068,7 @@ function avia_isNumeric( obj )
 					}
 					self.convertTextToInterface();
 
+					/*
 					if(self.safemode && this.safemode == 'safe' && self.secureContent.val() != "")
 					{
 						if(editor) editor.setContent(self.secureContent.val(), {format:'html'});
@@ -2343,6 +2383,7 @@ function avia_isNumeric( obj )
 
 			var editor = this.tiny_active ? window.tinyMCE.get('content') : undefined;
 
+			/*
 			 * tinyMCE.get() answers null, not undefined, when there is no classic 'content'
 			 * editor - which is always the case in the block editor. A typeof check let null
 			 * through, and every change on the canvas then threw half a second later.
@@ -2380,6 +2421,7 @@ function avia_isNumeric( obj )
 		/**
 		 * Used to update html in a modal group element when template for that element had been changed in popup.
 		 * In that case the template is reloaded for modal popup and after that we update the canvas to show locked options.
+		 *
 		 * @since 4.8
 		 */
 		convertToModalGroupInterface: function( text, shortcodehandler, obj )
@@ -2418,6 +2460,7 @@ function avia_isNumeric( obj )
 		/**
 		* takes some text in shortcode format (eg: [avia_textblock]this is test[/avia_textblock]) and converts it to an editable element on
 		* the AviaBuilder canvas. only executed at page load or when the editor is switched from default wordpress to avia builder.
+		*
 		* @since 4.8 also used to update html when element template changed (and necessary for element to show locked options)
 		*/
 		convertTextToInterface: function( text, trigger_event )
@@ -2691,6 +2734,7 @@ function avia_isNumeric( obj )
 		/**
 		* function that gets executed if an element on the AviaBuilder Canvas has no popup modal but is managed via directly attached
 		* form elements (eg: sidebar with dropdown)
+		*
 		* As these elements have no modal popup they cannot support custom elements.
 		*/
 		recalc_shortcode: function(element_container)
@@ -2712,9 +2756,11 @@ function avia_isNumeric( obj )
 		/**
 		* function that gets executed once we know how a shortcode should look like and need to insert it into the textarea that holds the shortcode
 		* called by either recalc_shortcode or on modal box saving
+		*
 		* also checks for elements with the data attribute: "data-update_with". if such an attribute happens to have the same name as a shortcode
 		* arg or content key the elements html is updated.
 		* if a data-update_template is available instead of just inserting the new value insert the new value into the update template and then add the template
+		*
 		* also checks for elements with the data attribute: "data-update_class_with". if such an attribute happens to have the same name as a shortcode
 		* arg or content key the elements classname is updated
 		*/
@@ -2917,21 +2963,25 @@ function avia_isNumeric( obj )
 								{
 									replace_val = values[visual_key];
 
+									/*
 									 * An element that lists the items it holds redraws that list here, from
 									 * the raw value before anything below has touched it - see
 									 * editor_element_items() in class-shortcode-template.php, which draws
 									 * the same markup when the page is loaded.
+									 *
 									 * It reads the content rather than a field of its own, because the names
 									 * belong to the items and the items are the content. Returning null means
 									 * it could make nothing of it, and then the list is left showing what it
 									 * showed before - which is last known good, rather than a row of empty
 									 * boxes or the whole content spilled into it.
 									 */
+									/*
 									 * Categories name themselves from the dropdown they were just chosen
 									 * in - see avia_terms_update_html(). Nothing is fetched: the names are
 									 * already on screen in the element window, so the canvas reads them
 									 * there rather than asking the server what the numbers mean.
 									 */
+									/*
 									 * Pictures come back as numbers, and a number is not a picture - see
 									 * avia_images_update_html(), which turns them back into thumbnails from
 									 * what the media library already knows.
@@ -2948,6 +2998,7 @@ function avia_isNumeric( obj )
 										return;
 									}
 
+									/*
 									 * An entry is stored as its post type and its id, which on its own
 									 * would take the name and the link to it off the canvas - see
 									 * avia_entry_update_html().
@@ -2988,6 +3039,7 @@ function avia_isNumeric( obj )
 										return;
 									}
 
+									/*
 									 * Paragraphs are put back into content on its way to the canvas, because most
 									 * elements show it as the text it will become. An element that shows content
 									 * as it was written wants none of that - a code block asked for a literal
@@ -3038,6 +3090,7 @@ function avia_isNumeric( obj )
 											tmpl_replace_val = data[ replace_val ];
 										}
 
+										/*
 										 * Some values are content, not markup - the Code Block holds whatever the
 										 * user is writing, tags and all. Written straight into the canvas it would
 										 * be parsed as part of the builder, and an unclosed tag there takes the
@@ -3811,6 +3864,7 @@ function avia_isNumeric( obj )
 
 	/**
 	 * Closing a dismissable note above the builder.
+	 *
 	 * The note is hidden straight away and the request is sent afterwards: the note is
 	 * advice, so a failed save is not worth interrupting the user for - it simply comes
 	 * back on the next page load.
