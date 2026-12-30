@@ -132,7 +132,15 @@ if( false === apply_filters( 'avf_supress_css_theme_variables', false ) )
 	//	responsive typography
 	if( ! empty( $typos ) )
 	{
-		$output .= \enfold\styling\Responsive_Typo()->create_css_vars( $typos );
+		$responsive_vars = \\karsabt\\styling\\Responsive_Typo()->create_css_vars( $typos );
+		$output .= preg_replace_callback(
+			'/(--karsabt-[a-zA-Z0-9_-]+)\\s*:\\s*([^;]+);/',
+			function( $matches ) {
+				$legacy_var = str_replace( '--karsabt-', '--enfold-', $matches[1] );
+				return $matches[0] . "\\n" . $legacy_var . ": var(" . $matches[1] . ");";
+			},
+			$responsive_vars
+		);
 	}
 
 	/**
@@ -207,7 +215,7 @@ html.html_boxed {
 //	responsive typography
 if( ! empty( $typos ) )
 {
-	$output .= \enfold\styling\Responsive_Typo()->create_css_rules( $typos );
+	$output .= \\karsabt\\styling\\Responsive_Typo()->create_css_rules( $typos );
 }
 
 /*color sets*/
