@@ -13,12 +13,10 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Revision of the builder css and js files, appended to the version string of every
 		 * asset the builder enqueues.
-		 *
 		 * The version otherwise only moves with the theme version, while the files are sent
 		 * with a week of browser caching. A fix patched into an existing release therefore
 		 * does not reach anyone who has opened the builder recently - their browser keeps
 		 * serving the copy it already has, because the url did not change.
-		 *
 		 * Bump this whenever a builder asset is changed without a new theme version. It can
 		 * go back to 1 when the theme version itself moves.
 		 */
@@ -26,7 +24,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.2.1
 		 * @var AviaBuilder
 		 */
@@ -34,7 +31,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Holds parent theme version number to avoid calling WP base function
-		 *
 		 * @since 5.2
 		 * @var string
 		 */
@@ -42,7 +38,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag if ALB is in use or only loaded as frame to support AviaBuilder()
-		 *
 		 * @since 7.0
 		 * @var boolean
 		 */
@@ -55,38 +50,32 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		public static $mode = 'safe';
 
 		/**
-		 *
 		 * @var array
 		 */
 		public static $path = array();
 
 		/**
-		 *
 		 * @var array
 		 */
 		public static $resources_to_load = array();
 
 		/**
-		 *
 		 * @var array
 		 */
 		public static $default_iconfont = array();
 
 		/**
-		 *
 		 * @var array
 		 */
 		public static $full_el = array();
 
 		/**
-		 *
 		 * @var array
 		 */
 		public static $full_el_no_section = array();
 
 		/**
 		 * Define all supported post types
-		 *
 		 * @since 4.3
 		 * @var array|null
 		 */
@@ -94,21 +83,18 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Define all supported post types
-		 *
 		 * @since 4.4.1
 		 * @var array
 		 */
 		protected $supported_post_status;
 
 		/**
-		 *
 		 * @var array
 		 */
 		public $paths;
 
 		/**
 		 * [Class name] => class
-		 *
 		 * @var array
 		 */
 		public $shortcode_class;
@@ -116,7 +102,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Back reference to class name of shortcode
 		 * [shortcode] => ClassName
-		 *
 		 * @since 4.2.1
 		 * @var array
 		 */
@@ -125,16 +110,13 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Back reference to shortcode for children (nested or layout_children)
 		 * The shortcode class must not exist. Needed to identify and repair the element structure
-		 *
 		 *		child_shortcode =>  array( parent_shortcode, .... )
-		 *
 		 * @since 4.2.1
 		 * @var array
 		 */
 		public $shortcode_parents;
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @var ShortcodeParser
 		 */
@@ -142,21 +124,18 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * State of the select box in admin area for the post/page/...
-		 *
 		 * @since 4.2.1
 		 * @var string			'disabled' | 'check_only' | 'auto_repair'
 		 */
 		protected $posts_shortcode_parser_state;
 
 		/**
-		 *
 		 * @since 4.3
 		 * @var aviaElementManager
 		 */
 		protected $element_manager;
 
 		/**
-		 *
 		 * @since 4.3
 		 * @var aviaAssetManager
 		 */
@@ -164,14 +143,12 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Tabs in backend for categorizing shortcode buttons in ALB
-		 *
 		 * @var array
 		 */
 		public $tabs;
 
 		/**
 		 * Backend ALB shortcode buttons
-		 *
 		 * @var array
 		 */
 		public $shortcode_buttons;
@@ -179,27 +156,23 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Contains usage count for each shortcode in blog
 		 *		shortcode  =>  count
-		 *
 		 * @var array
 		 * @since 4.6.4
 		 */
 		protected $shortcode_usage_blog;
 
 		/**
-		 *
 		 * @var AviaSaveBuilderTemplate
 		 */
 		protected $builderTemplate;
 
 		/**
-		 *
 		 * @var boolean
 		 */
 		public $disable_drag_drop;
 
 		/**
 		 * Holds the status of the ALB for the current post
-		 *
 		 * @since 4.2.1
 		 * @var string			'active' | ''
 		 */
@@ -207,7 +180,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Stores the balanced post content of a non ALB post to allow building the shortcode tree
-		 *
 		 * @since 4.2.1
 		 * @var string
 		 */
@@ -215,7 +187,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Revision post id to save our postmeta fields
-		 *
 		 * @since 4.2.1
 		 * @var int
 		 */
@@ -223,7 +194,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag if the ALB magic wand button had been added to tinyMCE buttons
-		 *
 		 * @since 4.2.4
 		 * @var boolean
 		 */
@@ -231,7 +201,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag to add the nonce input field on non alb supported pages that provide the ALB magic wand shortcode button
-		 *
 		 * @since 4.2.4
 		 * @var boolean
 		 */
@@ -239,8 +208,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Array that contains all the names of shortcodes that can be dissabled automatically
-		 *
-		 * @kriesi
+		 * @MYD Software
 		 * @since 4.3
 		 * @var array
 		 */
@@ -248,8 +216,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Array that contains all the names of shortcodes with disabled assets that should not be loaded on the frontend
-		 *
-		 * @kriesi
+		 * @MYD Software
 		 * @since 4.3
 		 * @var array
 		 */
@@ -257,7 +224,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag if we have an ajax callback to prepare modal preview
-		 *
 		 * @since 4.5.4
 		 * @var boolean
 		 */
@@ -265,7 +231,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Stores preview post ID
-		 *
 		 * @since 6.0
 		 * @var int
 		 */
@@ -273,7 +238,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Stores preview post ID
-		 *
 		 * @since 6.0
 		 * @var int
 		 */
@@ -281,7 +245,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag if action wp_head has been executed
-		 *
 		 * @since 4.5.5
 		 * @var boolean
 		 */
@@ -289,7 +252,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag if action get_sidebar has been executed
-		 *
 		 * @since 4.5.5
 		 * @var boolean
 		 */
@@ -297,7 +259,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Flag if action get_footer has been executed
-		 *
 		 * @since 4.5.5
 		 * @var boolean
 		 */
@@ -305,7 +266,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Contains registered admin scripts for shortcodes to be enqueued after main admin scripts
-		 *
 		 * @since 4.5.7.1
 		 * @var array
 		 */
@@ -313,7 +273,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Contains registered admin CSS for shortcodes to be enqueued after main admin CSS
-		 *
 		 * @since 4.5.7.1
 		 * @var array
 		 */
@@ -328,7 +287,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Customizable string for default tab name for shortcode buttons
-		 *
 		 * @since 4.8
 		 * @var string
 		 */
@@ -336,7 +294,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.2.1
 		 * @return AviaBuilder
 		 */
@@ -353,7 +310,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Initializes plugin variables and sets up WordPress hooks/actions.
-		 *
 		 * @return void
 		 */
 		protected function __construct()
@@ -393,8 +349,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Characters that break backend or frontend if used in shortcode options of ALB modal popup
-			 * We offer plugin https://github.com/KriesiMedia/enfold-library/tree/master/integration%20plugins/Enfold/Special%20Character%20Translation as a workaround
-			 *
+			 * We offer plugin  as a workaround
 			 * @since 4.7.6.4
 			 * @param array
 			 * @return array				empty array to supress warnings
@@ -403,7 +358,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Filter shortcode tab button name used if no tab defined in shortcode button or to be used as default
-			 *
 			 * @since 4.8
 			 * @param string
 			 * @return string
@@ -415,9 +369,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Override when plugin is integrated in theme
-			 *
 			 * @since ???
-			 * @used_by enfold\config-templatebuilder\config.php		1
+			 * @used_by Kar-Sabt\config-templatebuilder\config.php		1
 			 * @param string $base_url
 			 * @retrurn string
 			 */
@@ -433,7 +386,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			 * disk and inlined into the page, not linked. Both the URL and the path are kept:
 			 * the URL is what an element still stores in config['icon'], so every icon stays
 			 * openable in a browser, and the path is what the loader reads.
-			 *
 			 * @since 8.0
 			 */
 			$this->paths['iconsURL'] = trailingslashit( $this->paths['pluginUrl'] ) . 'icons/';
@@ -442,7 +394,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			AviaBuilder::$path = $this->paths;
 
 			/**
-			 *
 			 * @since ???
 			 * @since 7.0						added 'svg_entypo-fontello'
 			 * @param array $font_list
@@ -496,10 +447,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * This adds lazy load feature to ALB
-			 *
 			 * Does not work as long as class avia_font_manager is part of ALB. When moved to framework it is possible to use it
 			 * =================================================================================================================
-			 *
 			 * @since 7.0   DO NOT USE - NOT FULLY TESTED
 			 */
 			if( ! current_theme_supports( 'alb_lazy_load' ) || true )
@@ -536,7 +485,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 */
 		public function __destruct()
@@ -564,7 +512,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * In admin area we need to load core files of ALB because dashboard menus is hooked to add
 		 * additional menus (e.g. Custom Elements, Custom Layouts)
-		 *
 		 * @since 7.0
 		 */
 		public function handler_wp_init_lazy_load()
@@ -582,10 +529,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Handler processed in backend and with ajax call
 		 * $post is NOT set at this point
-		 *
 		 * We have to load all ALB stuff in backend as long as ALB is not disabled at all.
 		 * In this case we have to load it for options page
-		 *
 		 * @since 7.0
 		 */
 		public function handler_wp_admin_init_lazy_load()
@@ -614,7 +559,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Called in frontend and with REST API
 		 * Perform a "late loading" of template builder functions and hooks
-		 *
 		 * @since 7.0
 		 */
 		public function handler_wp_lazy_load()
@@ -635,7 +579,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			/**
 			 * This is for a first implementation - shortcodes might exist on all pages
 			 * We need to load ALB unconditionally at this stage of implementation (therefore "true")
-			 *
 			 * @since 7.0
 			 */
 			if( $is_alb || $is_rest || true )
@@ -661,7 +604,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Handles "old" way - loads complete ALB
-		 *
 		 * @since 7.0
 		 */
 		public function handler_wp_init()
@@ -687,7 +629,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Flag that wp_head has been executed (hooks with very low priority so other plugins may perform a precompile
 		 * and that does not break our shortcode tree count
-		 *
 		 * @since 4.5.5
 		 */
 		public function handler_wp_head()
@@ -706,7 +647,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Flag that get_sidebar has been executed (hooks with very high priority)
 		 * This allows us to ignore changing of post id's after loop has finished and we can leave the last shortcode tree
-		 *
 		 * @since 4.5.5
 		 * @param string $name
 		 */
@@ -718,7 +658,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Flag that get_footer has been executed (hooks with very high priority)
 		 * This allows us to ignore changing of post id's after loop has finished and we can leave the last shortcode tree
-		 *
 		 * @since 4.5.5
 		 * @param string $name
 		 */
@@ -731,7 +670,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		 * After all metaboxes have been added we check if hidden input field avia_nonce_loader had been set.
 		 * If not we have to add it. If user adds a shortcode (like tabs) with magic wand that need to call backend
 		 * check_ajax_referrer cannot proceed in backend because this value is missing
-		 *
 		 * @added_by Günter
 		 * @since 4.2.4
 		 * @param WP_Post $post
@@ -755,7 +693,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns if ALB is fully loaded including shortcodes
-		 *
 		 * @since 7.0
 		 * @return boolean
 		 */
@@ -805,10 +742,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		 * standard edit screen (e.g. WooCommerce products, or any unrelated CPT), not just ones ALB
 		 * supports. Without this check the builder's admin UI (including the resizable element panel)
 		 * loaded unconditionally on any edit screen.
-		 *
 		 * Post types that are not ALB supported but get one of our metaboxes (e.g. "Layout" for CPT with
 		 * 'avia_layout_settings' support) also need it - MetaBoxBuilder is created in admin_init().
-		 *
 		 * @since 8.2
 		 * @since 8.3				post type on save (POST) and metabox post types
 		 */
@@ -831,7 +766,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		 * Returns the post type of the post.php / post-new.php request.
 		 * load-post.php fires before post.php reads the post ID - on save (POST) the ID is only in $_POST['post_ID'].
 		 * Same order as wp-admin/post.php.
-		 *
 		 * @since 8.3
 		 * @return string
 		 */
@@ -864,7 +798,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Returns all post types that get at least one of our metaboxes.
 		 * Uses the same config and filter as MetaBoxBuilder::get_params().
-		 *
 		 * @since 8.3
 		 * @return array
 		 */
@@ -909,7 +842,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Load all the required core files
-		 *
 		 * @since ???
 		 */
 		protected function load_core_files()
@@ -977,7 +909,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Allow to filter core files loading
-			 *
 			 * @since 4.8.4
 			 * @param array $files
 			 * @param array $sources
@@ -990,10 +921,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 				/**
 				 * Allows to load a custom file that overrides base core file immediatly before original
 				 * file is loaded and suppress loading of php file
-				 *
 				 * Make sure to use same namespace, classname and extending base !!!
 				 * =================================================================
-				 *
 				 * @since 4.8.9
 				 * @param boolean $loaded
 				 * @param string $file
@@ -1033,14 +962,12 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * This auoloads all the shortcodes located in php/shortcodes and any other folders that were added by filter
-		 *
 		 * @since ????
 		 */
 		protected function load_shortcode_library()
 		{
 			/**
 			 * autoload files in shortcodes folder and any other folders that were added by filter
-			 *
 			 * @param array $paths
 			 * @return array
 			 */
@@ -1059,10 +986,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 						/**
 						 * Allows to load a custom file that overrides base core file immediatly before original
 						 * file is loaded and suppress loading of php file
-						 *
 						 * Make sure to use same namespace, classname and extending base !!!
 						 * =================================================================
-						 *
 						 * @since 4.8.9
 						 * @param boolean $loaded
 						 * @param string $php_file
@@ -1083,10 +1008,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 					/**
 					 * Allows to load a custom file that overrides base core file immediatly before original
 					 * file is loaded and suppress loading of php file
-					 *
 					 * Make sure to use same namespace, classname and extending base !!!
 					 * =================================================================
-					 *
 					 * @since 4.8.9
 					 * @param boolean $loaded
 					 * @param string $php_file
@@ -1114,8 +1037,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		{
 			/**
 			 * lock drag and drop?
-			 *
-			 * @used_by			functions-enfold.php	avia_disable_alb_drag_drop()		30
+			 * @used_by			functions-karsabt.php	avia_disable_alb_drag_drop()		30
 			 * @param boolean
 			 * @return boolean
 			 */
@@ -1148,7 +1070,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Registers wp_ajax_avia_dismiss_builder_note.
-			 *
 			 * The class is a lazy singleton, and on an ajax request nothing renders a note -
 			 * so without this call its constructor never runs, the action is never added and
 			 * closing a note silently fails to save.
@@ -1202,7 +1123,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Adds registered shortcode admin script handles to array. Allows to enqueue them on edit pages only.
 		 * Avoids problems with e.g. WooCommerce that manipulates the enqueue array to preload scripts.
-		 *
 		 * @since 4.7.5.2
 		 * @param string $handle
 		 */
@@ -1217,7 +1137,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Adds registered shortcode admin script handles to array. Allows to enqueue them on edit pages only.
 		 * Avoids problems with e.g. WooCommerce that manipulates the enqueue array to preload scripts.
-		 *
 		 * @since 4.7.5.2
 		 * @param string $handle
 		 */
@@ -1300,7 +1219,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Load shortcode.css to avoid duplicating CSS for svg dividers
-			 *
 			 * @since 4.8.4
 			 */
 			$template_url = get_template_directory_uri();
@@ -1336,16 +1254,13 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			{
 				/**
 				 * @since WP 5.5 we need to dequeue this script as it blocks space bar
-				 *
 				 * Bug reported with RevSlider - but could be found with every other plugin which enqueues \wp-admin\js\updates.min.js
-				 * https://github.com/KriesiMedia/wp-themes/issues/2949#issuecomment-681851213
 				 */
 				wp_dequeue_script( 'updates' );
 			}
 		}
 
 		/**
-		 *
 		 * @param string $icon_font
 		 * @param string $css
 		 * @return string
@@ -1373,7 +1288,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 				/**
 				 * Change the default dynamic upload url
-				 *
 				 * @since 4.4
 				 * @param string $path
 				 * @return string
@@ -1388,7 +1302,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 				/**
 				 * Change the default dynamic stylesheet name
-				 *
 				 * @since 4.4
 				 */
 	            $avia_dyn_stylesheet_url = apply_filters( 'avf_dyn_stylesheet_file_url', $avia_dyn_upload_path . $safe_name . '.css' );
@@ -1479,7 +1392,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * !!!!!!!!!   Hakish approach that might need refinement if we add more elements to support js in the backend preview
-			 *
 			 * @since 4.8.6.3
 			 * @param boolean $allow
 			 * @return boolean|mixed		anything except true will disable js support
@@ -1532,7 +1444,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 				$url = trailingslashit( $this->paths['pluginUrlRoot'] ) . "avia-shortcodes/chart/chart{$min_js}.js";
 				$output .= "<script type='text/javascript' src='{$url}?ver={$ver}'></script>";
 
-				/*
 				 * The player ships minified under its plain name, and there is no .min copy - asking
 				 * for one left the preview without a player, and every Lottie preview threw.
 				 */
@@ -1559,7 +1470,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 *multilanguage activation
-		 **/
 		public function loadTextDomain()
 		{
 			load_plugin_textdomain( 'avia_framework', false, $this->paths['pluginDir'] . 'lang/');
@@ -1567,16 +1477,13 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Set Mode for debugging
-		 *
 		 * @since ???
 		 * @param string $status			'safe' | 'debug'
-		 **/
 		public function setMode( $status = 'safe' )
 	 	{
 			/**
 			 * Enable Avia Layout Builder Debug via theme option
-			 *
-			 * @link http://www.kriesi.at/documentation/enfold/enable-advanced-layout-builder-debug/
+			 * @link 
 			 * @since 5.6
 			 * @since 7.0						moved from functions.php
 			 */
@@ -1601,7 +1508,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Creates and returns instance of AviaSaveBuilderTemplate
-		 *
 		 * @since 4.6.4
 		 * @since 7.1.5					added  $ignore_scripts
 		 * @param boolean $ignore_scripts
@@ -1619,7 +1525,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the array of critical characters for ALB modal popup options
-		 *
 		 * @since 4.7.6.4
 		 * @return array
 		 */
@@ -1631,7 +1536,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the instance of ShortcodeParser
-		 *
 		 * @since 4.2.1
 		 * @return ShortcodeParser
 		 */
@@ -1647,7 +1551,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns a filtered array of supported post types
-		 *
 		 * @since 4.3
 		 * @return array
 		 */
@@ -1687,7 +1590,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			}
 
 			/**
-			 *
 			 * @since 4.3
 			 * @param array $this->supported_post_types
 			 * @return array
@@ -1697,7 +1599,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns a filtered array of supported post status
-		 *
 		 * @since 4.4.1
 		 * @return array
 		 */
@@ -1708,7 +1609,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the state for the shortcode parser for the current or given post
-		 *
 		 * @since 4.2.1
 		 * @param int|null $post_id
 		 * @param string $default
@@ -1749,7 +1649,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Updates the state for the shortcode parser for the current or given post and
 		 * returns the actual value stored in DB
-		 *
 		 * @since 4.2.1
 		 * @param string $state					'disabled' | 'check_only' | 'auto_repair'
 		 * @param int|null $post_id
@@ -1790,7 +1689,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		 * Reduced in 4.6.4 to a single option for all developer input fields and only 2 options:
 		 *		- hide input fields but use entered input
 		 *		- show input fields
-		 *
 		 * @since 4.5.7.2
 		 * @param string $setting
 		 * @return string|false				depends on which setting
@@ -1839,8 +1737,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			/**
 			 * In 4.6.4 option  Do not show, ignore ... has been removed
 			 * You can use this filter to implement a fallback to the old solution.
-			 * https://github.com/KriesiMedia/enfold-library/blob/master/actions%20and%20filters/ALB%20Elements/Editing%20ALB%20elements/avf_alb_get_developer_settings.php
-			 *
 			 * @since 4.5.7.2
 			 * @param string|false $value
 			 * @param string $setting
@@ -1852,7 +1748,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the stored theme version number
-		 *
 		 * @since 5.2
 		 * @return string
 		 */
@@ -1864,7 +1759,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Returns the state of the ALB for a given post id.
 		 * If null, checks for $_POST['aviaLayoutBuilder_active'] or the current post id.
-		 *
 		 * @since 4.2.1
 		 * @param int|null $post_id
 		 * @param string $default				'active' | ''
@@ -1908,8 +1802,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Allows to filter the status
-			 *
-			 * @used_by			enfold\config-woocommerce\config.php		10
+			 * @used_by			Kar-Sabt\config-woocommerce\config.php		10
 			 */
 			$status = apply_filters( 'avf_builder_active', $status, $id );
 
@@ -1918,7 +1811,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Set the builder status for the current or a given post id
-		 *
 		 * @since 4.2.1
 		 * @param string $status				'active' | ''
 		 * @param int|null $post_id
@@ -1960,7 +1852,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the ALB shortcodes for the requested post
-		 *
 		 * @since 4.2.3
 		 * @param int $post_id
 		 * @return string
@@ -1977,7 +1868,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Returns the correct content for a page/post/...
 		 * ALB content, post content (or in future releases any ALB structure)
-		 *
 		 * @since 4.3
 		 * @param int $post_id
 		 * @param WP_Post $post
@@ -2007,7 +1897,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Updates the ALB or normal post content depending on ALB status
-		 *
 		 * @since 4.3
 		 * @param int $post_id
 		 * @param string $content
@@ -2039,7 +1928,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Save the ALB shortcodes for the given post in the post meta field
-		 *
 		 * @since 4.2.3
 		 * @param int $post_id
 		 * @param string $content
@@ -2060,7 +1948,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the shortcode tree postmeta
-		 *
 		 * @since 4.5.1
 		 * @param int $post_id
 		 * @return array
@@ -2073,7 +1960,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Saves the shortcode tree in the postmeta
-		 *
 		 * @since 4.5.1
 		 * @param int $post_id
 		 * @param array $tree
@@ -2093,7 +1979,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Allows to set the post revision ID manually
 		 * (needed when posts are saved via REST API - since WP 5.0 and Gutenberg)
-		 *
 		 * @since 4.5.1
 		 * @param int $post_id
 		 */
@@ -2104,7 +1989,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Store information in user meta data
-		 *
 		 * @since 4.6.4
 		 * @param string $info
 		 * @param mixed $value
@@ -2147,7 +2031,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns user info stored in user meta
-		 *
 		 * @since 4.6.4
 		 * @param string $info		'sc_sort_order'
 		 * @return mixed|false
@@ -2177,7 +2060,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Callback to store user selection of sort order for alb shortcodes in editor
-		 *
 		 * @since 4.6.4
 		 */
 		public function handler_alb_shortcode_buttons_order()
@@ -2214,7 +2096,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Set fullwidth elements that need to interact with section shortcode
-		 *
 		 * @deprecated 4.7.6.4
 		 */
 		public function setFullwidthElements( $elements = array() )
@@ -2230,7 +2111,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Add to fullwidth elements that need to interact with section shortcode
-		 *
 		 * @since 4.7.6.4
 		 * @param aviaShortcodeTemplate $shortcode
 		 * @return void
@@ -2328,7 +2208,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.3
 		 * @return aviaAssetManager
 		 */
@@ -2345,7 +2224,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Get instance of the element manager
-		 *
 		 * @since 4.3
 		 * @return aviaElementManager
 		 */
@@ -2363,7 +2241,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * allows to filter which shortcode assets to display in the frontend. waits for the 'wp' hook so the post id is already available
-		 *
 		 * @since 4.3
 		 */
 		public function frontend_asset_check()
@@ -2386,7 +2263,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Array mapping helper that returns the config arrays of a shortcode
-		 *
 		 * @param array $array
 		 * @return array
 		 */
@@ -2397,10 +2273,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
         /**
 		 * Adds an extra class to the body if the builder is active
-		 *
 		 * @param string $classes
 		 * @return string
-		 **/
         public function admin_body_class( $classes )
         {
 	        global $post_ID, $wp_version, $post;
@@ -2408,7 +2282,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Filter to force usage of ALB for a specific post. This will hide the switch button
-			 *
 			 * @used_by					aviaCustomLayout::admin_body_class				500
 			 * @since 6.0
 			 * @param boolean $force_alb
@@ -2433,7 +2306,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Where the element panel is shown in the fullscreen builder - a side panel or the classic top toolbar.
-			 *
 			 * @since 8.0
 			 * @param string $layout			'sidebar' | 'toolbar'
 			 * @return string
@@ -2473,7 +2345,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 	 	/**
 		 *automatically load all child classes of the aviaShortcodeTemplate class and create an instance
-		 **/
 	 	public function createShortcode()
 	 	{
 
@@ -2568,10 +2439,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			 * Fires after all ALB shortcode elements have been instantiated and the
 			 * parent/children containment map has been built - i.e. the element registry
 			 * ( $shortcode_class, $shortcode, $shortcode_parents ) is fully populated.
-			 *
 			 * Added as a stable integration point for the optional AI Builder schema
 			 * extractor. Safe no-op when no listener is attached.
-			 *
 			 * @since 7.1.6
 			 * @param AviaBuilder $this
 			 */
@@ -2580,7 +2449,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Gets an opening or closing tag or a start fragment and returns the shortcode
-		 *
 		 * @since 4.2.1
 		 * @param type $tag
 		 * @return false|string
@@ -2608,7 +2476,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Gets an opening or closing shortcode tag (or the beginning part of it, extracts the shortcode and returns the shortcode class
-		 *
 		 * @since 4.2.1
 		 * @param string $tag						a valid shortcode tag
 		 * @return aviaShortcodeTemplate|false
@@ -2627,7 +2494,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the shortcode class
-		 *
 		 * @since 4.2.1
 		 * @param string $sc_name
 		 * @return aviaShortcodeTemplate|false
@@ -2641,7 +2507,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		 * Returns the parent (main) shortcode class for a given item shortcode.
 		 * Usually this is index 0, but in the rare case an item shortcode is bound to different shortcodes you can specify an index.
 		 * But you need to find the correct index needed before calling this function.
-		 *
 		 * @since 4.8.4
 		 * @param string $item_sc_name
 		 * @param int $index
@@ -2659,7 +2524,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the array with the parents shortcodes
-		 *
 		 * @since 4.2.1
 		 * @param string $tag
 		 * @return array
@@ -2701,7 +2565,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns script tag for an ALB template to be inserted in canvas
-		 *
 		 * @since 4.8
 		 * @param string $template
 		 * @param string $id_fragment
@@ -2725,7 +2588,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Balance the shortcode in the post content of a non ALB page.
 		 * @since 4.3: Also check page content for ALB shortcodes and add a unique id to shortcodes
-		 *
 		 * @since 4.2.1
 		 * @param array $data
 		 * @param array $postarr
@@ -2794,8 +2656,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 * Remove Boxes not needed, e.g. Enfold Parser Metabox
-		 *
+		 * Remove Boxes not needed, e.g. Kar-Sabt Parser Metabox
 		 * @since 4.2.1
 		 * @param array $boxes
 		 * @return array
@@ -2821,11 +2682,9 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Save builder relevant data of the post in backend - $_POST['content'] has already been saved at this point.
-		 *
 		 *		- Save status of builder (open/closed)
 		 *		- Save and balance shortcodes in _aviaLayoutBuilderCleanData
 		 *		- Create the shortcode tree
-		 **/
 		public function meta_box_save()
 		{
 
@@ -2849,7 +2708,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 				/**
 				 * Copy balanced shortcodes to content field so the shortcode tree can be built
-				 *
 				 */
                 if( 'active' == $builder_stat )
                 {
@@ -2881,7 +2739,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 				/**
 				 * Extract all ALB shortcodes from the post array and store them so we know what we are dealing with when the user opens a page.
 				 * Usefull for special elements that we might need to render outside of the default loop like fullscreen slideshows.
-				 *
 				 * We always save this tree so we can be sure to have the correct state of the page when we load this post meta.
 				 */
 				$tree = ShortcodeHelper::build_shortcode_tree( $_POST['content'] );
@@ -2903,7 +2760,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * checks if a dynamic template exists and uses that template instead of the default page template
-		 *
 		 * @param string $original_template
 		 * @return string|null
 		 */
@@ -2997,8 +2853,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
     	}
 
 		/**
-		 *
-		 *
 		 */
 		public function apply_editor_wrap()
 		{
@@ -3038,7 +2892,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Adds the ALB switch button
-		 *
 		 * @param WP_Post|null $post
 		 * @param string $close_div			'' | 'close'
 		 */
@@ -3066,7 +2919,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Filter button layout parameteres
-			 *
 			 * @since 4.7.4.1			added params $post, $close_div
 			 * @param array $params
 			 * @param WP_Post|null $post
@@ -3093,7 +2945,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Allow to add additional buttons
-			 *
 			 * @since 4.7.4.1
 			 * @param array $params
 			 * @param WP_Post|null $post
@@ -3116,7 +2967,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 *
 		 * @param WP_Post $post
 		 */
 		public function close_default_editor_wrap( $post = null )
@@ -3127,7 +2977,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Function called by the metabox class that creates the interface in your wordpress backend
-		 *
 		 * @param array $element
 		 */
 		public function visual_editor( $element )
@@ -3141,7 +2990,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * @used_by				Avia_Gutenberg						10
-			 *
 			 * @since 4.5.1
 			 * @param string $output
 			 * @param array $element
@@ -3151,7 +2999,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Disable fix for tinyMCE bullet list indent/detent for special pages if it makes problems
-			 *
 			 * @since 4.6.0
 			 * @return boolean
 			 */
@@ -3161,9 +3008,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			$output .= '<div class="avia-builder-main-wrap ' . $fix_class . '" data-post_type="' . $post->post_type . '" data-post_id="' . $post->ID . '">';
 
 			/**
-			 *
 			 * @used_by  aviaShortcodeTemplate::add_backend_button		10
-			 *
 			 * @since <4.0
 			 * @param array
 			 * @return array
@@ -3327,7 +3172,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Function called by the metabox class that creates the interface in your wordpress backend -
 		 * Output the Shortcode Parser Select and Info Panel below the normal Texteditor and above the ALB Editor
-		 *
 		 * @since 4.2.1
 		 * @param array $element
 		 * @return string
@@ -3347,7 +3191,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			$out .=		'<div class="avia-builder-parser-section">';
 //			$out .=			'<div class="avia-builder-parser-label">';
 //			$out .=				'<label for="av_select_sc_parser">';
-//			$out .=					__( 'Enfold Shortcode Parser:', 'avia_framework' );
+//			$out .=					__( 'Kar-Sabt Shortcode Parser:', 'avia_framework' );
 //			$out .=				'</label>';
 //			$out .=			'</div>';
 			$out .=			'<div class="avia-builder-parser-select avia-form-element avia-style">';
@@ -3370,7 +3214,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Create a shortcode button
-		 *
 		 * @since < 4.0
 		 * @param array $shortcode
 		 * @param int $sort_order
@@ -3392,8 +3235,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 
 			/**
-			 * @used_by enfold\includes\helper-assets.php:: function av_disable_button_in_backend		10
-			 *
+			 * @used_by Kar-Sabt\includes\helper-assets.php:: function av_disable_button_in_backend		10
 			 * @since 4.3
 			 * @param array $shortcode
 			 * @return array
@@ -3416,7 +3258,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Allow to enable/disable a shortcode button
-			 *
 			 * @used_by								aviaDynamicContent      10
 			 * @since 6.0
 			 * @param boolean $disabled
@@ -3460,7 +3301,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Helper function to sort the shortcode buttons
-		 *
 		 * @param array $a
 		 * @param array $b
 		 * @return int
@@ -3540,8 +3380,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 *
-		 *
 		 * @param string|null $text
 		 * @return string|void
 		 */
@@ -3641,7 +3479,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 			/**
 			 * Allow third party to modify content
-			 *
 			 * @since 4.3.1
 			 * @param string $preview
 			 * @param string $text
@@ -3659,7 +3496,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Ajax callback to return preview output for svg dividers in modal popup.
 		 * Returns a list of preview windows for each divider
-		 *
 		 * @since 4.8.4
 		 * @param string|null $text
 		 */
@@ -3714,7 +3550,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns if we are in ajax callback for modal popup preview
-		 *
 		 * @since 4.5.4
 		 * @return boolean
 		 */
@@ -3725,7 +3560,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the ID of post when in text to preview mode
-		 *
 		 * @since 6.0
 		 * @return int
 		 */
@@ -3736,7 +3570,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns if we are in ajax callback for text to interface (= building the canvas)
-		 *
 		 * @since 6.0
 		 * @return boolean
 		 */
@@ -3747,7 +3580,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Returns the ID of post when in text to interface mode
-		 *
 		 * @since 6.0
 		 * @return int
 		 */
@@ -3757,7 +3589,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $text
 		 * @return string
 		 */
@@ -3767,8 +3598,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		}
 
 		/**
-		 *
-		 *
 		 * @param string $m
 		 * @return string
 		 */
@@ -3828,16 +3657,13 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Tells the canvas which share buttons the site offers by default.
-		 *
 		 * A Social Buttons element set to follow the blog draws whatever is switched on under Blog
 		 * Layout, and that answer is the same for every such element on the page - so it is worked out
 		 * once here rather than by each element in turn, and written as a rule the stylesheet applies.
 		 * Every element then draws one set of icons instead of two, and the page carries one copy of
 		 * the answer instead of one per element.
-		 *
 		 * Nothing is enqueued when the site has no share buttons switched on, which is also the case
 		 * where an element following the blog correctly shows none.
-		 *
 		 * @since 8.0
 		 * @return void
 		 */
@@ -3866,7 +3692,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 					continue;
 				}
 
-				/*
 				 * A network counts as offered only if it was saved as such. One that was never saved is
 				 * off, not on - which is the rule the frontend follows when it draws these buttons, and
 				 * reading it the other way would show every network the theme knows on an element whose
@@ -3906,7 +3731,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * Return the postmeta metakey names.
 		 * Can be filtered for specific posts.
-		 *
 		 * @since 4.2.1
 		 * @param int $post_id
 		 * @param string $context			'save' | 'restore'
@@ -3927,8 +3751,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 						);
 
 			/**
-			 * @used_by			enfold\includes\admin\register-portfolio.php				10
-			 *
+			 * @used_by			Kar-Sabt\includes\admin\register-portfolio.php				10
 			 * @since 4.2.1
 			 * @param array $meta_keys
 			 * @param int $post_id
@@ -3979,7 +3802,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * An autosave post is being updated
-		 *
 		 * @since 4.2.5
 		 * @added_by Günter
 		 * @param array $post
@@ -3998,7 +3820,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * A revision or a new autosave is created
-		 *
 		 * @since 4.2.1
 		 * @added_by Günter
 		 * @param int $revision_id
@@ -4020,7 +3841,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 		/**
 		 * Create default revision entries for autosave or preview
-		 *
 		 * @since 4.2.5
 		 * @added_by Günter
 		 * @param string $content
@@ -4049,7 +3869,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		/**
 		 * A revision had been saved and we have updated our internal data -
 		 * now save our meta data to restore when user reverts to a revision
-		 *
 		 * @since 4.2.1
 		 * @param int $post_id
 		 */
@@ -4088,9 +3907,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 		 * This function is intended to be called from elements that render post content during output of a page
 		 * It is important, that this function returns the complete HTML as needed on a blank page
 		 * e.g. displaying a page as footer
-		 *
-		 * The content of this function is based on enfold\template-builder.php
-		 *
+		 * The content of this function is based on Kar-Sabt\template-builder.php
 		 * @since 4.2.3
 		 * @param WP_Post $wp_post
 		 * @return string
@@ -4163,7 +3980,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 				$out .=	"</div>{$cm} <!-- section close by builder template -->";
 			}
 
-			// global fix for https://kriesi.at/support/topic/footer-disseapearing/#post-427764
+			// global fix for 
 			if( is_array( $last_el ) && is_string( $last_el['tag'] ) && in_array( $last_el['tag'], AviaBuilder::$full_el_no_section ) )
 			{
 				avia_sc_section::$close_overlay = '';
@@ -4186,7 +4003,6 @@ if( ! class_exists( 'AviaBuilder', false ) )
 
 	/**
 	 * Returns the main instance of AviaBuilder to prevent the need to use globals
-	 *
 	 * @since 4.2.1
 	 * @return AviaBuilder
 	 */

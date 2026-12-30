@@ -1,10 +1,9 @@
 <?php
-/*
 Plugin Name: Avia Template Builder
 Description: The Template Builder helps you create modern and unique page layouts with the help of a drag and drop interface
 Version: 4.8
-Author: Christian "Kriesi" Budschedl
-Author URI: http://kriesi.at
+Author: Christian "MYD Software" Budschedl
+Author URI: http://MYD Software.at
 Text Domain: avia_framework
 License:
 */

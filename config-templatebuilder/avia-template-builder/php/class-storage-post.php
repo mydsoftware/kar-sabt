@@ -30,10 +30,8 @@ if( ! class_exists( 'AviaStoragePost', false ) )
 					);
 
 			/**
-			 * Custom value added by Enfold:
-			 *
+			 * Custom value added by Kar-Sabt:
 			 *  - supress "Edit Table" selectbox in WP write settings screen and ignore modify of CPT edit table columns
-			 *
 			 * @since 6.0
 			 */
 			$args['cpt_edit_table_cols'] = false;
@@ -44,7 +42,6 @@ if( ! class_exists( 'AviaStoragePost', false ) )
 
 		/**
 		 * The get_custom_post function gets a custom post based on a post title. if no post cold be found it creates one
-		 *
 		 * @param string $post_title		the title of the post
 		 * @return int
 		 * @package 	AviaFramework

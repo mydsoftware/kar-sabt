@@ -10,26 +10,22 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 	abstract class aviaShortcodeTemplate extends aviaBuilder\base\object_properties
 	{
 		/**
-		 *
 		 * @var AviaBuilder
 		 */
 		public $builder;
 
 		/**
-		 *
 		 * @var array
 		 */
 		public $config;
 
 		/**
-		 *
 		 * @var array
 		 */
 		public $elements;
 
 		/**
 		 * Prefix for dynamic popup templates id's
-		 *
 		 * @since 4.6.4
 		 * @var string
 		 */
@@ -38,20 +34,17 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Stores popup editor element templates for better readability in shortcode element.
 		 * Can be used in addition to AviaPopupTemplates()->register_dynamic_template.
-		 *
 		 * @since 4.6.4
 		 * @var array
 		 */
 		protected $popup_templates;
 
 		/**
-		 *
 		 * @var array
 		 */
 		protected $default_args;
 
 		/**
-		 *
 		 * @since 4.8
 		 * @var array
 		 */
@@ -60,9 +53,7 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Hold style tags for subitems to place them before the element
 		 * (e.g. js code might be broken if styles are placed before the subelements - e.g. headline rotator )
-		 *
 		 * To avoid multiple <style> tags only rules are stored and must be wrapped before output !!
-		 *
 		 * @since 4.8.4
 		 * @var string
 		 */
@@ -70,7 +61,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Holds the main attributes of the shortcode to be able to access in item shortcode
-		 *
 		 * @since 4.8.4
 		 * @var array
 		 */
@@ -78,14 +68,12 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Holds styling object for main element if needed in subitem element
-		 *
 		 * @since 4.8.4
 		 * @var aviaElementStyling
 		 */
 		protected $el_styling;
 
 		/**
-		 *
 		 * @param AviaBuilder $builder
 		 */
 		public function __construct( AviaBuilder $builder )
@@ -102,7 +90,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			/**
 			 * Needed to check and repair shortcode structure
 			 * We define all defaults for content elements here, which are the most common elements.
-			 *
 			 * first_in_row:		set a string that is added/removed from the element attributes if the element is the first/not the first in a line, e.g. first or foo='bar'
 			 * layout_children:		shortcodes that must be included to have a valid element when we need to repair the content of a page.
 			 *						Nested shortcodes must be added, if they are part of the empty element.
@@ -220,7 +207,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Returns the version number of the php shortcode element implementation
 		 * With 4.6.4 visual appearance was changed - allows backward comp for older elements
-		 *
 		 * @since 4.6.4
 		 * @return string
 		 */
@@ -233,7 +219,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 * Returns the version number of the shortcode attributes. Will be stored in page shortcode
 		 * and allows backwards comp. if attributes change.
 		 * Added with 4.8 to shortcodes.
-		 *
 		 * @since 4.8
 		 * @return string
 		 */
@@ -287,7 +272,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * holds the function that generates the html code for the frontend
-		 *
 		 * As this is the default WP shortcode function we keep it public
 		 */
 		abstract public function shortcode_handler( $atts, $content = '', $shortcodename = '', $meta = '' );
@@ -320,7 +304,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Generic function that checks if a shortcode had been disabled by theme option and is allowed to be disabled
-		 *
 		 * @since 5.5
 		 * @param boolean $in_frontend_only
 		 * @return boolean
@@ -345,7 +328,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.8.4
 		 * @param array $shortcode
 		 * @param $item $item
@@ -369,7 +351,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Base method to initialise needed values
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -409,7 +390,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Base method to initialise needed values, should be overridden and called at the beginning in child class
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -421,7 +401,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Base method to initialise needed values, should be overridden and called at the beginning in child class
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -433,7 +412,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Base method to initialise needed values, should be overridden and called at the beginning in child class
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -445,7 +423,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Override if modal group item need global settings from container element (e.g. button row)
-		 *
 		 * @since 4.8.4
 		 * @return boolean
 		 */
@@ -456,7 +433,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Scans the $this->elements array recursivly and returns the first element where key = "$element_id"
-		 *
 		 * @since 4.1.3
 		 * @param string $element_id
 		 * @param array $source
@@ -493,7 +469,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 * Fallback function to ensure we have an id for the shortcode.
 		 * Based on the values of the attributes and created on the fly.
 		 * There is no check that the id is unique on page.
-		 *
 		 * @since 4.8.4
 		 * @param array $atts
 		 * @param string $shortcode
@@ -506,7 +481,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			/**
 			 * Remove <br />, <p ..>, </p> \n, \r from content because this is handled differently returning the shortcode attributes
 			 * This results in 2 different id's for the same attribute array
-			 *
 			 * @since 5.0
 			 * @param mixed $content
 			 * @param mixed $key
@@ -538,7 +512,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params				this array holds the default values for $content and $args.
 		 * @return array					usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -552,13 +525,11 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * The icon and the name, as the element saying what it is.
-		 *
 		 * Every element on the canvas carries this, whether it draws nothing else or a full preview of
 		 * its content - a heading that shows its own text still has to say that it is a heading, and a
 		 * row of images has to say which element put them there. It is prepended for elements that build
 		 * their own markup, in prepare_editor_element(), so this only has to be called by those that
 		 * want it somewhere other than the top.
-		 *
 		 * @since 8.0
 		 * @param array $params
 		 * @return string
@@ -599,21 +570,16 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * The names of the items an element holds, for the canvas.
-		 *
 		 * An accordion is not "an accordion", it is the four sections it contains - and told apart from
 		 * the accordion below it only by those. Elements that keep their items as nested shortcodes can
 		 * name them here by declaring which tag to read and which of its attributes carries the label:
-		 *
 		 *		$this->config['alb_items'] = array( 'tag' => 'av_toggle', 'attr' => 'title' );
-		 *
 		 * Read from the content rather than bound to the modal the way single settings are, so it does
 		 * not follow along as items are renamed - it is right again the next time the element is drawn.
 		 * The alternative was teaching the browser to parse shortcodes, which is a great deal of machinery
 		 * for a line of text.
-		 *
 		 * Only direct children are parsed, and only the first few are named, so an element holding fifty
 		 * items costs the same as one holding five.
-		 *
 		 * @since 8.0
 		 * @param array $params
 		 * @return string					markup, or an empty string when there is nothing to say
@@ -631,7 +597,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			 * An element whose worth saying is one of its own settings rather than a list of children -
 			 * a table's caption, a countdown's date. Drawn as a single item so it sits in the same row,
 			 * and bound so it follows what is typed in the element window.
-			 *
 			 * It goes here rather than in the head, where a single value would otherwise belong, because
 			 * the head already carries the description a user may have written about the element and one
 			 * would quietly replace the other.
@@ -737,7 +702,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 			/**
 			 * One span per item, and nothing between them.
-			 *
 			 * Each name is its own element rather than a run of text with marks in between, so how they
 			 * are told apart is left to the stylesheet - spacing, a rule, a chip - and can be changed
 			 * without coming back here. A separator written into the markup would have to be removed
@@ -763,7 +727,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			/**
 			 * Everything the canvas needs to draw this again while the modal is open, rather than only
 			 * when the page is loaded - see avia_repeat_update_html() in avia-builder.js.
-			 *
 			 * It follows the content, because that is where the items are: their names are attributes of
 			 * the nested shortcodes, not fields of this element, so there is no single value to watch.
 			 * The tag, the attribute, the cap and both bits of wording travel with it, which is what
@@ -783,12 +746,10 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 			/**
 			 * Static wording that belongs with the items rather than around them.
-			 *
 			 * The Headline Rotator is the case: its items are the words it cycles through, and the text
 			 * before and after them is what makes the sentence readable. They are plain options of the
 			 * element, so binding them needs nothing more than the name of the option - the canvas keeps
 			 * them up to date as they are typed.
-			 *
 			 * They sit outside the bound container rather than inside it, because a live update replaces
 			 * everything that container holds - the items are rebuilt from the content, and anything
 			 * standing between them would be thrown away with the old ones. The list keeps the binding,
@@ -817,13 +778,11 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 			/**
 			 * An element that can take its content from somewhere else shows both and hides one.
-			 *
 			 * A menu element either lists entries of its own or points at a menu built elsewhere, and
 			 * which of the two applies is a setting the user flips in the element window. Rather than
 			 * decide here and be wrong until the element is drawn again, both are drawn and the class on
 			 * the wrapper says which one counts - and that class is one the canvas already keeps in step
 			 * with the setting, so flipping it swaps them at once.
-			 *
 			 * The wrapper carries nothing but that class, because updating it replaces the whole class
 			 * attribute - anything else put there would be wiped the first time the setting changed.
 			 */
@@ -834,14 +793,11 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * The first few pictures an element holds, drawn as thumbnails.
-		 *
 		 * Two shapes, as elsewhere: a gallery keeps its attachment ids in one setting, while a slideshow
 		 * keeps a slide per nested shortcode with an id on each. Both end as a list of ids.
-		 *
 		 * Only the first few are looked up, and the whole set is primed in one go beforehand, so an
 		 * element holding sixty pictures costs what one holding five does. A picture that has since been
 		 * deleted resolves to nothing and is passed over rather than drawn as a broken frame.
-		 *
 		 * @since 8.0
 		 * @param array $setup					the alb_items config
 		 * @param array $params
@@ -954,16 +910,13 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * The categories an element draws its entries from, named rather than numbered.
-		 *
 		 * Two shapes arrive here. Some elements keep the ids on their own - '12,15' - and others use a
 		 * link picker, which puts the taxonomy in front of them: 'category,12,15'. A leading part that
 		 * is not a number is that taxonomy, and is dropped.
-		 *
 		 * The names cost one query for a set of ids, and nothing at all for the second element on a page
 		 * asking about the same ones: the answers are kept for the length of the request. Live updates
 		 * cost nothing either - the browser reads the names off the dropdown it just edited, which is
 		 * why there is no map of every category on the site written into the page.
-		 *
 		 * @since 8.0
 		 * @param array $setup					the alb_items config
 		 * @param array $params
@@ -973,7 +926,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		{
 			static $resolved = array();
 
-			/*
 			 * More than one setting can hold the answer. The shop elements offer a plain list of
 			 * categories or a link picker and use whichever the user chose, so both are named here and
 			 * the first with anything in it is the one that counts.
@@ -1079,10 +1031,8 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * One of the element's own settings, drawn as a single item.
-		 *
 		 * Bound rather than merely printed, so it follows what is typed in the element window - the
 		 * canvas replaces the span with the new value the moment the window is saved.
-		 *
 		 * @since 8.0
 		 * @param array $setup					the alb_items config
 		 * @param array $params
@@ -1119,7 +1069,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * A piece of the element's own wording, drawn beside its items and kept up to date as it is typed.
-		 *
 		 * @since 8.0
 		 * @param array $setup					the alb_items config
 		 * @param array $params
@@ -1143,11 +1092,9 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * The chosen entry of a dropdown, named rather than numbered.
-		 *
 		 * A select stores an id, which says nothing on the canvas - so the labels are handed to the
 		 * browser alongside it and it picks the right one. That is what keeps this current when a
 		 * different entry is chosen, without the canvas having to ask the server what it is called.
-		 *
 		 * @since 8.0
 		 * @param string $option				option id holding the value
 		 * @param array $params
@@ -1175,15 +1122,12 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * function that creates the sets the elements for the popup editor. Not defined by this class but executed if the child class got it
-		 *
 		 * Starting with 4.6.4 redesign of layout structure:
-		 *
 		 * Main Tabs:
 		 *		- Content
 		 *		- Layout
 		 *		- Styling
 		 *		- Advanced (including developer tab)
-		 *
 		 * New elements:
 		 *		- toggle_container, toggle
 		 *		- icon_switcher_container, icon_switcher
@@ -1338,7 +1282,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Returns a key with the shortcode prefix
-		 *
 		 * @since 4.6.4
 		 * @param string $key
 		 * @return string
@@ -1367,7 +1310,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			/**
 			 * We add this field by default and hide it, if option is not activated. Helps to create an element with a custom class and
 			 * keep it when this option is deactivated later to avoid modifying it
-			 *
 			 * @since 4.5.6.1
 			 */
 			if( version_compare( $this->get_version(), '1.0', '<' ) )
@@ -1428,7 +1370,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Renders the window from a fresh copy of what it edits instead of the element's saved
 		 * shortcode - what the section reset copies its values from (Avia_Fresh_Shortcode).
-		 *
 		 * @since 8.2
 		 * @param boolean $is_item_window
 		 * @return boolean					false when no fresh copy can be built
@@ -1452,10 +1393,8 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Puts the loose fields of every tab into a section named like the tab, so every
 		 * settings window has the same layout and every field can show the "changed" dot.
-		 *
 		 * Done on the list about to be rendered - after every field added at render time - and
 		 * nowhere else, so the element definition itself stays as its author wrote it.
-		 *
 		 * @since 8.2
 		 * @param array $elements
 		 * @param boolean $is_item_window		the window of one item of a list
@@ -1467,7 +1406,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			 * Whether the loose fields of this element's tabs are put into a section. On for the
 			 * theme's own elements; an element from elsewhere opts in, as its own scripts may
 			 * expect its fields where it put them.
-			 *
 			 * @since 8.2
 			 * @param boolean $wrap
 			 * @param aviaShortcodeTemplate $shortcode
@@ -1484,10 +1422,8 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Whether this element comes with the theme, rather than a child theme or a plugin.
-		 *
 		 * Compared as resolved paths: a theme folder can be a link to where the files really are,
 		 * and the class file is known by its real location.
-		 *
 		 * @since 8.2
 		 * @return boolean
 		 */
@@ -1509,7 +1445,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Returns a default meta array to avoid undefined index notices in shortcode processing
 		 * Make sure to add all needed array elements initialised with default values.
-		 *
 		 * @since 4.5.6
 		 * @param array|string $atts
 		 * @return array
@@ -1580,7 +1515,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Sets some internal variables and counters, then calls the actual shortcode handling function
-		 *
 		 * @since < 4.0
 		 * @param array $atts
 		 * @param string $content
@@ -1602,7 +1536,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 			/**
 			 * Allows to return base page/post in case a second query alters global $post
-			 *
 			 * @used_by					config-woocommerce\config.php avia_woocommerce_shortcode_current_post		10
 			 * @since 4.5.6
 			 * @return null|WP_Post
@@ -1610,7 +1543,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			$current_post = apply_filters( 'avf_shortcode_handler_prepare_current_post', $current_post );
 
 			/**
-			 *
 			 * @used_by				aviaElementManager					10
 			 * @since 4.5.1
 			 * @param boolean $out
@@ -1644,9 +1576,7 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 					}
 
 					/**
-					 *
 					 * @used_by			config-wpml\config.php		avia_translate_alb_linkpicker		10
-					 *
 					 * @since 4.6
 					 * @added_by Günter
 					 * @param string $linkpicker_id
@@ -1662,7 +1592,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			/**
 			 * In modal popup preview mode in backend we only need to execute the shortcode.
 			 * Allow hook and force execution of shortcodes e.g. for plugins via an ajax call
-			 *
 			 * @since 4.5.7.2
 			 * @param boolean
 			 * @param aviaShortcodeTemplate $this
@@ -1681,10 +1610,8 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 				 * In frontend we ignore requests to shortcodes before header is finished
 				 * Fixes problems with plugins that run shortcodes in header (like All In One SEO)
 				 * Running shortcodes twice might break the behaviour and layout.
-				 *
 				 * But there are frontend requests that do not need of a header. To allow 3rd party plugins to hook
 				 * we add a filter (e.g. GraphQL).
-				 *
 				 * @used_by					currently unused
 				 * @since 4.5.6
 				 * @param boolean
@@ -1707,7 +1634,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 					 * Allow SEO plugins to get content of shortcodes - Styling might be broken, also elements that use filter 'avia_builder_precompile'
 					 * SEO plugins can filter shortcodes that make problems by returning anything != 'preprocess_shortcodes_in_header'.
 					 * To create their own output they can return a custom value and use 'avf_shortcode_handler_prepare_in_wp_head' later.
-					 *
 					 * @used_by					framework\php\function-set-avia-frontend.php  handler_avia_frontend_preprocess_sc_header()		10
 					 * @since 4.5.6
 					 * @param string
@@ -1727,7 +1653,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 					/**
 					 * Allow SEO plugins to manipulate the shortcodes to get their own content
-					 *
 					 * @used_by					currently unused
 					 * @since 4.5.5
 					 * @param string
@@ -1769,12 +1694,10 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 				/**
 				 * Fixes problems with $meta['index] = undefined notices because shortcode tree is not initialised
-				 *
 				 *	- WP5.0 with Gutenberg make REST_API calls to save post content and activates shortcodes (via content filter)
 				 *	- A fallback situation for 3-rd party plugins like YOAST which call shortcodes to execute for analysis and
 				 *	  no shortcode tree has been initialised
 				 *	- API calls to fetch content like REST API, GraphQL
-				 *
 				 * @since 4.5.4
 				 */
 				if( ! is_array( ShortcodeHelper::$tree ) || empty( ShortcodeHelper::$tree ) )
@@ -1801,7 +1724,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 								/**
 								 * To allow manual usage of ALB shortcode structures on non ALB pages we allow to build a temporary shortcode tree
 								 * e.g. for Tribe Events Calendar
-								 *
 								 * @since 4.5.5
 								 */
 								if( false === apply_filters( 'avf_shortcode_handler_prepare_no_tree', false, $current_post->ID, $current_post ) )
@@ -1830,12 +1752,9 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 						/**
 						 * In backend we return the shortcode as self closing shortcode only as we might have no reliable info about content
 						 * (e.g. YOAST calls shortcodes without content in ajax call wpseo_filter_shortcodes)
-						 *
 						 * As a beta trial we allow processing. If this makes trouble we add a filter to disable this.
-						 *
 						 * @used_by					Avia_Relevanssi::handler_shortcode_handler_prepare_fallback							10
 						 * @used_by					config-wordpress-seo\config.php  avia_wpseo_shortcode_handler_prepare_fallback		20
-						 *
 						 * @since 4.5.7.1
 						 * @param string
 						 * @param aviaShortcodeTemplate $this
@@ -1875,7 +1794,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 						$meta = $this->default_shortcode_meta( $atts );
 
 						/**
-						 *
 						 * @since 4.5.4
 						 * @param string
 						 * @param array $atts
@@ -2035,7 +1953,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 			/**
 			 * Allows to manipulate shortcode output $out( = $$args[0] ).
 			 * Handler function:  function your_handler_function( &$args ) { }
-			 *
 			 * @since 4.5.4
 			 * @since 4.7.6.4					added $meta
 			 * @param string $out
@@ -2078,7 +1995,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 					/**
 					 * Allows to override registered dynamic templates or add new ones for the shortcode
-					 *
 					 * @since 4.6.4
 					 * @param aviaShortcodeTemplate $this			is rendered by reference
 					 */
@@ -2090,7 +2006,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 				/**
 				 * Allows to extend option fields for shortcode
-				 *
 				 * @since 4.5.6.1
 				 * @param aviaShortcodeTemplate $this			is rendered by reference
 				 */
@@ -2146,7 +2061,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * helper function to iterate recursively over element and subelement trees.
-		 *
 		 * @param array $elements
 		 */
 		protected function extra_config_element_iterator( array $elements )
@@ -2251,7 +2165,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * add buttons for the backend. Called for each shortcode via filter.
-		 *
 		 * @since ???
 		 * @since 4.8		extended to support editable element logic
 		 * @param array $buttons
@@ -2277,7 +2190,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * function that sets the default values and passes them to the user defined editor element
 		 * which in turn returns the array with the properties to render a new AviaBuilder Canvas Element
-		 *
 		 * @since ???
 		 * @param string $content
 		 * @param array $args
@@ -2323,17 +2235,14 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 			/**
 			 * Every element says what it is, whatever else it draws.
-			 *
 			 * Most build their own markup on the canvas - a preview of the text, the image, the button
 			 * they stand for - and used to show that and nothing more, which reads well until a page has
 			 * six of them and none says which element it came from. The icon and name go on top of that
 			 * preview rather than instead of it.
-			 *
 			 * Done here rather than in each element because there are two dozen of them, each ending in
 			 * its own way: this cannot miss one, and cannot add a second head to an element that already
 			 * drew its own. Structural elements - sections, columns, tab sections - set alb_head to false,
 			 * as they are the frame around other elements rather than an element with a name.
-			 *
 			 * @since 8.0
 			 */
 			if( is_array( $params ) )
@@ -2345,7 +2254,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 				{
 					$params['innerHtml'] = $this->editor_element_head( $params ) . $html;
 
-					/*
 					 * Elements that draw a preview replace the container class, and with it the box the
 					 * others are drawn in - which left the name and icon standing above that preview with
 					 * nothing tying them to it. Marked here so the stylesheet can put the box back around
@@ -2406,7 +2314,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Add a custom css class to each element
-		 *
 		 * @since < 4.0
 		 * @deprecated since 4.5.7.2
 		 * @param array $elements
@@ -2426,7 +2333,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 *		- custom id attribute input field
 		 *		- custom css class input field
 		 *		- Aria Label Text
-		 *
 		 * @since 4.5.7.2
 		 * @param array $elements
 		 * @param string $nested_sc
@@ -2472,7 +2378,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 									'name'				=> __( 'Deeplink String', 'avia_framework' ),
 									'desc'				=> $desc,
 									'docu'				=> [
-																'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#custom-id-and-deeplink'
 															],
 									'id'				=> $config['id_deeplink'],
 									'container_class'	=> $class,
@@ -2547,7 +2452,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 									'desc'				=> $desc,
 									'attention'			=> $att,
 									'docu'				=> [
-																'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#custom-id-and-deeplink'
 															],
 									'id'				=> $id_name,
 									'container_class'	=> $class,
@@ -2686,7 +2590,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Checks if we can use the selected setting depending on system options
-		 *
 		 * @since 4.5.7.2
 		 * @param array $atts
 		 * @param array|string $meta
@@ -2737,7 +2640,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * default code to create a sortable item for your editor
-		 *
 		 * @param array $params
 		 * @return string
 		 */
@@ -2834,10 +2736,8 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Brings a field into the form the window will show, for the types whose shown value
 		 * depends on the site - which Avia_Default_Marker, working on plain values, cannot look up.
-		 *
 		 * An empty timezone shows the site's timezone, on both sides. An icon's default font is
 		 * the field's own while it is installed, else the builder's.
-		 *
 		 * @since 8.2
 		 * @param array $element		the field; its 'std' may be resolved, 'av_default_font' added
 		 * @param mixed $default
@@ -2862,7 +2762,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Hands a list or the table builder the fresh side of its comparison - see
 		 * Avia_Collection_Defaults. A locked list or table is not the user's to change and gets none.
-		 *
 		 * @since 8.2
 		 * @param array $element			the field, by reference
 		 * @param string $shortcode			the shortcode the window was opened with, slashed
@@ -2899,7 +2798,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * The content of a fresh copy of the element, parsed.
-		 *
 		 * @since 8.2
 		 * @param string $shortcode			the shortcode the window was opened with, slashed
 		 * @return array|null				null when no fresh copy can be built
@@ -2921,7 +2819,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Helper function executed by aviaShortcodeTemplate::popup_editor that extracts the attributes from the shortcode and
 		 * then merges the values into the options array
-		 *
 		 * @param array $elements
 		 * @param boolean $template_changed
 		 * @return array $elements
@@ -2945,7 +2842,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 				 * this element belongs to. Reading the result unchecked passed null to end() and
 				 * count(): a warning on PHP 7, a fatal on PHP 8, and the element window never
 				 * opened.
-				 *
 				 * @since 8.1
 				 */
 				$extracted = isset( $_POST['extracted_shortcode'] ) && is_array( $_POST['extracted_shortcode'] ) ? $_POST['extracted_shortcode'] : array();
@@ -2991,11 +2887,9 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 							continue;
 						}
 
-						/*
 						 * Remember what a freshly inserted element would hold in this field,
 						 * before the saved value replaces it just below. Comparing the two is
 						 * what tells the modal which options the user actually changed.
-						 *
 						 * Not $default - that name is already taken above by the locked
 						 * attributes and must not be touched here.
 						 */
@@ -3098,7 +2992,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * helper function executed that extracts the std values from the options array and creates a shortcode argument array
-		 *
 		 * @deprecated since 4.8
 		 * @param array $args
 		 * @return array $args
@@ -3134,7 +3027,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Extracts the std values from the options array and creates a shortcode argument array
-		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -3147,7 +3039,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Return the default arguments for the first modal group element with subelements
-		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -3169,7 +3060,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Scans the elements and returns the modal subelements or empty array if non exist
-		 *
 		 * @since 4.8.4
 		 * @return array
 		 */
@@ -3191,7 +3081,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Iterates over elements and returns a $key => $value array with default values
-		 *
 		 * @since 4.8
 		 * @param array $elements
 		 * @return array
@@ -3217,9 +3106,7 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 * Gets all default parameters (base or item) and merges the rendered default values.
 		 * This make sure that we either have the manually set values at begin of the shortcode handler
 		 * or the std setting from the elements.
-		 *
 		 * Intended to be called right at the beginning of the shortcode handler.
-		 *
 		 * @since 4.8.4
 		 * @param array $defaults
 		 * @param false|string $is_modal_item			'modal_item' | 'no_modal_item' | false
@@ -3241,7 +3128,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 			/**
 			 * Modify default shortcode attributes
-			 *
 			 * @since 5.6.11
 			 * @param array $result
 			 * @param aviaShortcodeTemplate $this			shortcode class
@@ -3256,7 +3142,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Gets the default value of the content element
-		 *
 		 * @since ????
 		 * @param array $content
 		 * @param boolean|string $js_template		since 4.8 to support editable templates ( use 'element' to supress check for is_edit_element_page()
@@ -3328,7 +3213,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 * Returns the width of the element.
 		 * Override in derived class if the element does not have fullwidth (currently only supported for layout elements avia_sc_columns and avia_sc_cell.
 		 * All other elements are full screen.
-		 *
 		 * @since 4.2.1
 		 * @return float
 		 */
@@ -3340,7 +3224,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Returns if an element needs a closing tag or is self closing.
 		 * The implementation is for backwards compatibility and also for third party elements.
-		 *
 		 * @since 4.2.1
 		 * @return boolean
 		 */
@@ -3366,7 +3249,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Returns false by default.
 		 * Override in a child class if you need to change this behaviour.
-		 *
 		 * @since 4.2.1
 		 * @param string $shortcode
 		 * @return boolean
@@ -3378,7 +3260,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Checks if shortcode has a modal group element and a nested shortcode
-		 *
 		 * @since 4.8
 		 * @return boolean
 		 */
@@ -3411,10 +3292,8 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * helper function for the editor_element function that creates the correct classnames
 		 * and data attributes for an AviaBuilder Canvas element in your backend
-		 *
 		 * @since 4.8			consider to replace by class_by_arguments_lockable when $classNamesOnly = false.
 		 * @since 4.8.4			added $result
-		 *
 		 * @param string $classNames			a string with classnames separated by comma
 		 * @param array $args
 		 * @param boolean $classNamesOnly
@@ -3446,10 +3325,7 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		 * Basically called from the editor_element function that creates the correct classnames
 		 * and data attributes for an AviaBuilder Canvas element in your backend.
 		 * Supports locked options for ALB elements.
-		 *
 		 * Based on class_by_arguments()
-		 *
-		 *
 		 * @since 4.8
 		 * @param string $options				a string with option id's separated by comma
 		 * @param array|string $args
@@ -3519,7 +3395,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 		/**
 		 * Helper for the editor_element function that tells the javascript where to insert the returned content
 		 * you need to provide a "key" and a template
-		 *
 		 * @param string $key				a string with argument or content key eg: img_src
 		 * @param string $template			a template that tells which content to insert. eg: <img src='{{img_src}}' />
 		 * @param array|null $data_array	an array ( $key => $human_readable_string )
@@ -3536,11 +3411,9 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Wrapper to support update templates for locked options for editable ALB element
-		 *
 		 * @since 4.8
 		 * @param string $key				a string with argument or content key eg: img_src
 		 * @param string $template			a template that tells which content to insert. eg: <img src='{{img_src}}' />
-		 *
 		 * @param array	$locked_args		Locked options - editable ALB elements
 		 * @param array $data_array			an array ( $key => $human_readable_string )
 		 * @return string
@@ -3557,7 +3430,6 @@ if ( ! class_exists( 'aviaShortcodeTemplate', false ) )
 
 		/**
 		 * Wrapper to support single option updates for locked options for editable ALB element
-		 *
 		 * @since 4.8
 		 * @param string|array $key				option | [ option => key to update from ]
 		 * @param array $locked_args

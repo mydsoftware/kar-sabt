@@ -5,11 +5,9 @@ namespace aviaBuilder\traits;
  * Helper to add the "reveal text" animation to ALB elements:
  *		- av_heading
  *		- av_textblock
- *
  * The element supplies two things: the options, and which of its containers is the box
  * that scrolls into view and which one holds the text to be split.
- *
- * @author		Kriesi
+ * @author		MYD Software
  * @since 8.2
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -20,7 +18,6 @@ if( ! trait_exists( __NAMESPACE__ . '\scTextReveal' ) )
 	{
 		/**
 		 * Option ids this trait owns. Merged into the element defaults.
-		 *
 		 * @since 8.2
 		 * @return array
 		 */
@@ -34,7 +31,6 @@ if( ! trait_exists( __NAMESPACE__ . '\scTextReveal' ) )
 
 		/**
 		 * The options, ready to be dropped into a modal toggle.
-		 *
 		 * @since 8.2
 		 * @param string $what				what the animated text is called in the option description
 		 * @return array
@@ -86,7 +82,6 @@ if( ! trait_exists( __NAMESPACE__ . '\scTextReveal' ) )
 
 		/**
 		 * Tells if this element asked to be animated in.
-		 *
 		 * @since 8.2
 		 * @param array $atts
 		 * @return bool
@@ -98,10 +93,8 @@ if( ! trait_exists( __NAMESPACE__ . '\scTextReveal' ) )
 
 		/**
 		 * Adds the classes and custom properties the animation needs.
-		 *
 		 * The option value carries both halves of the choice - what is animated and how - as
 		 * in "word-fade", so one select covers what would otherwise be two.
-		 *
 		 * @since 8.2
 		 * @param array $atts
 		 * @param \aviaElementStylingResponsive $element_styling
@@ -130,10 +123,8 @@ if( ! trait_exists( __NAMESPACE__ . '\scTextReveal' ) )
 
 		/**
 		 * Loads the stylesheet and the script that split the text and animate it in.
-		 *
 		 * Called while the element renders, because only there we know that something on
 		 * this page actually uses the animation.
-		 *
 		 * @since 8.2
 		 * @return void
 		 */
