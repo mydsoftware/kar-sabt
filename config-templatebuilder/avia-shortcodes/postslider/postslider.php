@@ -1,8 +1,11 @@
 <?php
 /**
  * Post Slider
+ *
  * Display a slideshow or grid of Post Entries
+ *
  * Todo: test with layerslider elements. currently throws error bc layerslider is only included if layerslider element is detected which is not the case with the post/page element
+ *
  * This class does not support post css files
  * ==========================================
  */
@@ -60,8 +63,10 @@ if( ! class_exists( 'avia_sc_postslider', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -179,6 +184,7 @@ if( ! class_exists( 'avia_sc_postslider', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -421,6 +427,7 @@ if( ! class_exists( 'avia_sc_postslider', false ) )
 			 */
 
 			$c = array(
+/*
 						array(
 							'name'		=> __( 'Post Slider Transition', 'avia_framework' ),
 							'id'		=> 'animation',
@@ -460,6 +467,7 @@ if( ! class_exists( 'avia_sc_postslider', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -473,6 +481,7 @@ if( ! class_exists( 'avia_sc_postslider', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -543,18 +552,21 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 		static public $slide = 0;
 
 		/**
+		 *
 		 * @since < 4.0
 		 * @var array
 		 */
 		protected $atts;
 
 		/**
+		 *
 		 * @since < 4.0
 		 * @var WP_Query
 		 */
 		protected $entries;
 
 		/**
+		 *
 		 * @since 4.7.6.4
 		 * @var int
 		 */
@@ -600,6 +612,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 		/**
 		 * Returns the defaults array
+		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -665,6 +678,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 		}
 
 		/**
+		 *
 		 * @since < 4.0
 		 * @return string
 		 */
@@ -827,6 +841,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 				/**
 				 * Allow to show meta data of post.
 				 * Overrule default behaviour prior 5.4
+				 *
 				 * @since 5.4
 				 * @param string $show_meta_data			'' | 'always' | 'on_empty_title' | 'on_empty_content'
 				 * @param int $index
@@ -1031,6 +1046,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 					/**
 					 * Allow to change default output of categories - by default supressed for setting Default(Business) blog style
+					 *
 					 * @since 4.0.6
 					 * @param string $blogstyle						'' | 'elegant-blog' | 'elegant-blog modern-blog'
 					 * @param avia_post_slider $this
@@ -1098,6 +1114,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 					/**
 					 * Allow to show/hide comment meta data of time. Overrule default behaviour prior 5.4
+					 *
 					 * @since 5.4
 					 * @param boolean $show_meta_comment
 					 * @param string $context
@@ -1115,6 +1132,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 					/**
 					 * Allow to show/hide comment meta data of author. Overrule default behaviour prior 5.4
+					 *
 					 * @since 5.4
 					 * @param boolean $show_meta_author
 					 * @param string $context
@@ -1156,6 +1174,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 					/**
 					 * Allow to show/hide comment meta data of post. Overrule default behaviour prior 5.4
+					 *
 					 * @since 5.4
 					 * @param boolean $show_meta_comment
 					 * @param string $context
@@ -1184,6 +1203,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 					/**
 					 * Allow to show/hide tags meta data of post. Overrule default behaviour prior 5.4
+					 *
 					 * @since 5.4
 					 * @param boolean $show_meta_comment
 					 * @param string $context
@@ -1206,6 +1226,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 					$meta_content = implode( '<div class="slide-meta-del">/</div>', $meta_array );
 
 					/**
+					 *
 					 * @since 4.8.8
 					 * @since 5.4						added $meta_array
 					 * @param string $meta_content
@@ -1317,6 +1338,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 		/**
 		 * Create arrows to scroll slides
+		 *
 		 * @since 4.8.3			reroute to aviaFrontTemplates
 		 * @return string
 		 */
@@ -1333,6 +1355,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 		/**
 		 * Create dots to scroll tabs
+		 *
 		 * @since 5.0			reroute to aviaFrontTemplates
 		 * @return string
 		 */
@@ -1351,6 +1374,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 		/**
 		 * Fetch new entries
+		 *
 		 * @since < 4.0
 		 * @param array $params
 		 */
@@ -1393,7 +1417,9 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 					/**
 					 * To display private posts you need to set 'hide_empty' to false,
 					 * otherwise a category with ONLY private posts will not be returned !!
+					 *
 					 * You also need to add post_status 'private' to the query params with filter avia_post_slide_query.
+					 *
 					 * @since 4.4.2
 					 * @added_by Günter
 					 * @param array $term_args
@@ -1512,6 +1538,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 			 * @used_by				config-bbpress\config.php	avia_remove_bbpress_post_type_from_query()			10
 			 * @used_by				config-wpml\config.php		avia_translate_ids_from_query						10
 			 * @used_by				avia_WPML::handler_avia_post_slide_query										20
+			 *
 			 * @since < 4.0
 			 * @param array $query
 			 * @param array $params
@@ -1532,6 +1559,7 @@ if ( ! class_exists( 'avia_post_slider', false ) )
 
 		/**
 		 * Store the queried post ids in $avia_config
+		 *
 		 * @since 5.6
 		 */
 		protected function set_posts_on_current_page()
