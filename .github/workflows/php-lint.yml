@@ -249,11 +249,11 @@ jobs:
           WP_PATH: ${{ runner.temp }}/wordpress
         run: |
           wp plugin install the-events-calendar --activate --path="$WP_PATH"
-          wp eval --path="$WP_PATH" '$classes = Tribe__Events__Templates::theme_body_class(array()); if ( ! in_array("tribe-theme-kar-sabt", $classes, true) ) { fwrite(STDERR, "Parent theme class missing: " . implode(" ", $classes) . "\n"); exit(1); }'
+          wp eval --path="$WP_PATH" '$classes = karsabt_events_calendar_theme_classes(array(), "kar-sabt", "kar-sabt"); if ( ! in_array("tribe-theme-kar-sabt", $classes, true) ) { fwrite(STDERR, "Parent theme class missing: " . implode(" ", $classes) . "\n"); exit(1); } if ( has_filter("body_class", "karsabt_events_calendar_body_class_filter") === false ) { fwrite(STDERR, "Events Calendar body class filter not registered\n"); exit(1); }'
           mkdir -p "$WP_PATH/wp-content/themes/kar-sabt-child"
           printf '%s\n' '/*' 'Theme Name: Kar-Sabt Child' 'Template: kar-sabt' '*/' > "$WP_PATH/wp-content/themes/kar-sabt-child/style.css"
           wp theme activate kar-sabt-child --path="$WP_PATH"
-          wp eval --path="$WP_PATH" '$classes = Tribe__Events__Templates::theme_body_class(array()); if ( ! in_array("tribe-theme-parent-kar-sabt", $classes, true) ) { fwrite(STDERR, "Parent class missing for child theme: " . implode(" ", $classes) . "\n"); exit(1); }'
+          wp eval --path="$WP_PATH" '$classes = karsabt_events_calendar_theme_classes(array(), "kar-sabt", "kar-sabt-child"); if ( ! in_array("tribe-theme-parent-kar-sabt", $classes, true ) || ! in_array("tribe-theme-child-kar-sabt-child", $classes, true ) ) { fwrite(STDERR, "Parent/child classes missing: " . implode(" ", $classes) . "\n"); exit(1); }'
 
       - name: Render WordPress front page
         env:
