@@ -1,5 +1,7 @@
 <?php
+/*
  * Implements the open source Leaflet Open Street Maps.
+ *
  * @since 4.8.2
  */
 
@@ -40,6 +42,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Create the config array for the shortcode button
+		 *
 		 * @since 4.8.2
 		 */
 		protected function shortcode_insert_button()
@@ -85,8 +88,10 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @since 4.8.2
 		 * @return void
 		 */
@@ -199,6 +204,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.8.2
 		 */
 		protected function register_dynamic_templates()
@@ -492,6 +498,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Creates the modal popup for a single entry
+		 *
 		 * @since 4.8.2
 		 * @return array
 		 */
@@ -585,6 +592,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
+		 *
 		 * @since 4.8.2
 		 */
 		protected function register_modal_group_templates()
@@ -796,6 +804,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -810,6 +819,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
+		 *
 		 * @param array $params
 		 * @return array						usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -832,6 +842,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Create custom stylings
+		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -944,6 +955,7 @@ if ( ! class_exists( 'avia_sc_leaflet_map', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @since 4.8.2
 		 * @param array $atts					array of attributes
 		 * @param string $content				text within enclosing form of shortcode element
