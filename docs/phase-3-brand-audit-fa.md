@@ -200,15 +200,15 @@ Run ID: `52722579846`.
 ### ۱۱.۱. نتیجه نهایی CI
 
 - شاخه: `phase-2/kar-sabt-rebrand`
-- Commit آزموده‌شده: `f0782add37171ffa5d2672cca749fcd693e90aa1`
-- GitHub Actions Run ID: `52794415560`
+- Commit آزموده‌شده: `105ca61915667f150ef37362ac083f90d881c3e3`
+- GitHub Actions Run ID: `52795049435`
 - نتیجه هر پنج Job: موفق.
 
 آزمون‌های تأییدشده:
 
 - PHP 7.4 و PHP 8.3: بررسی Syntax تمام ۶۳۵ فایل PHP.
 - JavaScript: بررسی Syntax تمام ۳۷۰ فایل.
-- Node.js build tests: چهار تست موفق.
+- Node.js build tests: شش تست موفق (چهار تست تنظیمات Build و دو تست ابزارهای Audit/Preview).
 - Gulp 5.0.1: شناسایی Taskها و اجرای کامل `minifyKarSabt` موفق.
 - `npm audit`: صفر آسیب‌پذیری در dependencyهای Build.
 - WordPress 7.2 با MySQL 8.0: نصب WordPress، فعال‌سازی پوسته و فعال‌سازی MYD Site Core موفق.
