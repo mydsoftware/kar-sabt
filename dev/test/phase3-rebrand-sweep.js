@@ -37,7 +37,7 @@ const protectedTokens = [
 ];
 
 function transform(relative, input) {
-  const eol = input.includes('\\r\\n') ? '\\r\\n' : '\\n';
+  const eol = input.includes('\r\n') ? '\r\n' : '\n';
   let source = input;
   const protectedValues = [];
   for (const token of protectedTokens) {
@@ -87,7 +87,7 @@ function transform(relative, input) {
     output.push(line);
   }
 
-  source = output.join('\n');
+  source = output.join(eol);
   for (const [placeholder, token] of protectedValues) {
     source = source.split(placeholder).join(token);
   }
