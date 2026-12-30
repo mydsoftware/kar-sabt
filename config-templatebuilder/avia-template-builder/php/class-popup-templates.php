@@ -318,7 +318,7 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		 */
 		protected function element_disabled( array $element )
 		{
-			$default = __( 'This element is turned off in Enfold &raquo; Performance.', 'avia_framework' );
+			$default = __( 'This element is turned off in Kar-Sabt &raquo; Performance.', 'avia_framework' );
 			$anchor = ! empty( $element['args']['anchor'] ) ? trim( $element['args']['anchor'] ) : 'goto_performance';
 
 			$desc  = ! empty( $element['args']['desc'] ) ? trim( $element['args']['desc'] ) : $default;
@@ -482,7 +482,7 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 				$c[] = array(
 							'name'		=> __( 'Open In New Window', 'avia_framework' ),
 							'desc'		=> __( 'Where the link opens.', 'avia_framework' ),
-							'info'		=> __( 'Options like nofollow can be turned on in Enfold &raquo; SEO Support.', 'avia_framework' ),
+							'info'		=> __( 'Options like nofollow can be turned on in Kar-Sabt &raquo; SEO Support.', 'avia_framework' ),
 							'id'		=> $target_id,
 							'type'		=> 'select',
 							'std'		=> $target_std,
@@ -673,13 +673,13 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 			if( avia_get_option( 'disable_mediaelement' ) == 'disable_mediaelement' )
 			{
 				$text  = __( 'Enter a link to a video, for example on YouTube or Vimeo.', 'avia_framework' ) . ' ';
-				$text .= __( 'Self-hosted videos are turned off in Enfold &raquo; Performance.', 'avia_framework' );
+				$text .= __( 'Self-hosted videos are turned off in Kar-Sabt &raquo; Performance.', 'avia_framework' );
 			}
 			// if youtube/vimeo is disabled
 			else if( avia_get_option( 'disable_video' ) == 'disable_video' )
 			{
 				$text  = __( 'Upload a new video or choose one from your media library.', 'avia_framework' ) . ' ';
-				$text .= __( 'YouTube, Vimeo and other video services are turned off in Enfold &raquo; Performance.', 'avia_framework' );
+				$text .= __( 'YouTube, Vimeo and other video services are turned off in Kar-Sabt &raquo; Performance.', 'avia_framework' );
 			}
 			// all video enabled
 			else
@@ -996,7 +996,7 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 					array(
 							'name'		=> __( 'Button 1 Link Target', 'avia_framework' ),
 							'desc'		=> __( 'Where the link opens.', 'avia_framework' ),
-							'info'		=> __( 'Options like nofollow can be turned on in Enfold &raquo; SEO Support.', 'avia_framework' ),
+							'info'		=> __( 'Options like nofollow can be turned on in Kar-Sabt &raquo; SEO Support.', 'avia_framework' ),
 							'id'		=> 'link_target1',
 							'type'		=> 'select',
 							'std'		=> '',
@@ -1048,7 +1048,7 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 					array(
 							'name'		=> __( 'Button 2 Link Target', 'avia_framework' ),
 							'desc'		=> __( 'Where the link opens.', 'avia_framework' ),
-							'info'		=> __( 'Options like nofollow can be turned on in Enfold &raquo; SEO Support.', 'avia_framework' ),
+							'info'		=> __( 'Options like nofollow can be turned on in Kar-Sabt &raquo; SEO Support.', 'avia_framework' ),
 							'id'		=> 'link_target2',
 							'type'		=> 'select',
 							'std'		=> '',
