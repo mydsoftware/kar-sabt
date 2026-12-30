@@ -3,7 +3,6 @@
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 
-/*
  * Adjustments for the Yoast WordPress SEO Plugin
  */
 
@@ -28,7 +27,6 @@ if( ! function_exists( 'avia_wpseo_register_assets' ) )
 		/**
 		 * Our analytics script extends the Layout Builder script - only add it where the builder is loaded.
 		 * Hooked with priority 20 so the builder (priority 10) has registered its script already.
-		 *
 		 * @since 8.3
 		 */
 		if( ! wp_script_is( 'avia_builder_js', 'registered' ) )
@@ -65,7 +63,6 @@ if( ! function_exists( 'avia_wpseo_deactivate_avia_set_follow' ) )
 	/**
 	 * There's no need for the default set follow function. Yoast SEO takes care of it
 	 * and user can set custom robot meta values for each post/page.
-	 *
 	 * @param string $meta
 	 * @return string
 	 */
@@ -82,9 +79,7 @@ if( ! function_exists( 'avia_wpseo_change_title_adjustment' ) )
 	/**
 	 * Yoast SEO takes care of the title. It uses the wp_title() hook and the output data is stored in $wptitle.
 	 * So just return $wptitle and leave everything else to Yoast.
-	 *
 	 * This filter has been deprecated with WP 4.1 - function _wp_render_title_tag() is used instead
-	 *
 	 * @param type $title
 	 * @param type $wptitle
 	 * @return type
@@ -101,7 +96,6 @@ if( ! function_exists( 'avia_wpseo_pre_get_document_title_before' ) )
 {
 	/**
 	 * Checks, if we are on an ALB shop page
-	 *
 	 * @since 4.5.5
 	 * @return boolean
 	 */
@@ -133,7 +127,6 @@ if( ! function_exists( 'avia_wpseo_pre_get_document_title_before' ) )
 	 * YOAST takes care of title in normal situations.
 	 * Only when WC is active and we have a ALB shop page the title is not recognised correctly (because this is no archive page)
 	 * In that case we simulate this.
-	 *
 	 * @since 4.5.5
 	 * @param string $title
 	 * @return string
@@ -153,7 +146,6 @@ if( ! function_exists( 'avia_wpseo_pre_get_document_title_before' ) )
 
 	/**
 	 * Reset is_archive state
-	 *
 	 * @since 4.5.5
 	 * @param string $title
 	 * @return string
@@ -180,8 +172,6 @@ if( ! function_exists( 'avia_wpseo_extract_shortcodes_attachment_ids' ) )
 {
 	/**
 	 * Enable Yoast SEO to index ALB elements that contains images.
-	 * https://github.com/KriesiMedia/wp-themes/issues/1361
-	 *
 	 * @since 5.4							modified
 	 * @since 5.6.11						extended for more ALB elements and post content
 	 * @param array $elements
@@ -251,7 +241,6 @@ if( ! function_exists( 'avia_wpseo_extract_shortcodes_attachment_ids' ) )
 if( ! function_exists( 'avia_wpseo_filter_sitemap_urlimages' ) )
 {
     /**
-     *
      * @param array $images
      * @param int $post_id
      * @return array
@@ -366,7 +355,6 @@ if( ! function_exists( 'avia_wpseo_filter_sitemap_urlimages' ) )
 			}
 
 			/**
-			 *
 			 * @param array $elements
 			 * @param int $post_id
 			 * @return array
@@ -535,7 +523,6 @@ if( ! function_exists( 'avia_filter_wpseo_xml_sitemap_transient_caching' ) )
 {
 	/**
 	 * Disable cache in WP_DEBUG mode
-	 *
 	 * @since 5.4
 	 * @param boolean $cache
 	 * @return boolean
@@ -560,10 +547,8 @@ if( ! function_exists( 'avia_wpseo_sitemap_exclude_pages' ) )
 
 	/**
 	 * Callback to theme to get a list of all pages that should be excluded from sitemap
-	 *
-	 * @link https://kriesi.at/support/topic/yoast-seo-fatal-error-on-post-sitemap-xml-or-page-sitemap-xml/
+	 * @link 
 	 * Filter was called with null -> removed type hint array for parameter $post_ids
-	 *
 	 * @since 4.5.1
 	 * @since 5.6.7				removed type hint array for parameter $post_ids
 	 * @param array|null $post_ids
@@ -584,9 +569,8 @@ if( ! function_exists( 'avia_wpseo_sitemap_exclude_pages' ) )
 		}
 
 		/**
-		 *
 		 * @used_by				Avia_Custom_Pages							10
-		 * @used_by				enfold\config-wpml\config.php				20
+		 * @used_by				Kar-Sabt\config-wpml\config.php				20
 		 * @since 4.5.1
 		 * @param array $post_ids
 		 * @param string $context
@@ -606,7 +590,6 @@ if( ! function_exists( 'avia_wpseo_process_shortcode_in_backend' ) )
 	 * This is a beta trial only.
 	 * Process shortcode in backend if not called with ajax
 	 * Ajax call wpseo_filter_shortcodes has only opening tags of shortcodes. Processing makes no sense.
-	 *
 	 * @since 4.5.7.1
 	 * @param string $process
 	 * @param aviaShortcodeTemplate $class

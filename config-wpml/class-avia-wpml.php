@@ -1,7 +1,6 @@
 <?php
 /**
  * This class handles integration of WPML. Functions fro config.php will be moved here in future started with 4.8
- *
  * @author guenter
  * @since 4.8
  */
@@ -17,7 +16,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Holds db option name for each language
 		 *			'lang'	=>  db_option_name
-		 *
 		 * @since 4.8
 		 * @var array
 		 */
@@ -25,9 +23,7 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Stores the WPML translateable attributes for a shortcode:
-		 *
 		 *			Shortcode_name	=> array ( attribute_name, ....  )
-		 *
 		 * @since 4.8
 		 * @var array
 		 */
@@ -36,7 +32,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Stores taxonomies that should not be displayed when showing meta tags for posts
 		 * e.g. translation_priority
-		 *
 		 * @since 5.4.1
 		 * @var array
 		 */
@@ -44,7 +39,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.8
 		 * @var avia_WPML
 		 */
@@ -52,7 +46,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.8
 		 * @return avia_WPML
 		 */
@@ -112,9 +105,8 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 			//	Custom Element Templates handling
 			//	=================================
-			//
 
-			//	hooked-by:  sitepress-multilingual-cms\compatibility\enfold\class-wpml-compatibility-theme-enfold.php
+			//	hooked-by:  sitepress-multilingual-cms\compatibility\Kar-Sabt\class-wpml-compatibility-theme-Kar-Sabt.php
 			add_filter( 'wpml_pb_shortcode_content_for_translation', array( $this, 'handler_wpml_pb_shortcode_content_for_translation' ), 20, 2 );
 
 			add_filter( 'avf_element_templates_enabled', array( $this, 'handler_avf_element_templates_enabled' ), 10, 1 );
@@ -141,7 +133,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Returns the custom WPML taxonomies that should not be displayed for post metadata
-		 *
 		 * @since 5.4.1
 		 * @return array
 		 */
@@ -152,7 +143,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Fetch some default data necessary for the framework
-		 *
 		 * @since ????			moved from config-wpml\config.php
 		 * @since 4.8
 		 */
@@ -164,16 +154,13 @@ if( ! class_exists( 'avia_WPML', false ) )
 			$avia_config['wpml']['settings'] = get_option( 'icl_sitepress_settings' );
 		}
 
-		/*
 		 * This function makes it possible that all backend options can be saved several times
 		 * for different languages. It appends a language string to the key of the options entry
 		 * that is saved to the wordpress database.
-		 *
 		 * Since the Avia Framework only uses a single option array for the whole backend and
 		 * then serializes that array and saves it to a single database entry this is a very
 		 * easy and flexible method to setup your site in any way you want with muliple
 		 * languages, layouts, logos, dynamic templates, etc for each language
-		 *
 		 * @since ????			moved from config-wpml\config.php
 		 * @since 4.8
 		 * @param array $base_data
@@ -197,7 +184,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Copy the default option set to the current language if no options set for this language is available yet
 		 * Called when switching languages in backend
-		 *
 		 * @since ????			moved from config-wpml\config.php
 		 * @since 4.8
 		 */
@@ -262,7 +248,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add Additional info to theme options name field for global and global layout options
-		 *
 		 * @since 4.8
 		 * @param string $name
 		 * @param array $element
@@ -288,7 +273,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Copy global settings to all languages
-		 *
 		 * @since 4.8
 		 * @param array $current_options
 		 */
@@ -316,7 +300,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 			 * A language without an option set yet (e.g. added later) starts from the default language
 			 * like in handler_ava_copy_options() - otherwise it would be saved with the global keys only
 			 * and lose all other options.
-			 *
 			 * @since 8.3.1
 			 */
 			$default_lang = isset( $avia_config['wpml']['settings']['default_language'] ) ? $avia_config['wpml']['settings']['default_language'] : '';
@@ -401,7 +384,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		{
 			/**
 			 * Copy global settings to all languages
-			 *
 			 * @since 5.0
 			 */
 			$this->handler_ava_after_save_options_page( $options );
@@ -409,7 +391,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Append language flags.
-		 *
 		 * @since ???			moved from config.php
 		 * @since 4.8			added theme option to disable
 		 * @param string $items
@@ -472,7 +453,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Append language flags to extra element in top bar menu.
-		 *
 		 * @since ???			moved from config.php
 		 * @since 5.3			added theme option to disable
 		 */
@@ -540,8 +520,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Bugfix - ensure to display categories if no category or term is selected (may occur in translations )
-		 * https://kriesi.at/support/topic/enfold-wpml-posts-without-category-nav_menu_item-shown-in-blog/#post-1338632
-		 *
 		 * @param array $query
 		 * @param array $params
 		 * @return array
@@ -559,7 +537,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Check if Translation Manager is aactiv and for minimum version
 		 * and disable theme option
-		 *
 		 * @since 4.8
 		 * @param boolean $enabled
 		 * @return boolean
@@ -583,7 +560,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add a message that Translation Manager is required to work with WPML
-		 *
 		 * @since 4.8
 		 * @param string $desc
 		 * @param string $context
@@ -637,7 +613,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add WPML specific options
-		 *
 		 * @since 4.8
 		 * @param string $context
 		 */
@@ -668,7 +643,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 						'name'		=> __( 'Additional Translate Icon', 'avia_framework' ),
 						'desc'		=> __( 'Check to add a translate icon to Custom Elements, so you can translate them without the WPML dashboard.', 'avia_framework' ),
 						'docu'		=> [
-											'url'	=> 'https://kriesi.at/documentation/enfold/translation/#translating-custom-elements-with-wpml'
 										],
 						'id'		=> 'custom_el_wpml_translate_icon',
 						'type'		=> 'checkbox',
@@ -764,7 +738,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 						'name'			=> __( 'WPML Options Management', 'avia_framework' ),
 						'desc'			=> $desc,
 						'docu'			=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/translation/#setting-theme-options-per-language'
 											],
 						'id'			=> 'wpml_avia_global_header',
 						'type'			=> 'heading',
@@ -797,7 +770,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Translate CET to current language. Returns untranslated if no translation exists.
-		 *
 		 * @since 4.8
 		 * @param string|int $element_template_id
 		 * @return string|int
@@ -814,7 +786,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add translate action button and link
-		 *
 		 * @since 4.8
 		 * @param string $button
 		 * @param int $element_id
@@ -857,7 +828,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Change ALB metabox title
-		 *
 		 * @since 4.8
 		 * @param string $prefix
 		 * @return string
@@ -869,7 +839,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Remove the 'View' link from translation jobs because CET don't have a link to 'View' them.
-		 *
 		 * @since 4.8
 		 * @param string $link   The complete link.
 		 * @param string $text   The text to link.
@@ -890,7 +859,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Remove the 'View' link from translation jobs because CET don't have a link to 'View' them.
-		 *
 		 * @since 4.8
 		 * @param string $link					The complete link.
 		 * @param string $text					The text to link.
@@ -950,7 +918,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add a button to translate modal subitem
-		 *
 		 * @since 4.8
 		 */
 		public function handler_icl_post_languages_options_after()
@@ -1031,11 +998,9 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Translation manager specific:
-		 *
 		 * If post is built with ALB ( based on $post_id from original post ) strip locked strings from the shortcode content and return the new content
 		 * Locked content does not need translation.
 		 * Is called from "normal pages/posts/.." and from "custom elements management"
-		 *
 		 * @since 4.8
 		 * @param string $post_content
 		 * @param int $post_id
@@ -1093,9 +1058,7 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Fix provided by WPML comp. team https://wpml.org/forums/topic/issue-with-cookie-pop-up/
 		 * Cookie Consent Box pops up when language is changed but without changing anything.
-		 *
 		 * Modified fix to invalidate $cookie_contents if a content part in any language changes.
-		 *
 		 * @since 4.8.2
 		 * @param string $cookie_contents
 		 * @return string
@@ -1137,7 +1100,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????			moved from config-wpml\config.php
 		 * @param string $prepare_sql
 		 * @param string $table_name
@@ -1161,7 +1123,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Checks if Translation Manager Plugin is activated and returns the version
-		 *
 		 * @since 4.8
 		 * @return boolean|string
 		 */
@@ -1172,7 +1133,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * check if we are using the default language
-		 *
 		 * @since ????			moved from config-wpml\config.php
 		 * @since 4.8
 		 * @return boolean
@@ -1193,7 +1153,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Return if sync of global layout options is enabled
-		 *
 		 * @since 5.0
 		 * @param array|null $options			current options array when updating options page
 		 * @return boolean
@@ -1211,12 +1170,9 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Get an option from the database based on the option key passed.
 		 * Other then the default avia_get_option function this one retrieves all language entries and passes them as array:
-		 *
 		 *		language => options value
-		 *
 		 * In case of multiple options pages (see $option_set) the value is fetched from the first page that contains the key.
 		 * So make sure to have unique id's across all option pages
-		 *
 		 * @since ???					moved from config-wpml\config.php
 		 * @since 4.8					support for multiple options pages $option_set
 		 * @param string $option_key	'' to get all options
@@ -1288,7 +1244,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 		/**
 		 * Removes (clears) locked translateable attribute and content from shortcode by setting to "".
 		 * Translation Manager removes empty attributes from translation.
-		 *
 		 * @since 4.8
 		 * @param string $content
 		 * @param int $post_id
@@ -1407,7 +1362,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Remove all editable attribute values for translation as they are not needed
-		 *
 		 * @since 4.8
 		 * @param array $attr
 		 * @param string $shortcodename
@@ -1436,7 +1390,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Initialises and returns the array of translateable attributes for all shortcodes
-		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -1481,7 +1434,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Translate tag values for attachments (av-helper-masonry.php)
-		 *
 		 * @since 4.9.2.2			modified version becuase get_term_by returns translated term object
 		 * @param array $value
 		 * @return array
@@ -1502,7 +1454,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 					/**
 					 * Fallback filter in case old WPML versions do not return translated term objects
-					 *
 					 * @since 4.9.2.2
 					 * @param boolean $needs_translation
 					 * @param array $value
@@ -1542,7 +1493,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add WPML specific taxonomies to exclude
-		 *
 		 * @since 5.4.1
 		 * @param array $excluded_taxonomies
 		 * @param array $taxonomies
@@ -1555,7 +1505,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add WPML specific taxonomies to exclude
-		 *
 		 * @since 5.4.1
 		 * @param array $excluded_taxonomies
 		 * @param string $post_type
@@ -1569,7 +1518,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 		/**
 		 * Add WPML specific taxonomies to exclude
-		 *
 		 * @since 5.4.1
 		 * @param array $excluded_taxonomies
 		 * @param string $post_type
@@ -1586,7 +1534,6 @@ if( ! class_exists( 'avia_WPML', false ) )
 
 	/**
 	 * Returns the main instance of aviaWPML to prevent the need to use globals
-	 *
 	 * @since 4.8
 	 * @return avia_WPML
 	 */

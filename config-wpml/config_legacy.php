@@ -1,8 +1,6 @@
 <?php
 /**
  * Legacy functions - will be removed in future releases
- *
- *
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
@@ -19,7 +17,6 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 /**
  * Deprecated functions with 4.8
  * =============================
- *
  * Moved to avia_WPML
  */
 if( ! function_exists( 'avia_wpml_options_language' ) )
@@ -117,13 +114,11 @@ if( ! function_exists( 'avia_wpml_filter_dropdown_post_query' ) )
 /**
  * End deprecated functions with 4.8
  * =================================
- *
  */
 
 /**
  * Deprecated functions with 4.8.2
  * ===============================
- *
  * Moved to avia_WPML
  */
 
@@ -140,20 +135,17 @@ if( ! function_exists( 'avia_append_lang_flags' ) )
 /**
  * End deprecated functions with 4.8.2
  * ===================================
- *
  */
 
 /**
  * Deprecated functions with 4.9.2.2
  * ==================================
- *
  * Moved to avia_WPML
  */
 if( ! function_exists( 'avia_translate_check_by_tag_values' ) )
 {
 	/**
 	 * Translate tag values for attachments (av-helper-masonry.php)
-	 *
 	 * @since < 4.0
 	 * @param array $value
 	 * @return array
@@ -166,11 +158,10 @@ if( ! function_exists( 'avia_translate_check_by_tag_values' ) )
 	}
 }
 
-/*fix for: https://wpml.org/errata/translation-editor-support-avia-layout-builder-enfold/*/
+/*fix for: 
 /**
  * Removed with 4.2.6 by Günter   (3/2018)
  * Replaced by function avia_wpml_sync_avia_layout_builder_meta below
- *
  * The datastructire of $fields must have changed. On testing if was always false because $fields['body']['data'] does not exist any more
  */
 if( ! function_exists( 'avia_wpml_sync_avia_layout_builder' ) )
@@ -204,14 +195,12 @@ if( ! function_exists( 'avia_wpml_sync_avia_layout_builder' ) )
 /**
  * End deprecated functions with 4.9.2.2
  * =====================================
- *
  */
 
 
 /**
  * Deprecated functions with 5.3
  * =============================
- *
  * Moved to avia_WPML
  */
 
@@ -232,5 +221,4 @@ if( ! function_exists( 'avia_wpml_language_switch' ) )
 /**
  * End deprecated functions with 5.3
  * =================================
- *
  */
