@@ -1238,7 +1238,7 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			}
 
 			$boxes[] = array(
-							'title'			=> __('Enfold Actions','avia_framework' ),
+							'title'			=> __('ابزارهای کارثبت','avia_framework' ),
 							'id'			=> 'avia_alb_actions',
 							'page'			=> Avia_Builder()->get_supported_post_types(),
 							'context'		=> 'side',
@@ -1269,7 +1269,7 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			$elements[] = array(
 							"slug"          => "avia_alb_actions",
-							"name"          => __("Enfold Actions Window", 'avia_framework' ),
+							"name"          => __("پنل ابزارهای کارثبت", 'avia_framework' ),
 							"id"            => "avia_alb_actions_info",
 							"type"          => array( $this, 'handler_alb_actions_panel' )
 						);
