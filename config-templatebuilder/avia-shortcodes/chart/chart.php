@@ -1,18 +1,11 @@
 <?php
-/*
  * Implements a chart based on the js plugin:
- *
  *  - https://www.chartjs.org/
  *  - https://www.chartjs.org/docs/3.9.1/
- *
  * js file is updated in non minified version from:
- *
  *  - https://cdnjs.com/libraries/Chart.js
- *
  * Information to extend for dynamic data:
- *
- *  - https://kriesi.at/documentation/enfold/chart-element/
- *
+ *  - 
  * @since 5.3
  */
 
@@ -43,7 +36,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Create the config array for the shortcode button
-		 *
 		 * @since 5.3
 		 */
 		protected function shortcode_insert_button()
@@ -86,17 +78,15 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 			//load css
 //			wp_enqueue_style( 'avia-module-chart', AviaBuilder::$path['pluginUrlRoot'] . "avia-shortcodes/chart/chart{$min_css}.css", array( 'avia-layout' ), $ver );
 
-			//load js     (chart-js.js we must always use .min as enfold compression produces an error when merging - line 478 - not ES6 compatible )
+			//load js     (chart-js.js we must always use .min as Kar-Sabt compression produces an error when merging - line 478 - not ES6 compatible )
 			wp_enqueue_script( 'avia-module-chart-js', AviaBuilder::$path['pluginUrlRoot'] . "avia-shortcodes/chart/chart-js.min.js", array( 'avia-shortcodes' ), $ver, true );
 			wp_enqueue_script( 'avia-module-chart', AviaBuilder::$path['pluginUrlRoot'] . "avia-shortcodes/chart/chart{$min_js}.js", array( 'avia-shortcodes', 'avia-module-chart-js' ), $ver, true );
 		}
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @since 5.3
 		 * @return void
 		 */
@@ -204,7 +194,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 5.3
 		 */
 		protected function register_dynamic_templates()
@@ -223,7 +212,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 							'name'		=> __( 'Type Of Chart', 'avia_framework' ),
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/chart-element/#add-dynamic-data-support'
 											],
 							'id'		=> 'chart_type',
 							'type'		=> 'select',
@@ -615,7 +603,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Creates the modal popup for a single dataset entry
-		 *
 		 * @since 5.3
 		 * @return array
 		 */
@@ -689,7 +676,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -719,7 +705,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 							'name'				=> __( 'Dataset Datapoints', 'avia_framework' ),
 							'desc'				=> $desc,
 							'docu'				=> [
-														'url'	=> 'https://kriesi.at/documentation/enfold/chart-element/#chart-data-and-colors'
 													],
 							'id'				=> 'dataset_data',
 							'type'				=> 'textarea',
@@ -747,7 +732,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 							'name'		=> __( 'Color Information', 'avia_framework' ),
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/chart-element/#chart-data-and-colors'
 											],
 							'type'		=> 'heading'
 						),
@@ -809,7 +793,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @since 5.3
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
@@ -834,7 +817,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 		/**
 		 * Returns false by default.
 		 * Override in a child class if you need to change this behaviour.
-		 *
 		 * @since 5.3
 		 * @param string $shortcode
 		 * @return boolean
@@ -851,7 +833,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -942,7 +923,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 		/**
 		 * Create custom stylings for items
 		 * (also called when creating header implicit)
-		 *
 		 * @since 5.3
 		 * @param array $args
 		 * @return array
@@ -975,7 +955,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @since 5.3
 		 * @param array $atts					array of attributes
 		 * @param string $content				text within enclosing form of shortcode element
@@ -996,8 +975,7 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 			/**
 			 * Filter the complete config array for the chart. See https://www.chartjs.org/docs/latest/. Make sure not to break the structure.
 			 * Use \stdClass for js {} and array for js [].
-			 * see also https://kriesi.at/documentation/enfold/chart-element/
-			 *
+			 * see also 
 			 * @since 5.3
 			 * @param \stdClass $config
 			 * @param array $atts
@@ -1010,7 +988,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 			 * The json is printed into an HTML attribute - it is escaped with esc_attr() on output so user input
 			 * (labels, colors) cannot break out of it. Do not use JSON_HEX_* flags here: labels saved with HTML entities
 			 * (e.g. &amp; for users without unfiltered_html) must still be decoded by the browser as before.
-			 *
 			 * @since 8.3				Patchstack team report: Stored XSS in Chart element
 			 */
 			$data_json = wp_json_encode( $config );
@@ -1040,7 +1017,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Returns the config object for the chart ready to encode to json
-		 *
 		 * @since 5.3
 		 * @param array $atts
 		 * @return \stdClass
@@ -1075,7 +1051,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 				/**
 				 * Filter dataset data to allow dynamic data
 				 * see docu how to use
-				 *
 				 * @since 5.3
 				 * @param array $data
 				 * @param int $index
@@ -1089,7 +1064,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 				/**
 				 * Filter dataset label for dataset to allow dynamic data
-				 *
 				 * @since 5.3
 				 * @param string $dataset_label
 				 * @param int $index
@@ -1168,7 +1142,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 			/**
 			 * Filter chart labels on the x-axis to allow dynamic data
-			 *
 			 * @since 5.3
 			 * @param array $chart_labels
 			 * @param array $attr
@@ -1183,7 +1156,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Fix datapoint structure for special chart types with default values.
-		 *
 		 * @since 5.3
 		 * @param array $data_points
 		 * @param string $chart_type
@@ -1243,7 +1215,6 @@ if ( ! class_exists( 'avia_sc_chart', false ) )
 
 		/**
 		 * Fill the options for config->options object
-		 *
 		 * @since 5.3
 		 * @param array $atts
 		 * @return \stdClass				can be empty object !!!!

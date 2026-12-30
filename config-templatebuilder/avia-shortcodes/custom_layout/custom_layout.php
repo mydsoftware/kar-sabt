@@ -1,20 +1,13 @@
 <?php
 /**
  * Page / Post / Custom Layout / ....
- *
  * Display the content of another entry in a fullwidth area. Content of the selected entry is integrated in the content flow.
- *
  * LIMITATION: It is not allowed to use this element in the selected post - it will be removed there. This is to avoid circular references and endless loops.
  * ===========
- *
  * Element based on "Page Content" which was in Beta till 4.2.6 and by default disabled.
- *
  * Todo: test with layerslider elements. currently throws error bc layerslider is only included if layerslider element is detected which is not the case with the post/page element
- *
- *
  * This class itself does not support post css files, but handles them for selected posts
  * ======================================================================================
- *
  * @since 6.0
  * @modified_by Günter
  */
@@ -27,7 +20,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 	{
 		/**
 		 * Stores filterable post types to select content
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -35,14 +27,12 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * Stores filterable post status to select content
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
 		protected $post_status;
 
 		/**
-		 *
 		 * @since 6.0
 		 * @param \AviaBuilder $builder
 		 */
@@ -52,7 +42,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 			/**
 			 * Filter custom post types that can be used to display content
-			 *
 			 * @used_by							aviaCustomLayout		10
 			 * @since 6.0
 			 * @param array $post_types
@@ -83,7 +72,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * Create the config array for the shortcode button
-		 *
 		 * @since 6.0
 		 */
 		protected function shortcode_insert_button()
@@ -113,10 +101,8 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @since 6.0
 		 * @return void
 		 */
@@ -158,7 +144,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 						'name'			=> __( 'Select Layout Entry', 'avia_framework' ),
 						'desc'			=> $desc,
 						'docu'			=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#alb-element-custom-page-layout'
 											],
 						'id'			=> 'link',
 						'type'			=> 'linkpicker',
@@ -181,13 +166,11 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 //						'name'  => __( 'Advanced', 'avia_framework' ),
 //						'nodescription' => true
 //					),
-//
 //				array(
 //								'type'			=> 'template',
 //								'template_id'	=> 'lazy_loading_toggle',
 //								'no_toggle'		=> true
 //							),
-//
 //				array(
 //						'type' 	=> 'tab_close',
 //						'nodescription' => true
@@ -213,7 +196,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 		/**
 		 * Scan content for av_custom_layout and replace it with the content of the selected entry.
 		 * Current limitation is that nesting of this element is not allowed. Will be removed in shortcode handler.
-		 *
 		 * @since 6.0
 		 * @param string $content
 		 * @return string
@@ -239,7 +221,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 			/**
 			 * Add in while loop to support nested elements.
-			 *
 			 * This is only in theory as we currently do not allow this !!
 			 * We ignore same named shortcode in shortcode handler
 			 */
@@ -268,8 +249,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
-		 *
 		 * @since 6.0
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
@@ -293,7 +272,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 				/**
 				 * The name is the one part of this element that points somewhere, so it opens there -
 				 * in a new tab, because the layout being edited here is not finished with.
-				 *
 				 * get_edit_post_link() returns nothing when the user may not edit that entry, or when
 				 * its post type has no editor, and the name simply stays plain text in that case.
 				 */
@@ -324,7 +302,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 			 * Choosing a different entry rewrites this from the browser, which is handed the stored value
 			 * and nothing else - "alb_custom_layout,302". Left to the plain template that is what would be
 			 * written onto the canvas, name and link gone until the page was loaded again.
-			 *
 			 * So the browser is told where to look instead: the names are in the picker the choice was
 			 * just made in, and the two attributes below say how to turn an id into an edit link and a
 			 * post type into its registered name - see avia_entry_update_html() in avia-builder.js.
@@ -342,7 +319,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * The registered name of a post type, in brackets, as the canvas shows it beside the entry name.
-		 *
 		 * @since 8.0
 		 * @param string $post_type
 		 * @return string
@@ -357,11 +333,9 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * Where an entry is edited, with the id left as %d for the browser to fill in.
-		 *
 		 * Built from the same admin url WordPress would, rather than assembled in javascript, so a site
 		 * that lives in a subdirectory or answers on a different admin url is followed without knowing
 		 * anything about it.
-		 *
 		 * @since 8.0
 		 * @return string
 		 */
@@ -374,7 +348,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 		 * The registered names of the post types this element can point at, keyed by slug, so the browser
 		 * can name a newly chosen entry the same way this file does. Only the types already allowed here,
 		 * and every one of them is in memory - nothing is looked up.
-		 *
 		 * @since 8.0
 		 * @return string			json
 		 */
@@ -397,7 +370,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * Returns the post id selected in this element
-		 *
 		 * @since 6.0
 		 * @param array $shortcode
 		 * @param boolean $modal_item
@@ -419,10 +391,8 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * This handler is called only within a precompile handler and returns the unmodified content (including shortcodes)
 		 * of the requested entry
-		 *
 		 * @since 6.0
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
@@ -490,7 +460,6 @@ if( ! class_exists( 'avia_sc_custom_layout', false ) )
 
 					/**
 					 * nesting is not allowed to avoid circular reference and endless loops in custom layout pages
-					 *
 					 * @since 6.0
 					 */
 					$output = preg_replace( "!\[{$this->config['shortcode']}.*]!mi", '', $output );

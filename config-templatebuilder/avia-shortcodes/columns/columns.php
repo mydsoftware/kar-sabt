@@ -1,9 +1,7 @@
 <?php
 /**
  * COLUMNS
- *
  * Shortcode which creates columns for better content separation
- *
  */
 
  // Don't load directly
@@ -16,26 +14,22 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 	class avia_sc_columns extends aviaShortcodeTemplate
 	{
 		/**
-		 *
 		 * @var string
 		 */
 		static protected $extraClass = '';
 
 		/**
-		 *
 		 * @var int|float
 		 */
 		static protected $calculated_size = 0;
 
 		/**
-		 *
 		 * @var array
 		 */
 		static protected $first_atts = array();
 
 		/**
 		 * Element ID of the first column in the current row
-		 *
 		 * @since 7.2.1
 		 * @var string
 		 */
@@ -43,7 +37,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Needed to create a unique ID for fold/unfold
-		 *
 		 * @since 5.6
 		 * @var int
 		 */
@@ -56,7 +49,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 		static protected $first = '';
 
 		/**
-		 *
 		 * @var array
 		 */
 		static protected $size_array = array(
@@ -74,7 +66,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Holds an array or shortcode => column name
-		 *
 		 * @since 4.8
 		 * @var array
 		 */
@@ -93,7 +84,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Defines the smallest base column for a column (needed to calculate grid layout)
-		 *
 		 * @since 4.8.7.1
 		 * @var array
 		 */
@@ -112,7 +102,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Defines the maximum number of columns (needed to calculate grid layout)
-		 *
 		 * @since 4.8.7.1
 		 * @var array
 		 */
@@ -132,9 +121,7 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 		/**
 		 * This constructor is implicity called by all derived classes
 		 * To avoid duplicating code we put this in the constructor.
-		 *
 		 * Attention: shortcode_insert_button() is called from base constructor
-		 *
 		 * @since 4.2.1
 		 * @param AviaBuilder $builder
 		 */
@@ -182,10 +169,8 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -361,7 +346,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -443,7 +427,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 			/**
 			 * Row Styling Toggle
-			 *
 			 * @since 7.2.1
 			 */
 			$c = array(
@@ -500,7 +483,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 			/**
 			 * Row Border Toggle
-			 *
 			 * @since 7.2.1
 			 */
 			$c = array(
@@ -568,7 +550,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 			/**
 			 * Row Margins & Paddings Toggle
-			 *
 			 * @since 7.2.1
 			 */
 			$c = array(
@@ -737,7 +718,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 							'name'		=> __( 'Minimum Column Height','avia_framework' ),
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/columns/#minimum-column-height'
 											],
 							'id'		=> 'min_col_height',
 							'type'		=> 'input',
@@ -906,7 +886,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 							'lockable'		=> true
 						),
 
-					/*
 						array(
 							'name' 	=> __( 'Background Attachment', 'avia_framework' ),
 							'id' 	=> 'background_attach',
@@ -1084,7 +1063,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -1195,7 +1173,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 		 * Sanitize shortcode values before passing them to the modal popup.
 		 * Cleans up any comma-joined values for row_boxshadow fields that were
 		 * concatenated by earlier duplicate inputs in the editor modal.
-		 *
 		 * @since 7.2.1
 		 * @param array $elements
 		 * @param bool $template_changed
@@ -1246,7 +1223,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 		 * Returns the first non-empty part of a row box-shadow value that was saved twice, joined with a comma.
 		 * Commas inside brackets belong to the value, e.g. rgba(0,0,0,0.1).
 		 * A color with an unclosed bracket (e.g. "rgba(0", saved by 8.3) would break the CSS and falls back to the default color.
-		 *
 		 * @since 8.3.1
 		 * @param string $key
 		 * @param string $value
@@ -1306,7 +1282,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -1404,7 +1379,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 				/**
 				 * Change theme default column space from 6px
 				 * You MUST save theme options whenever you change the return value of this filter to clear post-css files
-				 *
 				 * @since 4.8.7.1
 				 * @param string $atts['space']
 				 * @return string|float
@@ -1432,7 +1406,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 			/**
 			 * Allow fallback to ignore responsive margin and padding in case a page/site gets broken
-			 *
 			 * @since 5.1
 			 * @param boolean $disable_responsive_margin_padding
 			 * @param array $atts
@@ -1469,7 +1442,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 			/**
 			 * Removed option, allows to place top of folded container from screen top when top of container unvisible
-			 *
 			 * @since 5.6
 			 * @param int $avf_fold_top_offset
 			 * @param array $atts
@@ -2150,7 +2122,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Returns the modal popups svg divider preview windows in $svg_list
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @param array $svg_list
@@ -2245,7 +2216,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -2470,7 +2440,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Returns the width of the column. As this is the base class for all columns we only need to implement it here.
-		 *
 		 * @since 4.2.1
 		 * @return float
 		 */
@@ -2482,8 +2451,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 		/**
 		 * Calculate the grid values for the given column
 		 * If a column does not exist we assume fullscreen as fallback
-		 * https://github.com/KriesiMedia/wp-themes/issues/3537
-		 *
 		 * @since 4.8.7.1
 		 * @param int $space
 		 * @return array
@@ -2533,7 +2500,6 @@ if( ! class_exists( 'avia_sc_columns', false ) )
 
 		/**
 		 * Get background image for ALB editor canvas only
-		 *
 		 * @param array $args
 		 * @return string
 		 */
