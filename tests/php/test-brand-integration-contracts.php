@@ -57,6 +57,16 @@ $layer_slider_config = kar_sabt_read( 'config-layerslider/LayerSlider/assets/cla
 kar_sabt_assert( strpos( $layer_slider_config, 'self::$forcedBy[ $key ] = $name;' ) !== false, 'LayerSlider theme label is used as forced-settings attribution, not as an option key' );
 
 
+
+$layer_slider = kar_sabt_read( 'config-layerslider/config.php' );
+kar_sabt_assert( strpos( $layer_slider, "LS_Config::forceSettings( 'Kar-Sabt'" ) !== false, 'LayerSlider receives the Kar-Sabt theme identity' );
+
+$font_dir = dirname( __DIR__, 2 ) . '/config-templatebuilder/avia-template-builder/assets/fonts/entypo-fontello-karsabt';
+foreach( array( 'entypo-fontello-karsabt.woff2', 'entypo-fontello-karsabt.woff', 'entypo-fontello-karsabt.ttf', 'entypo-fontello-karsabt.eot' ) as $font_file )
+{
+	kar_sabt_assert( file_exists( $font_dir . '/' . $font_file ), 'Kar-Sabt font asset exists: ' . $font_file );
+}
+
 $events_config = kar_sabt_read( 'config-events-calendar/config.php' );
 kar_sabt_assert( strpos( $events_config, 'function karsabt_events_calendar_theme_classes' ) !== false, 'Events Calendar theme class compatibility helper exists' );
 kar_sabt_assert( strpos( $events_config, "add_filter( 'body_class', 'karsabt_events_calendar_body_class_filter'" ) !== false, 'Events Calendar theme body class filter is registered' );
