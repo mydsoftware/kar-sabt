@@ -1,10 +1,10 @@
 Changelog to plugin "Waypoints" - https://github.com/imakewebthings/waypoints - Support has been stopped in 2016 !!!
 ====================================================================================================================
 
-2022-12-14 - Enfold Version 5.3
+2022-12-14 - Kar-Sabt Version 5.3
 - load non minified version only when in WP_DEBUG mode
 
-2022-10-18 - Enfold Version 5.2
+2022-10-18 - Kar-Sabt Version 5.2
 
 - create own minified version with gulp
 - remove integrated minified version in avia.js to allow loading non minified

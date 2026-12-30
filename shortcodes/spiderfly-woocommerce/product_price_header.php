@@ -2,7 +2,7 @@
 /**
  * Custom coded by Spiderfly Studios https://www.spiderflystudios.com
  * WooCommerce Price Header
- * Displays the price of the product using the Enfold special heading style.
+ * Displays the price of the product using the Kar-Sabt special heading style.
  */
  
 // Don't load directly
@@ -52,10 +52,8 @@ if ( !class_exists( 'avia_wc_price_header' ) )
 			
 			/**
 			 * Popup Elements
-			 *
 			 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 			 * opens a modal window that allows to edit the element properties
-			 *
 			 * @return void
 			 */
 			function popup_elements()
@@ -361,7 +359,6 @@ if ( !class_exists( 'avia_wc_price_header' ) )
 			
 			/**
 			 * Frontend Shortcode Handler
-			 *
 			 * @param array $atts array of attributes
 			 * @param string $content text within enclosing form of shortcode element 
 			 * @param string $shortcodename the shortcode found, when == callback name

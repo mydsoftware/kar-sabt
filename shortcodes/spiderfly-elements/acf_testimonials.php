@@ -66,10 +66,8 @@ if ( !class_exists( 'avia_sc_acf_testimonials' ) )
 		
 		/**
 			 * Popup Elements
-			 *
 			 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 			 * opens a modal window that allows to edit the element properties
-			 *
 			 * @return void
 			 */
 			function popup_elements()
@@ -266,8 +264,6 @@ if ( !class_exists( 'avia_sc_acf_testimonials' ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
-		 *
 		 * @param array $params this array holds the default values for $content and $args.
 		 * @return $params the return array usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -283,7 +279,6 @@ if ( !class_exists( 'avia_sc_acf_testimonials' ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
