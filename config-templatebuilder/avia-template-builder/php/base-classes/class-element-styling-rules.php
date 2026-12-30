@@ -3,8 +3,6 @@ namespace aviaBuilder\base;
 
 /**
  * This base class implements special styling rules for compatibility with all browsers
- *
- *
  * @author		Günter
  * @since 4.8.4
  */
@@ -19,7 +17,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		/**
 		 * Flag to indicate use of fallback CSS for old browsers
 		 * Stored in a static variable to minify filter call to theme option
-		 *
 		 * @since 5.6.3
 		 * @var boolean
 		 */
@@ -27,7 +24,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 
 		/**
-		 *
 		 * @since 4.8.4
 		 * @param \aviaShortcodeTemplate $shortcode
 		 * @param string $element_id
@@ -39,7 +35,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 			if( ! is_bool( aviaElementStylingRules::$fallback_css ) )
 			{
 				/**
-				 *
 				 * @used_by							functions.php / avia_old_browser_support()
 				 * @since 5.6.3
 				 * @param boolean $fallback_css
@@ -60,7 +55,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all transition rules for a combined string
-		 *
 		 * @since 4.8.4
 		 * @param string $rule_string
 		 * @return array
@@ -96,7 +90,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		/**
 		 * Returns all animation-duration rules for a string
 		 * Defaults to s
-		 *
 		 * @since 5.0
 		 * @param string $rule_string
 		 * @return array
@@ -136,7 +129,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all transform rules for a rule string
-		 *
 		 * @since 4.8.4
 		 * @param string $rule_string
 		 * @return array
@@ -173,7 +165,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all animation rules for a combined string
-		 *
 		 * @since 4.8.4
 		 * @param string $rule_string
 		 * @return array
@@ -207,7 +198,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all box-shadow rules for a combined string
-		 *
 		 * @since 4.8.4
 		 * @param string $rule_string
 		 * @return array
@@ -241,7 +231,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all box-shadow rules for a combined string
-		 *
 		 * @since 4.8.4
 		 * @param string $rule_string
 		 * @return array
@@ -275,7 +264,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		/**
 		 * Returns the position rules for an element.
 		 * Base is the array returned by multi input field.
-		 *
 		 * @since 5.0
 		 * @param array $rules
 		 * @param array $where
@@ -316,9 +304,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		 * Currently we do not add support for browser compatibility:
 		 *		-moz-....
 		 *		-webkit-...
-		 *
 		 * Separate with , does not work in FF
-		 *
 		 * @since 4.8.4
 		 * @param string $rule_prefix
 		 * @param string $rule_colors
@@ -391,11 +377,9 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		/**
 		 * Translate option value string for background position to % value and reorder to get compatible with
 		 * minification plugins only translating position strings to % value without checking logic resulting in broken layout
-		 * (e.g. https://wordpress.org/plugins/sg-cachepress/ reported https://kriesi.at/support/topic/color-section-disappeared-after-update/)
-		 *
+		 * (e.g. https://wordpress.org/plugins/sg-cachepress/ reported 
 		 * Currently we only translate rules defined in Avia_Popup_Templates::background_image_position()
 		 * Logic might need to be extended if necessary
-		 *
 		 * @since 4.8.6.1
 		 * @param string $bg_pos_string
 		 * @param string $default
@@ -457,7 +441,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns rules for grayscale
-		 *
 		 * @since 4.8.7
 		 * @param string $grayscale_value
 		 * @return array
@@ -494,7 +477,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns rules for blur
-		 *
 		 * @since 5.1.2
 		 * @param string $blur_value
 		 * @return array
@@ -531,7 +513,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all column count rules for a textblock
-		 *
 		 * @since 4.8.8
 		 * @param string $rule_string
 		 * @return array
@@ -564,7 +545,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 
 		/**
 		 * Returns all column gap rules for a textblock
-		 *
 		 * @since 4.8.8
 		 * @param string $rule_string
 		 * @return array
@@ -598,7 +578,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		/**
 		 * Returns all animation-duration rules for a string
 		 * Defaults to s
-		 *
 		 * @since 5.0
 		 * @param string $rule_string
 		 * @return array
@@ -638,7 +617,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaElementStylingRules', false ) )
 		/**
 		 * Returns all animation-duration rules for a string
 		 * Defaults to s
-		 *
 		 * @since 5.0
 		 * @param string $rule_string
 		 * @return array

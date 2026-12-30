@@ -8,7 +8,6 @@ use \avia_font_manager;
 
 /**
  * This class contains functions to create single elements for the modal popup window
- *
  * @author		Günter
  * @since 4.8.9		copied from config-templatebuilder\avia-template-builder\php\class-html-helper.php to allow extending this class by user and customization
  */
@@ -21,7 +20,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 	{
 		/**
 		 * Count all image elements to assign the right attachment id
-		 *
 		 * @since ???
 		 * @var int
 		 */
@@ -29,7 +27,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * cache for entries that are already fetched
-		 *
 		 * @since ???
 		 * @var array
 		 */
@@ -37,7 +34,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Flag to indicate to show ALB info. Mainly needed to add it post title in select boxes for ALB custom layout and postcontent element
-		 *
 		 * @since 6.0
 		 * @var boolean
 		 */
@@ -45,7 +41,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Empty Element - The heading method renders a text and description only that might allow to describe some following functionallity
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -56,7 +51,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Returns a single </div> tag
-		 *
 		 * @since < 4.0
 		 * @param array $element
 		 * @return string
@@ -69,7 +63,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Starts a tab container
-		 *
 		 * @since < 4.0
 		 * @param array $element
 		 * @return string
@@ -84,7 +77,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Wrapper for better readability
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -96,7 +88,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Defines a single tab
-		 *
 		 * @since < 4.0
 		 * @param array $element
 		 * @return string
@@ -111,7 +102,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Wrapper for better readability
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -123,7 +113,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Starts a Toggle Container Element
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -141,7 +130,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Wrapper for better readability
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -153,7 +141,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Defines a single toggle element
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -178,7 +165,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Wrapper also for better readability
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -195,7 +181,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Switcher Container Element
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @param string $parent_class
@@ -243,7 +228,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Wrapper for better readability
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -255,7 +239,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Open container for an icon switcher
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -270,7 +253,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Wrapper for better readability
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return string
@@ -283,7 +265,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Empty Element - The heading method renders a text and description only that might allow to describe some following functionallity
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -295,7 +276,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Checks if a certain option has a required value and if not shows a message and makes options within unclickable
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -361,7 +341,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		}
 
 		/**
-		 *
 		 * @param array $element
 		 * @return string
 		 */
@@ -375,7 +354,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * Adds an action button.
 		 * JS action scripts must be added to 'modal_on_load'
-		 *
 		 * @since 4.8
 		 * @param array $element
 		 * @return string
@@ -410,7 +388,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The tiny_mce method renders a tiny mce text field, also known as the wordpress visual editor
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -462,7 +439,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The input method renders one or more input type:text elements, based on the definition of the $elements array
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -501,7 +477,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The divider_preview method renders a div that can be filled with an ajax callback to show a rough svg divider preview
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -527,7 +502,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Additional message to add below input field and textarea to inform user
-		 *
 		 * @since 4.7.6.4
 		 * @param array $element
 		 * @return string
@@ -544,7 +518,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			$output  = '';
 
 			$output .= '<div class="avia-critical-char-msg">';
-			$output .=		sprintf( __( 'Warning: Characters %1$s might break ALB backend or frontend. %2$s if you want to use them. You can use valid HTML markup.', 'avia_framework' ), implode( ',', Avia_Builder()->critical_modal_charecters() ), '<a href="https://kriesi.at/documentation/enfold/intro-to-layout-builder/#using-special-characters" target="_blank" rel="noopener noreferrer">' . __( 'Read more', 'avia_framework' ) . '</a>' );
+			$output .=		sprintf( __( 'Warning: Characters %1$s might break ALB backend or frontend. %2$s if you want to use them. You can use valid HTML markup.', 'avia_framework' ), implode( ',', Avia_Builder()->critical_modal_charecters() ), '' . __( 'Read more', 'avia_framework' ) . '' );
 			$output .= '</div>';
 
 			return $output;
@@ -552,7 +526,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Return an input field of type number
-		 *
 		 * @since 4.7.3.1
 		 * @param array $element
 		 * @return string
@@ -595,7 +568,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The input method renders one or more input type:text elements, based on the definition of the $elements array
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				contains the html code generated within the method
 		 */
@@ -660,7 +632,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The hidden method renders a single input type:hidden element
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -673,9 +644,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The checkbox method renders a single input type:checkbox element
-		 *
 		 * @todo: fix: checkboxes at metaboxes currently dont work
-		 *
 		 * @since ????
 		 * @since x.x.x					support for checkbox toggles
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
@@ -743,7 +712,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The textarea method renders a single textarea element
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -786,7 +754,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * The font an icon field shows when its shortcode names none: the field's own default
 		 * font while that font is still installed, otherwise the builder's default font.
-		 *
 		 * @since 8.2
 		 * @param array $element
 		 * @return string
@@ -803,7 +770,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The iconfont method renders a single icon-select element based on a font
-		 *
 		 * @since 7.0					support for svg icon sets
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
@@ -930,7 +896,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			$filter .= '</div>';
 
 			/**
-			 *
 			 * @since 5.6.11
 			 * @param boolean $supress_filter
 			 * @param array $element
@@ -938,7 +903,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			 */
 			$supress_filter = apply_filters( 'avf_icon_font_filter_suppress', false, $element );
 
-			/*
 			 * The filter markup is what the js hook for the deferred icon set hangs off, so a
 			 * picker rendered without it must keep rendering its icons eagerly - otherwise it
 			 * would come up empty.
@@ -955,15 +919,12 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			$output .= "<div class='avia_icon_select_container avia-attach-element-container {$element['class']}' {$data}>";
 
-			/*
 			 * Icon markup is collected here rather than appended straight to $output.
-			 *
 			 * An SVG iconset renders one complete inline <svg> per icon, so a picker holding a
 			 * few hundred icons is several hundred kB of live DOM injected the moment a modal
 			 * opens - more than half the html of some modals - even when the picker sits in a
 			 * toggle the user never opens. Collected first, it can be handed over as an inert
 			 * template and turned into DOM only when the picker is actually shown.
-			 *
 			 * Character iconfonts stay eager: one character per icon is not worth deferring.
 			 */
 			$icons_html = '';
@@ -994,7 +955,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 				{
 					$firstKey = 'dummy';
 
-					/*
 					 * array_key_first() arrived in PHP 7.3. Current WordPress asks for more than that, but
 					 * the theme is run on older installations that do not - so the call stays guarded and
 					 * the sort falls back to by-key when it is missing.
@@ -1081,7 +1041,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			if( $defer_icons && $has_icon_filter )
 			{
-				/*
 				 * Inert until JS moves it into the container - the browser does not build or
 				 * style any of it while it sits in a script block. Only "</script" has to be
 				 * neutralised; the icon markup itself cannot close the block.
@@ -1119,7 +1078,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The colorpicker method renders a colorpicker element that allows you to select a color of your choice
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -1174,12 +1132,10 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * The datepicker method renders a datepicker element that allows you to select a date of your choice.
 		 * See http://api.jqueryui.com/datepicker/ for possible parameters and values. If you want to extend parmeters also adjust list in
-		 * enfold\config-templatebuilder\avia-template-builder\assets\js\avia-modal.js function $.AviaModal.register_callback.modal_load_datepicker.
-		 *
+		 * Kar-Sabt\config-templatebuilder\avia-template-builder\assets\js\avia-modal.js function $.AviaModal.register_callback.modal_load_datepicker.
 		 * Add parameters to modify to array 'dp_params' when defining the datepicker in popup editor.
 		 * Values are rendered 1:1 with js. Arrays must be defined as array.
 		 * Default parameters do not need to be set.
-		 *
 		 * @since < 4.0
 		 * @modified 4.5.6.1  by Günter
 		 * @param array $element			the array holds data like type, value, id, class, description which are necessary to render the whole option-section
@@ -1250,14 +1206,11 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The linkpicker method renders a linkpicker element that allows you to select a link to a post type or taxonomy type of your choice
-		 *
 		 * Supported:
 		 *			'' | 'manually' | 'single' | 'taxonomy' | 'lightbox'
-		 *
 		 * @since < 4.0
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string $output		the string returned contains the html code generated within the method
-		 *
 		 * @todo: currently only one linkpicker per modal window possible
 		 */
 		static public function linkpicker( array $element )
@@ -1299,7 +1252,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			$output .= $locked_data;
 
-			//fallback for previous default input link elements: convert a https://kriesi.at value to a manually entry
+			//fallback for previous default input link elements: convert a https://MYD Software.at value to a manually entry
 			if( strpos( $element['std'], 'http://' ) === 0 || strpos( $element['std'], 'https://' ) === 0 )
 			{
 				$element['std'] = 'manually,' . $element['std'];
@@ -1307,7 +1260,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			/**
 			 * necessary for installations with thousands of posts
-			 *
 			 * @since 4.8.6.3
 			 * @param string $limit
 			 * @return string
@@ -1324,13 +1276,11 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			/**
 			 * What was chosen stays chosen, even once its post type stopped being offered here.
-			 *
 			 * This list holds the post types available now, and the dropdown falls back to the first of
 			 * them when the stored one is not among them - silently, so opening an element to look at it
 			 * would repoint it at an unrelated entry and saving would keep that. A post type is therefore
 			 * put back for as long as something still points at it, and drops out again by itself once
 			 * the entry is changed to something else.
-			 *
 			 * @since 8.0
 			 */
 			$stored_type = isset( $new_std[0] ) ? trim( $new_std[0] ) : '';
@@ -1355,7 +1305,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 				//	named the same way the list itself names a post type that gave no label of its own
 				$pt[ '' != $stored_label ? $stored_label : ucfirst( $stored_type ) ] = $stored_type;
 
-				/*
 				 * Merged rather than appended to: an element may name a single post type as a plain
 				 * string here - see the product elements - and appending to a string is a fatal error.
 				 */
@@ -1485,7 +1434,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The gallery method renders an image upload button that allows the user to select an image from the media uploader and insert it
-		 *
 		 * @since 5.5
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
@@ -1513,9 +1461,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The image method renders an image upload button that allows the user to select an image from the media uploader and insert it.
-		 *
 		 * Locking:
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -1699,7 +1645,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 				/**
 				 * added 5.6 - broken mobile_image in video element because multiple attachment, attachment_size
-				 * https://github.com/KriesiMedia/wp-themes/issues/4104
 				 */
 				if( $fetch == 'url' && empty( $element['secondary_img'] ) && $element['type'] != 'video' )
 				{
@@ -1726,7 +1671,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The gallery method renders an image upload button that allows the user to select an image from the media uploader and insert it
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -1753,7 +1697,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The File Download method renders a file upload button that allows the user to select a file from the media uploader and insert it
-		 *
 		 * @since 5.7
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
@@ -1766,7 +1709,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 				/**
 				 * Filter supported file types to show in media gallery popup
-				 *
 				 * @since 5.7
 				 * @param array $supported
 				 * @param array $element
@@ -1793,7 +1735,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The video method renders a video upload button that allows the user to select an video from the media uploader and insert it
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -1820,7 +1761,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * The audio method renders an audio upload button that allows the user to select one or more audio files from the media uploader
 		 * and insert it
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -1866,7 +1806,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The multi_image method allows us to insert many images into a modal template at once
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -1917,7 +1856,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Return an indented dropdown list for hierarchical post types
-		 *
 		 * @since 4.2.7
 		 * @added_by Günter
 		 * @param array $element
@@ -1952,7 +1890,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			/**
 			 * wp_dropdown_pages() does not support multiple selection by default.
 			 * Would need to overwrite Walker_PageDropdown to add this feature.
-			 *
 			 * Can be done in future if necessary.
 			 */
 			if( isset( $element['multiple'] ) )
@@ -1969,7 +1906,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			/**
 			 * If too many entries limit output and only show non hierarchical
-			 *
 			 * @since 4.2.7
 			 */
 			$limit = apply_filters( 'avf_dropdown_post_number', 4000, $post_type, $element, 'alb_select_hierarchical' );
@@ -1991,7 +1927,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			/**
 			 * @used_by				config-wpml\config.php	avia_wpml_alb_options_select_hierarchical_post_type_id()					10
-			 *
 			 * @since 4.5.7.2
 			 * @param int $selected
 			 * @param string $post_type
@@ -2056,7 +1991,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		 * Add post status in case of non public
 		 * WP hooks into this filter with _wp_privacy_settings_filter_draft_page_titles since 4.9.8 with WP_Post as $page
 		 * and adds (Draft)
-		 *
 		 * @since 4.2.7
 		 * @added_by Günter
 		 * @param string $title
@@ -2085,7 +2019,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Return an indented dropdown list of terms for hierarchical $taxonomy
-		 *
 		 * @since 4.2.7
 		 * @added_by Günter
 		 * @param array $element
@@ -2118,7 +2051,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			/**
 			 * wp_dropdown_pages() does not support multiple selection by default.
 			 * Would need to overwrite Walker_CategoryDropdown to add this feature.
-			 *
 			 * Can be done in future if necessary.
 			 */
 			if( isset( $element['multiple'] ) )
@@ -2138,7 +2070,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 			/**
 			 * @used_by				config-wpml\config.php	avia_wpml_alb_options_select_hierarchical_post_type_id()					10
-			 *
 			 * @since 4.5.7.2
 			 * @param int $selected
 			 * @param string $post_type
@@ -2200,12 +2131,9 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		 *		- custom values
 		 *		- all wordpress pages
 		 *		- all wordpress categories
-		 *
 		 * For custom value subtype array  ( display content = $key )  you can add a corresponding tooltip array ( $key => content ).
-		 *
 		 * @since 4.8		added tooltips array for options
 		 * @since 6.0		added 'grouped_posts' to $element['subtype']
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				html code generated within the method
 		 */
@@ -2354,7 +2282,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 					/**
 					 * Allow to filter the page titles
-					 *
 					 * @since 4.2.7
 					 */
 					add_filter( 'list_pages', __CLASS__ . '::handler_wp_list_pages', 99, 2 );
@@ -2538,7 +2465,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Returns the options part of a select box
-		 *
 		 * @since < 4.0
 		 * @param array $element
 		 * @param array $entries
@@ -2637,7 +2563,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * Based on wp_timezone_override_offset() and get_timezone_info()
 		 * Returns the timezone offset from UTC. Defaults to UTC if not available
-		 *
 		 * @since 4.5.6
 		 * @param string $timezone_string
 		 * @return float						UTC offset in hours
@@ -2669,7 +2594,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * Returns a valid timezone_string for the select box.
 		 * Checks for WP default setting if empty.
-		 *
 		 * @since 4.5.6
 		 * @param string $timezone_string
 		 * @return string
@@ -2699,7 +2623,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Returns a timezone select box and preselects the default WP timezone
-		 *
 		 * @since 4.5.6
 		 * @param array $element
 		 * @return string
@@ -2739,7 +2662,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The gmap_adress method renders an address input field that allows to fetch long/lat coordinates via google api
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -2789,7 +2711,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * The radio method renders one or more input type:radio elements, based on the definition of the $elements array
-		 *
 		 * @param array $element		the array holds data like type, value, id, class, description which are necessary to render the whole option-section
 		 * @return string				the string returned contains the html code generated within the method
 		 */
@@ -2860,7 +2781,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		}
 
 		/**
-		 *
 		 * @param array $element
 		 * @return string
 		 */
@@ -2927,7 +2847,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		}
 
 		/**
-		 *
 		 * @param array $element
 		 * @param type $parent
 		 * @return string
@@ -3006,7 +2925,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		}
 
 		/**
-		 *
 		 * @param int $row
 		 * @param int $columns
 		 * @param array $params
@@ -3113,7 +3031,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $img
 		 * @return string
 		 */
@@ -3170,7 +3087,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Output a preview of a lottie animation or a simple image
-		 *
 		 * @since 5.5
 		 * @param string $url
 		 * @return string
@@ -3227,7 +3143,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Column count options with a translatable, plural aware label ("2 columns", "5 columns").
-		 *
 		 * @since 8.3.1
 		 * @param int $from
 		 * @param int $to
@@ -3245,7 +3160,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		}
 
 		/**
-		 *
 		 * @since ???
 		 * @return array
 		 */
@@ -3277,7 +3191,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 
 		/**
 		 * Returns an option array of all registered post types
-		 *
 		 * @param array $args
 		 * @return array
 		 */
@@ -3305,7 +3218,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			}
 
 			/**
-			 *
 			 * @since ???
 			 * @param array $post_type_option
 			 * @param array $args
@@ -3319,7 +3231,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 		/**
 		 * Allows to add fixed description text to popup boxes.
 		 * Avoids to write text that is the same for all elements in each definition
-		 *
 		 * @since x.x.x
 		 * @param array $element
 		 * @return array
@@ -3345,6 +3256,5 @@ if( ! class_exists( __NAMESPACE__ . '\aviaModalElements', false ) )
 			return $element;
 		}
 	}
-//
 	add_filter( 'avf_alb_modal_element_descriptions', [ 'AviaHtmlHelper', 'add_description_info_text' ], 10, 1 );
 }

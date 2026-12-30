@@ -3,7 +3,6 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 /**
  * Contains translateable js strings for backend
- *
  * Will be encoded as global variable - '_js' is replaced with '_L10n'
  */
 
@@ -43,8 +42,7 @@ $strings['avia_modal_js']  = array(
 				'alb_same_element'	=> __( 'You cannot use the element you are editing as its own template. Your selection has been reset.', 'avia_framework' ),
 				/**
 				 * Limitation to alb option values: Some character break the ALB in backend and frontend.
-				 * We offer plugin https://github.com/KriesiMedia/enfold-library/tree/master/integration%20plugins/Enfold/Special%20Character%20Translation as a workaround
-				 *
+				 * We offer plugin  as a workaround
 				 * A comma separated list of characters you want to check from being entered in input="text" and textarea in modal popup
 				 */
 				'alb_critical_modal_charecters'	=> implode( ',', Avia_Builder()->critical_modal_charecters() ),
