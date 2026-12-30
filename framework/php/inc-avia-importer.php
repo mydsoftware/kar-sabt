@@ -3,17 +3,12 @@ if( ! defined( 'AVIA_FW' ) )	{	exit( 'No direct script access allowed' );	}
 
 /**
  * Handles importing a demo
- *
  * By default errors importing a demo due to not activated plugins are ignored.
- *
  * Creating demos it is usefull to check for import errors - In wp-config.php or functions.php:
- *
  * Enable logging to default error log, behaviour is same as default, reroute to theme options page when finished:
  *		- define( 'WP_DEBUG', true );
- *
  * To enable additional displaying of error message to user - no reroute to theme options page when error occur:
  *		-  define( 'AVIA_REPORT_DEMO_IMPORT_ERRORS', true );
- *
  */
 
 if ( ! defined( 'WP_LOAD_IMPORTERS' ) )
@@ -46,11 +41,9 @@ global $avia_config;
 
 /**
  * We have to handle:
- *
  *	- a default demo shipped with theme (default)
  *	- Demos shipped with theme
  *	- Downloaded demos from an external server
- *
  * @since 4.8.2
  */
 $default_path = get_template_directory() . '/includes/admin/demo_files/default';
@@ -148,7 +141,7 @@ else
 		if( ! isset( $custom_export ) )
 		{
 			/**
-			 * @used_by		enfold\config-woocommerce\admin-import.php					10
+			 * @used_by		Kar-Sabt\config-woocommerce\admin-import.php					10
 			 * @used_by		aviaCustomLayout::handler_avia_import_hook					10
 			 * @used_by		aviaElementTemplates::handler_avia_import_hook				10
 			 */
@@ -168,7 +161,6 @@ else
 			 * the allow-listed demo server ). A multisite subsite admin lacks 'unfiltered_html', which
 			 * would silently strip demo markup ( code blocks, custom embeds ) and report a clean import.
 			 * Bypass kses for the first party demo import only, then restore the previous state.
-			 *
 			 * @since 8.1
 			 */
 			$restore_kses = ! current_user_can( 'unfiltered_html' );
@@ -202,7 +194,6 @@ else
 			/**
 			 * Replace the term and post ids of the demo by the ids on this site.
 			 * Must run before 'ava_after_import_demo_settings' regenerates the assets.
-			 *
 			 * @since 8.0
 			 */
 			$wp_import->remap_imported_ids();
@@ -284,7 +275,7 @@ else
 			}
 
 			/**
-			 * @used_by		enfold\config-woocommerce\config.php			10
+			 * @used_by		Kar-Sabt\config-woocommerce\config.php			10
 			 */
 			do_action( 'avia_after_import_hook' ); // todo: rename. make sure to update hook name of our woocommerce import script
 		}
@@ -298,7 +289,6 @@ else
 
 		/**
 		 * generic hook. example use: after demo setting import we want to regen cached stylesheet
-		 *
 		 * @used_by			class aviaElementManager				10
 		 * @used_by			functions-karsabt.php					30
 		 * @used_by			includes\helper-assets.php				100

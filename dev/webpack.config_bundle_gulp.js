@@ -1,24 +1,17 @@
 /**
  * To bundle gulpfile.js and use it without node_modules
  * =====================================================
- *
  * ATTENTION: Whenever you make changes to any of the gulpfile*.*
  * =========  you must follow the steps below to rebuild the bundled file
- *
  * - Rename package_bundle_gulp.json to package.json
- *
  * > npm install
  * > npm run bundle
- *
  * On Windows Systems:
  * ===================
- *
  * To minify all:
- * > set ENFOLD_MINIFY_TASK=minall&&node minifyEnfold.js
- *
+ * > set KARSABT_MINIFY_TASK=minall&&node minifyKarSabt.js
  * To delete all:
- * > set ENFOLD_MINIFY_TASK=delall&&node minifyEnfold.js
- *
+ * > set KARSABT_MINIFY_TASK=delall&&node minifyKarSabt.js
  * @since 5.2
  */
 const path = require('path');
@@ -27,7 +20,7 @@ const nodeExternals = require('webpack-node-externals');
 module.exports = {
     entry: path.resolve(__dirname, 'gulpfile.js'),
     output: {
-        filename: 'minifyEnfold.js',
+        filename: 'minifyKarSabt.js',
         path: path.resolve(__dirname, '../dev')
     },
     target: 'node',

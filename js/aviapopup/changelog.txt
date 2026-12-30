@@ -1,13 +1,13 @@
-2024-11-20 - Enfold Version 6.0.7
+2024-11-20 - Kar-Sabt Version 6.0.7
 
 added allow="autoplay; encrypted-media" to lightbox iframe generation for youtube autoplay
 
-2022-12-14 - Enfold Version 5.3
+2022-12-14 - Kar-Sabt Version 5.3
 
 - load non minified version only when in WP_DEBUG mode
 
 
-2022-10-18 - Enfold Version 5.2
+2022-10-18 - Kar-Sabt Version 5.2
 
 - create own minified version with gulp
 

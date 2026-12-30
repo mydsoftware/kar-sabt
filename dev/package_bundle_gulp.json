@@ -1,5 +1,5 @@
 {
-  "name": "Enfold",
+  "name": "Kar-Sabt",
   "version": "1.0.0",
   "description": "",
   "private": true,
@@ -10,7 +10,7 @@
     "gbuild": "gulp build"
   },
   "keywords": [],
-  "author": "kriesi.at",
+  "author": "MYD Software.at",
   "license": "ISC",
   "devDependencies": {
     "@babel/core": "^7.19.1",

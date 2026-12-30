@@ -1,7 +1,6 @@
 <?php
 /**
  * This file first checks if the framework is used as a theme or plugin framework and sets values accordingly
- *
  * @author		MYD Software
  * @copyright	Copyright (c) MYD Software
  * @since		Version 1.0
@@ -12,7 +11,6 @@ if( ! defined( 'ABSPATH' ) )  {  exit( 'No direct script access allowed' );  }
 
 /**
  * check if file is a plugin or theme based on its location, then set constant and globals for further use within the framework
- *
  * @todo create plugin version of framework and prevent interfering with theme version
  */
 
@@ -48,8 +46,8 @@ if( function_exists( 'wp_get_theme' ) )
 	if ( ! function_exists( 'karsabt_migrate_legacy_option_values' ) ) {
 		function karsabt_migrate_legacy_option_values( $value ) {
 			$aliases = array(
-				'Enfold Classic' => 'Kar-Sabt Classic',
-				'Enfold 2017'    => 'Kar-Sabt Modern',
+				'Kar-Sabt Classic' => 'Kar-Sabt Classic',
+				'Kar-Sabt 2017'    => 'Kar-Sabt Modern',
 			);
 
 			if ( is_array( $value ) ) {
@@ -238,7 +236,6 @@ require( AVIA_PHP . 'class-turnstile.php' );
 
 /**
  * This file holds the class that manages framework specific widgets
- *
  * @since 4.9 - prior logic with all widgets in one file was removed
  */
 require( AVIA_PHP . 'widgets/class-widget-loader.php' );
@@ -272,7 +269,6 @@ if( ! function_exists( 'avia_fw_load_backend_files' ) )
 	 * Load php scripts only needed in backend for the framework
 	 * As REST API also might need backend functions e.g. in Widget Block Editor we
 	 * use this function because REST API is initialised later
-	 *
 	 * @since 4.8.9
 	 */
 	function avia_fw_load_backend_files()
@@ -334,7 +330,6 @@ if( ! function_exists( 'avia_fw_load_backend_files' ) )
 
 		/**
 		 * Repairs element settings whose quotes arrived encoded as &apos; while content is imported
-		 *
 		 * @since 8.2
 		 */
 		require_once( AVIA_PHP . 'wordpress-importer/quote-repair/init.php' );
@@ -354,21 +349,18 @@ else
 {
 	/**
 	 * Force loading of backend scripts
-	 *
 	 * @since 4.8.9
 	 */
 	add_action( 'rest_api_init', 'avia_fw_load_backend_files', 500 );
 
 	/**
 	 * Automatic theme updates run in a cron request, WP-CLI updates from the command line - both need the updater
-	 *
 	 * @since 8.3.1
 	 */
 }
 
 /**
  * wp import runs outside the backend and needs the same repair of imported content
- *
  * @since 8.2
  */
 if( defined( 'WP_CLI' ) && WP_CLI )
