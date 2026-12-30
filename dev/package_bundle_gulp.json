@@ -1,22 +1,22 @@
 {
-  "name": "Kar-Sabt",
+  "name": "kar-sabt-build-bundle",
   "version": "1.0.0",
-  "description": "",
+  "description": "Bundled build tooling for the Kar-Sabt WordPress theme",
   "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "build": "webpack --config webpack.config_js.js",
     "bundle": "webpack --config webpack.config_bundle_gulp.js",
-    "gbuild": "gulp build"
+    "gbuild": "gulp minifyKarSabt"
   },
   "keywords": [],
-  "author": "MYD Software.at",
+  "author": "MYD Software",
   "license": "ISC",
   "devDependencies": {
     "@babel/core": "^7.19.1",
     "@babel/preset-env": "^7.19.1",
     "babel-loader": "^8.2.5",
-    "gulp": "^4.0.2",
+    "gulp": "5.0.1",
     "gulp-clean": "^0.4.0",
     "gulp-clean-css": "^4.3.0",
     "gulp-terser": "^2.1.0",
