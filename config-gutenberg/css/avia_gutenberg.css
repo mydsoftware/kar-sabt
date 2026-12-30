@@ -150,7 +150,7 @@ body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand .av
 	padding-top: 10px;
 }
 
-/*  https://kriesi.at/support/topic/enfold-5-6-8-block-editor-cannot-open-sidebar-settings-with-avia-active/  */
+/* Compatibility note: Gutenberg editor sidebar layout adjustment. */
 @media only screen and (min-width: 782px){
 
 	body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand.is-fullscreen-mode .is-sidebar-opened .avia-expanded .avia-fixed-controls {
@@ -201,7 +201,7 @@ body.block-editor-page.avia-edit-permalink .edit-post-header .edit-post-header-t
 }
 
 
-/* improve visual appearance in backend. added 4.5.1 by kriesi */
+/* Improve visual appearance in the administration area. */
 body.block-editor-page.avia-advanced-editor-enabled #poststuff #avia_builder .hndle {
 	box-sizing: content-box;
 }
