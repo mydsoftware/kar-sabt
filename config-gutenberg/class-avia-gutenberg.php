@@ -2,7 +2,6 @@
 /**
  * Class that integrates ALB in WP Block editor (since version 5.0), Gutenberg plugin and Classic Editor.
  * It also activates support for theme block editor.
- *
  * @since 4.4.2
  * @since 4.5.1 integrate WP Block editor
  * @added_by Günter
@@ -49,14 +48,12 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.4.2
 		 * @var Avia_Gutenberg
 		 */
 		static private $_instance = null;
 
 		/**
-		 *
 		 * @since 4.5.1
 		 * @var string			'classic' | 'gutenberg'
 		 */
@@ -65,7 +62,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Stores the link target for page/post/...
 		 * Target can be:		'classic-editor' | 'gutenberg'
-		 *
 		 * @since 4.4.2
 		 * @var array			keys:	'page'|'post'
 		 */
@@ -73,7 +69,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Flag if classic editor plugin has been activated - needed to add additional links to open classic editor instead of gutenberg
-		 *
 		 * @since 4.5.1
 		 * @var boolean
 		 */
@@ -81,7 +76,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Flag if Gutenberg plugin has been activated - needed to add additional info to links to open gutenberg editor instead of classic editor
-		 *
 		 * @since 4.5.1
 		 * @var boolean
 		 */
@@ -89,7 +83,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Flag if we have the WP Block Editor ( = Gutenberg Editor ) integrated in WP (since 5.0)
-		 *
 		 * @since 4.5.1
 		 * @var boolean
 		 */
@@ -97,7 +90,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Flag if WP has classic editor integrated (WP 5.0) - might be removed in future versions
-		 *
 		 * @since 4.5.2
 		 * @var boolean
 		 */
@@ -107,7 +99,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		 * Flag if WP classic editor (WP 5.0) can replace the block editor
 		 * Based on theme option enable_wp_classic_editor
 		 * Defaults to disable.
-		 *
 		 * @since 4.5.2
 		 * @var string			'enable' | 'disable'
 		 */
@@ -116,7 +107,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Array of post types that MUST open in classic editor
 		 * Based on theme option disable_block_editor_post_type
-		 *
 		 * @since 4.5.2
 		 * @var array
 		 */
@@ -125,7 +115,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Based on the plugins classic editor Writing Settings option  classic-editor-replace
 		 * Defaults to block.
-		 *
 		 * @since 4.5.1
 		 * @var string			'classic' | 'block'
 		 */
@@ -135,7 +124,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Based on the plugins classic editor Writing Settings option  classic-editor-allow-users
 		 * Defaults to allow.
-		 *
 		 * @since 4.5.2
 		 * @var string			'allow' | 'disallow'
 		 */
@@ -144,7 +132,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Flag to supress custom filters for block editor checks
 		 * (needed if we need to get access to post types that are in $force_classic_post_types
-		 *
 		 * @since 4.5.1
 		 * @var boolean
 		 */
@@ -153,7 +140,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.4.2
 		 * @return Avia_Gutenberg
 		 */
@@ -169,7 +155,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Initializes plugin variables and sets up WordPress hooks/actions.
-		 *
 		 * @since 4.4.2
 		 */
 		protected function __construct()
@@ -241,7 +226,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			/**
 			 * Check if block editor is disabled via theme options - could change in future versions when WP removes the classic editor from core
 			 * We need not hook into "use_block_editor_for_post_type", because this breaks output of tinyMCE in block editor
-			 *
 			 * @since 4.5.2
 			 */
 			if( $this->wp_enable_classic_editor || $this->classic_editor_plugin_active )
@@ -265,7 +249,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 
 		/**
-		 *
 		 * @since 4.5.1
 		 */
 		public function handler_wp_register_scripts()
@@ -310,15 +293,12 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			/**
 			 * WP block editor uses v3 with iframe by default (Layerslider uses v2 -> this forces WP to load old API)
 			 * Currently we cannot support this because layout breaks due DOM structure.
-			 *
 			 *   - We are not able to stick ALB buttons in fullscreen mode
 			 *   - When switching to Default Block editor drag button also jumps around when dragging
-			 *
 			 * @since 6.0.7
 			 */			
 			if( ! Avia_Config_LayerSlider()->is_active() )
 			{
-				/*
 				 * The optional custom text block assets are not shipped in every
 				 * distribution. Do not register missing files or enqueue broken URLs.
 				 * Keep the legacy block name/handles unchanged for content compatibility.
@@ -345,7 +325,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * URL relative path is broken for localhost on Edge browser (might also happen on other browsers) - we replace it with full path
-		 *
 		 * @since 4.5.1
 		 */
 		protected function fix_wp50_broken_url()
@@ -380,7 +359,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Add extra classes
-		 *
 		 * @since 4.7.6.4
 		 * @param string $classes
 		 * @return string
@@ -389,7 +367,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		{
 			/**
 			 * Disable fixed tab container on fullscreen mode - beta
-			 *
 			 * @since 5.1
 			 */
 			$expand = current_theme_supports( 'avia_block_editor_disable_fixed_tab' ) ? '' : ' avia-block-editor-expand';
@@ -399,7 +376,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Returns theme option setting
-		 *
 		 * @since 4.6.4
 		 * @return string		'classic' | 'block'
 		 */
@@ -410,7 +386,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Returns theme option setting
-		 *
 		 * @since 4.6.4
 		 * @return string				'theme_styles' | 'default'
 		 */
@@ -422,7 +397,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Returns which editor is requested on the current edit page
 		 * (does not return a valid value on update page)
-		 *
 		 * @since 4.5.1
 		 * @return string			'classic' | 'gutenberg'
 		 */
@@ -439,7 +413,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Get the initialise values for $this->force_classic_post_types
-		 *
 		 * @since 4.5.2
 		 * @return array
 		 */
@@ -499,7 +472,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Returns the filtered array $force_classic_post_types containing all post types that
 		 * only use the classic editor
-		 *
 		 * @since 4.5.2
 		 * @return array
 		 */
@@ -513,7 +485,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			/**
 			 * To allow post types to edit with block editor remove them from the array and you will get additional links
 			 * to choose between classic and block editor for each single entry.
-			 *
 			 * @since 4.5.2
 			 * @return array
 			 */
@@ -522,7 +493,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Checks, if we need to add extra classic editor links
-		 *
 		 * @since 4.5.1
 		 * @return boolean
 		 */
@@ -556,7 +526,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Allows to filter post types that cannot be edited with "classic editor"
-		 *
 		 * @since 4.5.1
 		 * @param WP_Post $post
 		 * @return boolean
@@ -570,7 +539,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Checks if user selected post types that cannot be edited with block editor
-		 *
 		 * @since 4.5.2
 		 * @param string $post_type
 		 * @return boolean
@@ -593,7 +561,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Wrapper function for backwards comp with Gutenberg plugin
 		 * Allows to filter post types that can be edited with "block editor"
-		 *
 		 * @since 4.5.1
 		 * @param WP_Post|string					WP_Post object or post_type
 		 * @param boolean $no_custom_filters		if true we skip filters in this class
@@ -643,7 +610,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Allows to overwrite the standard WP block filter "use_block_editor_for_post_type"
-			 *
 			 * @since 4.5.1
 			 */
 			return apply_filters( 'avf_can_use_block_editor', $use_block, $post );
@@ -652,7 +618,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Filter ALB post types that support block editor for select box of option page
-		 *
 		 * @since 4.5.2
 		 * @param boolean $skip
 		 * @param WP_Post_Type $obj_post_type
@@ -688,7 +653,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Additional info for options page select box
-		 *
 		 * @since 4.5.2
 		 * @param array $status
 		 * @param WP_Post_Type $obj_post_type
@@ -724,7 +688,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Add info about ALB to post title
-		 *
 		 * @since 4.5.1
 		 * @since 5.3						removed array from $post_states
 		 * @param array $post_states
@@ -735,7 +698,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		{
 			/**
 			 * Fix for plugins using filter display_post_states incorrectly
-			 *
 			 * @since 4.7.4.1			WP_Post check
 			 * @since 5.3				array check
 			 */
@@ -796,9 +758,7 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Registers an additional link in the post/page screens to edit any post/page in
 		 * the Classic editor.
-		 *
 		 * Modified function gutenberg_add_edit_link( $actions, $post )
-		 *
 		 * @since 4.4.2
 		 * @param array $actions
 		 * @param WP_Post $post
@@ -863,7 +823,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Filter the actions
-			 *
 			 * @since 4.4.2
 			 */
 			$classic_action = apply_filters( 'avf_gutenberg_edit_post_action', $classic_action, $actions, $post, 'classic' );
@@ -890,7 +849,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Change edit post link to selected target
-		 *
 		 * @since 4.4.2
 		 * @param string $link
 		 * @param int $id
@@ -940,7 +898,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Adjust admin bar for classic editor. We hook after theme handler.
-		 *
 		 * @since 4.4.2
 		 * @param WP_Admin_Bar $wp_admin_bar		(passed by reference)
 		 * @return WP_Admin_Bar
@@ -954,7 +911,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Skip info adjustment for "Edit"
-			 *
 			 * @since 4.5.4
 			 * @return string			'show' | anything else to skip
 			 */
@@ -1057,7 +1013,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 					/**
 					 * Allow to change WP default behaviour to stay on same tab (also ADA complience).
-					 *
 					 * @used_by				currently unused
 					 * @since 4.5.4
 					 * @return string			anything different from '' sets value for target (e.g. "_blank")
@@ -1150,7 +1105,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Add classic editor to main menus
 		 * Based on the code from WP plugin classic-editor function classic_editor_add_submenus
-		 *
 		 * @since 4.4.2
 		 */
 		public function handler_wp_admin_menu()
@@ -1203,7 +1157,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Checks for new post or edit post page and if post supports block editor
-		 *
 		 * @since 4.5.1
 		 * @return boolean
 		 */
@@ -1231,7 +1184,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.5.1
 		 * @param array $boxes
 		 * @return array
@@ -1261,7 +1213,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 
 		/**
-		 *
 		 * @since 4.5.1
 		 * @param array $elements
 		 * @return array
@@ -1292,7 +1243,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Function called by the metabox class that creates the interface in your wordpress backend -
 		 * Output the ALB action panel in the sidebar. Only called on gutenberg pages.
-		 *
 		 * @since 4.5.1
 		 * @param array $element
 		 * @return string
@@ -1310,7 +1260,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Add the classic Advanced Layout Builder button
-			 *
 			 * @used_by			AviaBuilder							100000
 			 * @since 4.5.1
 			 */
@@ -1328,7 +1277,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * We move default editor (TinyMCE) outside metabox to avoid conflicts if metaboxes are moved around
-		 *
 		 * @since 4.5.1
 		 * @return boolean
 		 */
@@ -1412,7 +1360,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Add the classic editor to metabox to allow ALB js to work without any changes
-		 *
 		 * @since 4.5.1
 		 * @param string $output
 		 * @param array $element
@@ -1455,9 +1402,7 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Fires before the permalink field in the edit form.
-			 *
 			 * @used_by				currently unused
-			 *
 			 * @since 4.5.1
 			 * @param string $output
 			 * @param WP_Post $post Post object.
@@ -1504,7 +1449,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Add the classic Advanced Layout Builder button
-			 *
 			 * @used_by			AviaBuilder							100000
 			 * @since 4.5.1
 			 */
@@ -1516,7 +1460,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Close the div postdivrich_wrap
-			 *
 			 * @used_by			AviaBuilder							1
 			 * @since 4.5.1
 			 */
@@ -1533,7 +1476,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Should be sync in frontend already - just for a fallback
-		 *
 		 * @since 4.5.1
 		 * @param array $data
 		 * @param array $postarr
@@ -1567,7 +1509,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 		/**
 		 * Autosave of ALB metabox content. Element manager data are updated to reflect a valid state of the post.
 		 * Postcontent is not modified to avoid a message by block editor.
-		 *
 		 * @since 4.5.1
 		 */
 		public function handler_ajax_avia_gutenberg_autosave_metaboxes()
@@ -1671,8 +1612,7 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			}
 
 			/**
-			 * @used_by			enfold\includes\admin\register-portfolio.php				10
-			 *
+			 * @used_by			Kar-Sabt\includes\admin\register-portfolio.php				10
 			 * @since 4.2.1
 			 */
 			$meta_keys = apply_filters( 'avf_alb_meta_field_names', array(), $post_id, 'save' );
@@ -1696,7 +1636,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			}
 
 			/**
-			 *
 			 * @used_by				currently unused
 			 * @since 4.5.1
 			 */
@@ -1709,7 +1648,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 		/**
 		 * Checks for theme option - disable block editor for post types
-		 *
 		 * @since 4.5.2
 		 * @param boolean $use_block_editor
 		 * @param WP_Post|string $post
@@ -1745,14 +1683,12 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Allows to overwrite the standard WP block filter "use_block_editor_for_post"
-			 *
 			 * @since 4.5.2
 			 */
 			return apply_filters( 'avf_use_block_editor_for_post', $new_use_block_editor, $use_block_editor, $post );
 		}
 
 		/**
-		 *
 		 * @since 4.5.2
 		 * @param boolean $use_block_editor
 		 * @param string $post_type
@@ -1774,7 +1710,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 			/**
 			 * Allows to overwrite the standard WP block filter "use_block_editor_for_post_type"
-			 *
 			 * @since 4.5.2
 			 */
 			return apply_filters( 'avf_can_use_block_editor_for_post_type', $new_use_block_editor, $use_block_editor, $post_type );
@@ -1785,7 +1720,6 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 
 	/**
 	 * Returns the main instance of Avia_Gutenberg to prevent the need to use globals
-	 *
 	 * @since 4.4.2
 	 * @return AviaBuilder
 	 */

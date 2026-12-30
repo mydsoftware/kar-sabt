@@ -2,7 +2,6 @@
 /**
  * Class that integrates LayerSlider plugin.
  * Supports an option to deactivate the plugin and removes the plugin code automatically on updates
- *
  * @since 4.2.1
  * @added_by Günter
  */
@@ -24,7 +23,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 	{
 		/**
 		 * Holds the instance of this class ( or of a derived class )
-		 *
 		 * @since 4.2.1
 		 * @var Avia_Config_LayerSlider
 		 */
@@ -43,7 +41,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 		protected $theme_plugin_file;
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @var tystringpe
 		 */
@@ -51,14 +48,12 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 
 		/**
-		 *
 		 * @since 4.2.4
 		 * @var string|null			'yes' | 'no' | null
 		 */
 		protected $datatable_exists;
 
 		/**
-		 *
 		 * @since 4.2.1
 		 */
 		protected function __construct()
@@ -108,9 +103,7 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Main Avia_Config_LayerSlider Instance
-		 *
 		 * Ensures only one instance of Avia_Config_LayerSlider is loaded or can be loaded.
-		 *
 		 * @since 4.2.1
 		 * @param string $class_name
 		 * @return Avia_Config_LayerSlider - Main instance (or a derived class)
@@ -137,8 +130,7 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 
 		/**
-		 * Initializations that need enfold framework functions
-		 *
+		 * Initializations that need Kar-Sabt framework functions
 		 * @since 4.2.1
 		 */
 		public function handler_after_setup_theme()
@@ -170,7 +162,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Add our option field to option page
-		 *
 		 * @since 4.2.1
 		 * @param array $avia_elements
 		 * @return array
@@ -262,10 +253,8 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Original plugin was activated
-		 *
 		 *		- Save plugin state
 		 *		- Remove google fonts from default install
-		 *
 		 * @since 4.2.1
 		 */
 		public function handler_layerslider_installed()
@@ -278,7 +267,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Original plugin was deactivated
-		 *
 		 * @since 4.2.1
 		 */
 		public function handler_layerslider_deactivated()
@@ -290,7 +278,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Original plugin was uninstalled
-		 *
 		 * @since 4.2.1
 		 */
 		public function handler_layerslider_uninstalled()
@@ -301,7 +288,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Checks if the folder of the original plugin exists
-		 *
 		 * @since 4.2.1
 		 * @return boolean
 		 */
@@ -314,7 +300,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 		/**
 		 * Returns, if the layerslider plugin is active and can be used.
 		 * This can be either the bundled or the original plugin
-		 *
 		 * @since 4.2.1
 		 * @return boolean
 		 */
@@ -347,10 +332,8 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 		/**
 		 * Include our bundled plugin files.
 		 * Make sure the correct shortcode tree is in static member ShortcodeHelper::$tree or in database of the post
-		 *
 		 * This handler must ensure that layerslider is loaded also when used in dynamically added elements
 		 * like in footer or postcontent element.
-		 *
 		 * @since 4.2.1
 		 */
 		public function handler_include_layerslider()
@@ -467,7 +450,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Check, if we have to remove plugin data
-		 *
 		 * @since 4.2.1
 		 */
 		public function handler_wp_loaded()
@@ -525,7 +507,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Called when user saved the theme's option page
-		 *
 		 * @param array $options
 		 * @since 4.2.1
 		 */
@@ -547,7 +528,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Erases all database stored data of this plugin, if the original plugin does not exist.
-		 *
 		 * @since 4.2.1
 		 */
 		protected function erase_all_plugin_data()
@@ -592,7 +572,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Removes the themes plugin folder
-		 *
 		 * @since 4.2.1
 		 */
 		protected function remove_theme_plugin_files()
@@ -618,7 +597,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Remove LayerSlider's plugin update notifications if the bundled version is used.
-		 *
 		 * @since 4.1.3
 		 * @param stdClass $plugins
 		 * @return stdClass
@@ -641,7 +619,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 			/**
 			 * Supress hiding update notification
-			 *
 			 * @since 4.1.3
 			 * @return string			'yes'|'no'
 			 */
@@ -670,7 +647,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 		 * Checks if a post has a layerslider element and we need to activate the layerslider.
 		 * As Layersliders needs to be loaded right after init or wp hook we also need to check
 		 * a possible footer page and if page contains elements that need a forced loading of layerslider
-		 *
 		 * @since 4.2.4
 		 * @return boolean
 		 */
@@ -726,7 +702,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Scan post content for layerslider shortcode or elements that force to load layerslider
-		 *
 		 * @since 4.2.4
 		 * @param WP_Post $post
 		 * @return boolean
@@ -781,7 +756,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Returns the datatable name for the layerslides
-		 *
 		 * @since 4.2.4
 		 * @return string
 		 */
@@ -794,10 +768,8 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * CHecks if layerslider datatable exists to avoid SQL Errors.
-		 *
 		 * Since 4.2.1 user may remove layerslider database entries with an option and reactivate it again
 		 * In this case we might not have all tables properly initialised.
-		 *
 		 * @since 4.2.4
 		 * @return string		'yes' : 'no'
 		 */
@@ -819,7 +791,6 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * Select all layersliders from database. Returns empty array when nothing found
-		 *
 		 * @since 4.2.1
 		 * @param boolean $names_only
 		 * @return array
@@ -845,9 +816,7 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 			 *			- slug
 			 *			- date_c
 			 *			- date_m
-			 *
 			 * There is no check for a valid value !!!!
-			 *
 			 * @since 6.0.1
 			 * @param string $order_by
 			 * @return string
@@ -932,15 +901,11 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 		/**
 		 * This is a copy/paste of the content of:
-		 * enfold\config-layerslider\LayerSlider\wp\actions.php  function ls_do_erase_plugin_data()
-		 *
+		 * Kar-Sabt\config-layerslider\LayerSlider\wp\actions.php  function ls_do_erase_plugin_data()
 		 * Exclude:
-		 *
 		 *	6. Deactivate LayerSlider
-		 *
 		 * Make sure, that the original plugin does not exist at all before calling this function.
 		 * All data will be removed on the current site.
-		 *
 		 * @since 4.2.1
 		 */
 		protected function ls_do_erase_plugin_data()
@@ -1058,11 +1023,9 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 		}
 
 		/**
-		 *
 		 * Function that allows us to force a setting for the layerslider
-		 *
 		 * @since 4.3
-		 * @added_by Kriesi
+		 * @added_by MYD Software
 		 */
 		public function force_settings()
 		{
@@ -1090,10 +1053,8 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 
 /**
  * Returns the main instance of Avia_Config_LayerSlider to prevent the need to use globals.
- *
  * To override this class call this function with your classname once. This will replace any stored instance.
  * Subsequent calls can be performed without a classname.
- *
  * @since 4.2.1
  * @param string $class_name
  * @return Avia_Support

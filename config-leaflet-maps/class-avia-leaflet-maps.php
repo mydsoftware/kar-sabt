@@ -1,11 +1,9 @@
 <?php
 /**
  * Adds support for plugin Leaflet Maps
- *
  * Plugin URI: https://wordpress.org/plugins/leaflet-map/
  * Github: https://github.com/bozdoz/wp-plugin-leaflet-map
  * Leaflet download: https://leafletjs.com/index.html
- *
  * @added_by Günter
  * @since 4.8.2
  */
@@ -17,7 +15,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 	{
 		/**
 		 * Holds the instance of this class ( or of a derived class )
-		 *
 		 * @since 4.8.2
 		 * @var Avia_Leaflet_Maps
 		 */
@@ -38,7 +35,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.8.2
 		 * @return Avia_Leaflet_Maps
 		 */
@@ -73,7 +69,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.8.2
 		 */
 		public function handler_wp_register_scripts()
@@ -94,7 +89,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Make sure to override the plugin options with our settings, reset or leave unchanged
-		 *
 		 * @since 4.8.2
 		 */
 		public function handler_wp_init_plugin_settings()
@@ -177,7 +171,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Checks if this feature is enabled
-		 *
 		 * @since 4.8.2
 		 * @return boolean
 		 */
@@ -200,7 +193,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Return Map count - gets incremented  when a map is created
-		 *
 		 * @since 4.8.2
 		 * @return int
 		 */
@@ -211,7 +203,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Checks, if plugin is active AND enabled in theme options
-		 *
 		 * @since 4.8.2
 		 * @return boolean
 		 */
@@ -222,7 +213,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Creates the HTML for a map: creates and executes the leaflet shortcode
-		 *
 		 * @since 4.8.2
 		 * @param array $sc_atts
 		 * @return string
@@ -242,7 +232,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 			/**
 			 * Add additional map shortcodes
-			 *
 			 * @since 4.8.2
 			 * @param string $output
 			 * @param array $sc_atts
@@ -257,7 +246,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Returns the leaflet shortcode for the map
-		 *
 		 * @since 4.8.2
 		 * @param array $sc_atts
 		 * @return string
@@ -301,7 +289,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 			/**
 			 * Fix bug with Safari Browser
-			 * https://kriesi.at/support/topic/leaflet-marker-popup-not-working/
 			 */
 			$map_params[] = 'tap="false"';
 
@@ -330,7 +317,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Returns the leaflet shortcode for a marker
-		 *
 		 * @since 4.8.2
 		 * @param array $marker_item
 		 * @param int $marker_index
@@ -420,7 +406,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Creates an address shortcode attribute string
-		 *
 		 * @since 4.8.2
 		 * @param array $param
 		 * @return string
@@ -460,7 +445,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Creates a longitude and latitude shortcode attribute string
-		 *
 		 * @since 4.8.2
 		 * @param array $param
 		 * @return string
@@ -488,7 +472,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Adds a custom marker icon to the marker shortcode
-		 *
 		 * @since 4.8.2
 		 * @param array $param
 		 * @param array $sc_atts
@@ -549,7 +532,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 		/**
 		 * Splits the textarea content and returns an array of the parameters
-		 *
 		 * @since 4.8.2
 		 * @param string $params
 		 * @return array
@@ -575,7 +557,6 @@ if( ! class_exists( 'Avia_Leaflet_Maps', false ) )
 
 	/**
 	 * Returns the main instance of aviaElementTemplates to prevent the need to use globals
-	 *
 	 * @since 4.8.2
 	 * @return Avia_Leaflet_Maps
 	 */
