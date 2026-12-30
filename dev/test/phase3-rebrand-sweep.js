@@ -70,7 +70,7 @@ function transform(relative, input) {
       .replace(/https?:\/\/wpml\.org\/(?:errata|forums)\/[^\s'"]*enfold[^\s'"]*/ig, '');
 
     line = line
-      .replace(/\bEnfold\b/ig, 'Kar-Sabt')
+      .replace(/\bEnfold\b/g, 'Kar-Sabt')
       .replace(/\bKriesi\b/ig, 'MYD Software');
 
     const commentAt = line.search(/\/\*|\/\/|^\s*\*/);
