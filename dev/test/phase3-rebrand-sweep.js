@@ -48,7 +48,7 @@ function transform(relative, input) {
     source = source.split(token).join(placeholder);
   }
 
-  source = source.replace(/\\.enfold-force-rtl/ig, '__KARSABT_FORCE_RTL__');
+  source = source.replace(/\.enfold-force-rtl/ig, '__KARSABT_FORCE_RTL__');
   source = source.replace(/EnfoldSans/g, 'KarSabtSans');
   source = source.replace(/\\enfold\\styling/ig, '\\karsabt\\styling');
   source = source.replace(/enfold\\styling/ig, 'karsabt\\styling');
