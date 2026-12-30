@@ -1,9 +1,7 @@
 <?php
 /**
  * Tab Section
- *
  * Add a fullwidth section with tabs that can contain any content like columns and other elements
- *
  * @since ????
  */
 if( ! defined( 'ABSPATH' ) ) { exit; }			// Don't load directly
@@ -27,7 +25,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Counter for tabs (= index)
-		 *
 		 * @since ???
 		 * @var int
 		 */
@@ -41,9 +38,7 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Single tab titles
-		 *
 		 *		'index'		=> tab title
-		 *
 		 * @since ???
 		 * @var array
 		 */
@@ -51,9 +46,7 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * HTML for tab icons
-		 *
 		 *		'index'		=> html code
-		 *
 		 * @since ???
 		 * @var array
 		 */
@@ -61,9 +54,7 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * HTML for tab images
-		 *
 		 *		'index'		=> html code
-		 *
 		 * @since ???
 		 * @var array
 		 */
@@ -77,7 +68,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Holds the element id for the current tab section
-		 *
 		 * @since 4.8.9
 		 * @var string
 		 */
@@ -85,9 +75,7 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Hold the element id's for the tabs
-		 *
 		 *		'index'		=> element_id
-		 *
 		 * @since 4.8.9
 		 * @var array
 		 */
@@ -155,10 +143,8 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -272,7 +258,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -503,7 +488,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -606,7 +590,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.9
 		 * @param array $args
 		 * @return array
@@ -707,7 +690,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -858,7 +840,7 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 			$output .= '</div>';
 			$output .= avia_section_after_element_content( $meta , 'after_tab_section_' . avia_sc_tab_section::$count, false );
 
-			// added to fix https://kriesi.at/support/topic/footer-disseapearing/#post-427764
+			// added to fix 
 			avia_sc_section::$close_overlay = '';
 
 
@@ -867,7 +849,6 @@ if( ! class_exists( 'avia_sc_tab_section', false ) )
 
 		/**
 		 * Create arrows to scroll slides
-		 *
 		 * @since 4.8.3			reroute to aviaFrontTemplates
 		 * @param array $atts
 		 * @return string

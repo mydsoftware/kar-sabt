@@ -1,9 +1,6 @@
 // -------------------------------------------------------------------------------------------
-//
 // AVIA VIDEO API - make sure that youtube, vimeo and html 5 use the same interface
-//
 // requires froogaloop vimeo library and youtube iframe api (yt can be loaded async)
-//
 // -------------------------------------------------------------------------------------------
 
 
@@ -171,7 +168,7 @@
 				}
 			}
 
-			//	allow 3-rd party plugins to hook (see enfold\config-cookiebot\cookiebot.js)
+			//	allow 3-rd party plugins to hook (see Kar-Sabt\config-cookiebot\cookiebot.js)
 			if( window['wp'] && wp.hooks )
 			{
 				allow_continue = wp.hooks.applyFilters( 'aviaCookieConsent_allow_continue', allow_continue );
@@ -325,7 +322,6 @@
 					/**
 					 * "Use Privacy-Enhanced Video URLs" theme option - youtube-nocookie.com avoids
 					 * setting cookies until the visitor actually interacts with the video.
-					 *
 					 * @since 8.2
 					 */
 					if( typeof avia_framework_globals !== 'undefined' && avia_framework_globals.privacyEnhancedVideo === true )
@@ -686,9 +682,7 @@ var Froogaloop = (function(){
             return this;
         },
 
-        /*
          * Calls a function to act upon the player.
-         *
          * @param {string} method The name of the Javascript API method to call. Eg: 'play'.
          * @param {Array|Function} valueOrCallback params Array of parameters to pass when calling an API method
          *                                or callback function when the method returns a value.
@@ -713,9 +707,7 @@ var Froogaloop = (function(){
             return self;
         },
 
-        /*
          * Registers an event listener and a callback function that gets called when the event fires.
-         *
          * @param eventName (String): Name of the event to listen for.
          * @param callback (Function): Function that should be called when the event fires.
          */
@@ -742,9 +734,7 @@ var Froogaloop = (function(){
             return self;
         },
 
-        /*
          * Unregisters an event listener that gets called when the event fires.
-         *
          * @param eventName (String): Name of the event to stop listening for.
          */
         removeEvent: function(eventName) {
@@ -766,7 +756,6 @@ var Froogaloop = (function(){
 
     /**
      * Handles posting a message to the parent window.
-     *
      * @param method (String): name of the method to call inside the player. For api calls
      * this is the name of the api method (api_play or api_pause) while for events this method
      * is api_addEventListener.
@@ -846,7 +835,6 @@ var Froogaloop = (function(){
     /**
      * Stores submitted callbacks for each iframe being tracked and each
      * event for that iframe.
-     *
      * @param eventName (String): Name of the event. Eg. api_onPlay
      * @param callback (Function): Function that should get executed when the
      * event is fired.
@@ -871,7 +859,7 @@ var Froogaloop = (function(){
      */
     function getCallback(eventName, target_id) {
 
-	    /*modified by kriesi - removing this will result in a js error. */
+	    /*modified by MYD Software - removing this will result in a js error. */
         if (target_id && eventCallbacks[target_id] && eventCallbacks[target_id][eventName])
 		{
             return eventCallbacks[target_id][eventName];

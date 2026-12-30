@@ -4,11 +4,9 @@ return;
 
 /**
  * Slideshow Section
- *
  * Add a fullwidth section with fullwidth slides that can contain any content like columns and other elements
  * Based on Tab Section. js and css is extended in tab_section.
  * Slide Title Buttons are based on Tab Section Tabs.
- *
  * @added_by Günter
  * @since 5.6.5 in active beta
  */
@@ -35,7 +33,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Counter for tabs (= index)
-		 *
 		 * @since 5.6.5
 		 * @var int
 		 */
@@ -49,9 +46,7 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Single tab titles
-		 *
 		 *		'index'		=> tab title
-		 *
 		 * @since 5.6.5
 		 * @var array
 		 */
@@ -59,9 +54,7 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * HTML for tab icons
-		 *
 		 *		'index'		=> html code
-		 *
 		 * @since 5.6.5
 		 * @var array
 		 */
@@ -69,9 +62,7 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * HTML for tab images
-		 *
 		 *		'index'		=> html code
-		 *
 		 * @since 5.6.5
 		 * @var array
 		 */
@@ -85,7 +76,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Holds the element id for the current tab section
-		 *
 		 * @since 5.6.5
 		 * @var string
 		 */
@@ -93,9 +83,7 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Hold the element id's for the tabs
-		 *
 		 *		'index'		=> element_id
-		 *
 		 * @since 5.6.5
 		 * @var array
 		 */
@@ -103,7 +91,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Create the config array for the tab section
-		 *
 		 * @since 5.6.5
 		 */
 		function shortcode_insert_button()
@@ -160,10 +147,8 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @since 5.6.5
 		 * @return void
 		 */
@@ -288,7 +273,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 5.6.5
 		 */
 		protected function register_dynamic_templates()
@@ -584,8 +568,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
-		 *
 		 * @since 5.6.5
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
@@ -690,7 +672,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 5.6.5
 		 * @param array $args
 		 * @return array
@@ -912,7 +893,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @since 5.6.5
 		 * @param array $atts				array of attributes
 		 * @param string $content			text within enclosing form of shortcode element
@@ -1084,7 +1064,7 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 			$output .= '</div>';
 			$output .= avia_section_after_element_content( $meta , 'after_tab_section_' . avia_sc_slide_section::$count, false );
 
-			// added to fix https://kriesi.at/support/topic/footer-disseapearing/#post-427764
+			// added to fix 
 			avia_sc_section::$close_overlay = '';
 
 			return $output;
@@ -1092,7 +1072,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Create arrows to scroll tabs
-		 *
 		 * @since 5.6.5
 		 * @param array $atts
 		 * @return string
@@ -1115,7 +1094,6 @@ if( ! class_exists( 'avia_sc_slide_section' ) )
 
 		/**
 		 * Create dots to scroll tabs
-		 *
 		 * @since 5.6.5
 		 * @param array $atts
 		 * @return string

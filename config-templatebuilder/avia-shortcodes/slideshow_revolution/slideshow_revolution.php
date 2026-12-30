@@ -1,9 +1,7 @@
 <?php
 /**
  * Fullwidth Revolution Slider
- *
  * Display a fullwidth Revolution Slider
- *
  * This class does not support post css files
  * ==========================================
  */
@@ -15,7 +13,6 @@ if( ! class_exists( 'avia_sc_revolutionslider', false ) && function_exists( 'rev
 	class avia_sc_revolutionslider extends aviaShortcodeTemplate
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static $slide_count = 0;
@@ -44,7 +41,6 @@ if( ! class_exists( 'avia_sc_revolutionslider', false ) && function_exists( 'rev
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -108,7 +104,6 @@ if( ! class_exists( 'avia_sc_revolutionslider', false ) && function_exists( 'rev
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -146,7 +141,7 @@ if( ! class_exists( 'avia_sc_revolutionslider', false ) && function_exists( 'rev
 //			else
 //			{
 //				//	Removed with 4.6.4 - can be permanently removed from code in a later release
-//				//	provided by revslider support (https://kriesi.at/support/topic/revolution-slider-9/#post-1118183)
+//				//	provided by revslider support (
 //				$height = ( isset( $slides['size']['height']['d'] ) && is_numeric( $slides['size']['height']['d'] ) ) ? (int) $slides['size']['height']['d'] + 1 : false;
 //				if( false === $height )
 //				{
