@@ -1,0 +1,30 @@
+name: Export Kar-Sabt Rebrand Branch ZIP
+
+on:
+  push:
+    paths:
+      - '.github/workflows/export-branch-zip.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact branch
+        uses: actions/checkout@v4
+        with:
+          ref: phase-2/kar-sabt-rebrand
+          fetch-depth: 1
+      - name: Create source ZIP
+        run: |
+          git archive --format=zip --prefix=kar-sabt-phase-2-rebrand/ HEAD -o kar-sabt-phase-2-rebrand.zip
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kar-sabt-phase-2-rebrand
+          path: kar-sabt-phase-2-rebrand.zip
+          if-no-files-found: error
+          retention-days: 7
