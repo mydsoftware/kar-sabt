@@ -3,7 +3,6 @@ namespace aviaBuilder\base;
 
 /**
  * Base class implements methods to handle modal popup templates
- *
  * @added_by Günter
  * @since 4.8.4
  */
@@ -16,7 +15,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 		/**
 		 * Array of dynamic templates added on the fly
 		 *		template_id  =>  array();
-		 *
 		 * @since 4.6.4
 		 * @var array
 		 */
@@ -24,7 +22,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Array of HTML codesnippets
-		 *
 		 * @since 4.6.4
 		 * @var array
 		 */
@@ -51,12 +48,10 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 		/**
 		 * Main entry function:
 		 * ====================
-		 *
 		 * Replaces predefined templates for easier maintainnance of code
 		 * Recursive function. Also supports nested templates.
-		 *
 		 * @since 4.5.6.1
-		 * @since 7.1.2				performance improvement $nr_elements https://kriesi.at/support/?post_type=topic&p=1487283
+		 * @since 7.1.2				performance improvement $nr_elements 
 		 * @param array $elements
 		 * @return array
 		 */
@@ -115,7 +110,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 		/**
 		 * Returns the array elements to replace the template array element.
 		 * Dynamic templates override predefined.
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @param boolean
@@ -148,7 +142,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Returns if a template exists
-		 *
 		 * @since 4.6.4
 		 * @param string $template_id
 		 * @return string|false				false | 'predefined' | 'dynamic' | 'dynamic and fixed'
@@ -172,7 +165,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Add a dynamic template
-		 *
 		 * @since 4.6.4
 		 * @param string $template_id
 		 * @param array $template_data
@@ -194,7 +186,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Adds a template to the list of available templates.
-		 *
 		 * @since 4.6.4
 		 * @param string $template_id
 		 * @param mixed $template_data
@@ -214,7 +205,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Returns the stored content. If template does not exist '' is returned.
-		 *
 		 * @since 4.6.4
 		 * @param string $template_id
 		 * @return string
@@ -226,7 +216,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Removes a registered dynamic template
-		 *
 		 * @since 4.6.4
 		 * @param string $template_id
 		 * @return boolean
@@ -244,9 +233,7 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Return content of template.
-		 *
 		 * if 'templates_include'	=> add content of all templates
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array|false
@@ -266,7 +253,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesBase', false ) )
 
 		/**
 		 * Returns all templates to include
-		 *
 		 * @since 4.6.4
 		 * @param array $template
 		 * @param array|null $parent_template

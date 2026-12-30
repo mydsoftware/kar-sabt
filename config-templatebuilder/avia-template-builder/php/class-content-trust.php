@@ -1,20 +1,16 @@
 <?php
 /**
  * Who may put raw HTML and script into builder content, and what happens to content from those who may not.
- *
- * Enfold follows WordPress's own rule: a user with the "unfiltered_html" capability (single site:
+ * Kar-Sabt follows WordPress's own rule: a user with the "unfiltered_html" capability (single site:
  * administrators and editors; multisite: super admins) may publish anything. Everyone else gets their
  * content cleaned by WordPress's HTML filter - which WordPress already does to their normal post text,
  * but which the Layout Builder's own copy of the page skipped until 8.3.1.
- *
  *	- At save:    content from untrusted users is cleaned the moment they save it (clean_for_current_user()).
  *	- At display: a narrow safety net for content stored before the fix - Code Block wrappers and manual
  *	              links of untrusted posts lose event handlers and script links (wrapper_for_display(),
  *	              harden_injected()). Content itself is not filtered at display, so pages that untrusted
  *	              site admins built before the update keep working until they are saved again.
- *
  * The rules themselves (tag names, script attributes, template names) live in Avia_Html_Policy.
- *
  * @since 8.3.1
  */
 if( ! defined( 'ABSPATH' ) )	{	exit;	}		// Don't load directly
@@ -26,7 +22,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		/**
 		 * The Code Block shortcode, same pattern as avia_sc_codeblock::code_block_extraction() so both agree
 		 * on where a block starts, what its attributes are and where its body ends.
-		 *
 		 * @since 8.3.1
 		 * @var string
 		 */
@@ -34,7 +29,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * User meta flag: the user's last save had markup removed, show them a notice.
-		 *
 		 * @since 8.3.1
 		 * @var string
 		 */
@@ -48,7 +42,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Posts whose builder content is being rendered, innermost last.
-		 *
 		 * @since 8.3.1
 		 * @var int[]
 		 */
@@ -90,7 +83,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * May this user publish raw HTML and script?
-		 *
 		 * @since 8.3.1
 		 * @param WP_User|int|null $user			null = the current user
 		 * @return boolean
@@ -111,11 +103,9 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 			/**
 			 * Widen or narrow who counts as trusted with raw HTML in builder content - e.g. trust a
 			 * multisite's site administrators the way a single site trusts its administrators:
-			 *
 			 *		add_filter( 'avf_trust_unfiltered_html', function( $trusted, $user ) {
 			 *			return $trusted || ( $user instanceof WP_User && user_can( $user, 'manage_options' ) );
 			 *		}, 10, 2 );
-			 *
 			 * @since 8.3.1
 			 * @param boolean $trusted
 			 * @param WP_User|false $user
@@ -127,7 +117,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		/**
 		 * Is a post's content trusted? Both its author and the last person who saved it must be trusted,
 		 * so neither handing a page to an untrusted author nor changing the author field raises trust.
-		 *
 		 * @since 8.3.1
 		 * @param WP_Post|int $post
 		 * @return boolean
@@ -153,7 +142,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Start rendering the builder content of a post.
-		 *
 		 * @since 8.3.1
 		 * @param int $post_id
 		 */
@@ -164,7 +152,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Done rendering the innermost post.
-		 *
 		 * @since 8.3.1
 		 */
 		public function pop_source()
@@ -175,7 +162,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		/**
 		 * Is the content being rendered right now trusted? Content outside any post - widgets, theme
 		 * options, menus - is written by administrators and counts as trusted.
-		 *
 		 * @since 8.3.1
 		 * @return boolean
 		 */
@@ -188,7 +174,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Clean builder content the current user is saving, if WordPress does not trust them with raw HTML.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @param boolean $slashed				true for values straight from $_POST
@@ -216,7 +201,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * What an untrusted user's builder content looks like once cleaned: WordPress's post HTML filter,
 		 * plus the two places it cannot see because they are shortcode attributes rather than HTML -
 		 * Code Block wrappers and manual links. Code Blocks that show their code as text keep it.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @return string
@@ -238,7 +222,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * Display-time safety net for content another post contributes to the page (custom layouts,
 		 * post content element): if that post is not trusted, its wrappers and links get the same
 		 * treatment as untrusted content of the page itself.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @param WP_Post|int $source_post
@@ -257,7 +240,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		/**
 		 * Filter callback: disarm quotes in the shortcode settings of the content about to be rendered, if that
 		 * content is not trusted.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @return string
@@ -278,10 +260,8 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * handler. The builder never writes straight single quotes into settings (it turns them into typographic
 		 * ones), so the only way one gets there is a shortcode written by hand - in a double-quoted setting.
 		 * Those quotes become &#039;, which browsers show as the same apostrophe but which cannot end an attribute.
-		 *
 		 * Single-quoted settings cannot contain a single quote, and their double quotes are legitimate (HTML inside
 		 * a setting), so they are left alone; double-quoted HTML attributes are escaped where they are printed.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @return string
@@ -314,7 +294,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * attribute. Characters that would end the attribute are always encoded. If the content it belongs to is
 		 * not trusted, script links (javascript: and similar) are removed as well; trusted content keeps them, so
 		 * administrators' print buttons and menu triggers keep working.
-		 *
 		 * @since 8.3.1
 		 * @param string $url
 		 * @param WP_Post|int|null $post				the post the address belongs to - null: the content being rendered
@@ -329,7 +308,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * The Code Block wrapper as it is printed: unchanged for trusted content, cleaned for untrusted.
-		 *
 		 * @since 8.3.1
 		 * @param string $tag
 		 * @param string $attributes
@@ -347,12 +325,10 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Clean one Code Block wrapper.
-		 *
 		 *	'save'     the strict rule for new content: any tag WordPress lets untrusted users use in posts (or a
 		 *	           custom element), with the attributes WordPress allows on it.
 		 *	'display'  the narrow rule for content stored before the fix: any tag but <base>, <link>, <meta>;
 		 *	           every attribute but event handlers, srcdoc, script styles and script links.
-		 *
 		 * @since 8.3.1
 		 * @param string $tag
 		 * @param string $attributes
@@ -391,7 +367,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Rebuild an attribute string without anything that runs script.
-		 *
 		 * @since 8.3.1
 		 * @param string $attributes
 		 * @return string
@@ -435,7 +410,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Clean the wrapper settings of every Code Block in builder content.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @param string $mode				'save' | 'display'
@@ -471,7 +445,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * Neutralise manual links ("manually,<address>") in shortcode attributes: script protocols are
 		 * removed and characters that could end the attribute are percent-encoded. Ordinary addresses,
 		 * mail and phone links are unchanged.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @return string
@@ -494,7 +467,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		/**
 		 * Swap the bodies of Code Blocks that show code as text (snippet mode, escape-HTML mode) for
 		 * placeholders, so the HTML filter cannot eat the example code. They are escaped at display anyway.
-		 *
 		 * @since 8.3.1
 		 * @param string $content
 		 * @param array $kept				filled with placeholder => body
@@ -532,7 +504,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * Set one attribute in a shortcode attribute string, single-quoted the way the builder writes them.
 		 * The value never contains a straight single quote or square bracket (esc_attr() and the tag rule
 		 * see to that), so it cannot end the attribute or the shortcode.
-		 *
 		 * @since 8.3.1
 		 * @param string $atts
 		 * @param string $name
@@ -557,7 +528,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Remember to tell the user that their save had markup removed.
-		 *
 		 * @since 8.3.1
 		 */
 		protected function remember_notice()
@@ -572,7 +542,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Tell a user, once, after a save that had markup removed - so a missing script is never a mystery.
-		 *
 		 * @since 8.3.1
 		 */
 		public function handler_admin_notices()
@@ -597,7 +566,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 		 * The same notice in the block editor, through its own notice area. The block editor saves in the
 		 * background and then loads the edit page unseen, so the page asks for the notice itself - when it
 		 * opens and after every save - instead of having it printed into the page.
-		 *
 		 * @since 8.3.1
 		 */
 		public function handler_block_editor_notice()
@@ -634,7 +602,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * Ajax: the pending notice for the block editor, used up by this request.
-		 *
 		 * @since 8.3.1
 		 */
 		public function handler_ajax_cleaned_notice()
@@ -646,7 +613,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * The pending notice for the current user, if any - shown once, then forgotten.
-		 *
 		 * @since 8.3.1
 		 * @return string
 		 */
@@ -666,7 +632,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 		/**
 		 * The notice shown in the Code Block window for users whose scripts will be removed.
-		 *
 		 * @since 8.3.1
 		 * @return string				empty for trusted users
 		 */
@@ -683,7 +648,6 @@ if( ! class_exists( 'Avia_Content_Trust', false ) )
 
 	/**
 	 * Returns the main instance of Avia_Content_Trust
-	 *
 	 * @since 8.3.1
 	 * @return Avia_Content_Trust
 	 */

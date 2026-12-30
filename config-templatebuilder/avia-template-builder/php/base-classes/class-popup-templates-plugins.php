@@ -6,7 +6,6 @@ use AviaHelper;
 /**
  * Base class implements modal popup templates related to integrated plugins.
  * Some functions have been moved from main class Avia_Popup_Templates
- *
  * @added_by Günter
  * @since 5.0
  */
@@ -35,7 +34,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 
 		/**
 		 * Geolocation Template - Creates a container to fetch long and lat from a given address
-		 *
 		 * @since 4.8.2
 		 * @param array $element
 		 * @return array
@@ -134,7 +132,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 
 		/**
 		 * Additional Leaflet Map and Leaflet Marker attributes
-		 *
 		 * @since 4.8.2
 		 * @param array $element
 		 * @return array
@@ -152,7 +149,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 							'name'		=> $name,
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/openstreetmaps-leaflet-maps/#additional-map-and-marker-attributes'
 											],
 							'id'		=> $id,
 							'type'		=> 'textarea',
@@ -174,7 +170,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 
 		/**
 		 * Returns the image size toggle for WooCommerce Sliders and Grid
-		 *
 		 * @since 4.8
 		 * @param array $element
 		 * @return array
@@ -241,7 +236,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 
 		/**
 		 *  Select boxes for WooCommerce Options for non product elements
-		 *
 		 * @since 4.5.7.1
 		 * @param array $element
 		 * @return array
@@ -339,7 +333,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 								'name'		=> __( 'WooCommerce Sorting Options', 'avia_framework' ),
 								'desc'		=> __( 'How the products are sorted.', 'avia_framework' ),
 								'docu'		=> [
-													'url'	=> 'https://kriesi.at/documentation/enfold/woocommerce-shop/#product-filter-and-sorting-options'
 												],
 								'id'		=> 'prod_order_by',
 								'type'		=> 'select',
@@ -370,7 +363,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 
 		/**
 		 *  Select boxes for WooCommerce Options for product elements
-		 *
 		 * @since 4.5.7.1
 		 * @param array $element
 		 * @return array
@@ -472,7 +464,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 								'desc'		=> __( 'Lets visitors filter these products with the WooCommerce price, rating and attribute filters in the sidebar.', 'avia_framework' ),
 								'attention'	=> __( 'The filters only appear on the shop page and on product category pages.', 'avia_framework' ),
 								'docu'		=> [
-													'url'	=> 'https://kriesi.at/documentation/enfold/woocommerce-shop/#product-filter-and-sorting-options'
 												],
 								'id'		=> 'wc_prod_additional_filter',
 								'type'		=> 'select',
@@ -488,7 +479,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 								'name'		=> __( 'WooCommerce Sorting Options', 'avia_framework' ),
 								'desc'		=> __( 'How the products are sorted.', 'avia_framework' ),
 								'docu'		=> [
-													'url'	=> 'https://kriesi.at/documentation/enfold/woocommerce-shop/#product-filter-and-sorting-options'
 												],
 								'id'		=> 'sort',
 								'type'		=> 'select',
@@ -517,7 +507,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesPlugins', false ) )
 		/**
 		 * Select boxes for WooCommerce Options for product taxonomies selection
 		 * Integrates a fallback for old elements
-		 *
 		 * @since 5.4.1
 		 * @param array $element
 		 * @return array

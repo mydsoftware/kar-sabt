@@ -6,7 +6,6 @@ use \AviaHtmlHelper;
 /**
  * Class implements modal popup templates for elements that are responsive.
  * Added to keep code of elements slim and better readable
- *
  * @added_by Günter
  * @since 5.0
  */
@@ -18,7 +17,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 	{
 		/**
 		 * array of default option keys for respnsive options
-		 *
 		 * @var array
 		 * @since 5.0
 		 */
@@ -26,7 +24,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * array of default descriptions for respnsive options
-		 *
 		 * @var array
 		 * @since 5.0
 		 */
@@ -34,7 +31,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * array of default titles for respnsive options
-		 *
 		 * @var array
 		 * @since 5.0
 		 */
@@ -42,14 +38,12 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * array of default icons for respnsive options
-		 *
 		 * @var array
 		 * @since 5.0
 		 */
 		protected $resp_icons;
 
 		/**
-		 *
 		 * @var string
 		 * @since 5.0
 		 */
@@ -112,7 +106,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Returns a font sizes icon switcher section.
-		 *
 		 * @since 4.6.4
 		 * @since 5.1					added desktop screensize and moved to this class
 		 * @param array $element
@@ -167,8 +160,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 			{
 				/**
 				 * Handle situation when 'medium' not set
-				 * https://kriesi.at/support/topic/undefined-array-key-medium-in-class-popup-templates-responsive-php/
-				 *
 				 * @since 6.0
 				 */
 				if( isset( $id_sizes['medium'] ) )
@@ -340,7 +331,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Returns a columns count icon switcher section.
-		 *
 		 * @since 4.6.4
 		 * @since 5.1					moved to this class
 		 * @param array $element
@@ -500,7 +490,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 		/**
 		 * Simple checkboxes for whole element visibility.
 		 * Is a wrapper for backwards comp. to hide all element via css class
-		 *
 		 * @since 4.5.6.1
 		 * @since 5.1					moved to this class and modified to call responsive_visibility
 		 * @param array $element
@@ -519,7 +508,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 		/**
 		 * Add a checkbox list for responsive hiding of any container in an element
 		 * (works with css rules in post css files)
-		 *
 		 * @since 5.1
 		 * @param array $element
 		 * @return array
@@ -616,7 +604,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Parallax
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -733,7 +720,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Transform Options
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -846,7 +832,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 								'name'		=> __( 'Rotation', 'avia_framework' ) . ' - '. $resp_sizes_desc[ $size ],
 								'desc'		=> $desc,
 								'docu'		=> [
-									'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#transform-settings'
 								],
 								'id'		=> $resp_size_key . $id . '_rotation',
 								'type'		=> 'multi_input',
@@ -874,7 +859,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 								'name'		=> __( 'Scaling', 'avia_framework' ) . ' - '. $resp_sizes_desc[ $size ],
 								'desc'		=> $desc,
 								'docu'		=> [
-									'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#transform-settings'
 								],
 								'id'		=> $resp_size_key . $id . '_scale',
 								'type'		=> 'multi_input',
@@ -902,7 +886,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 								'name'		=> __( 'Skewing', 'avia_framework' ) . ' - '. $resp_sizes_desc[ $size ],
 								'desc'		=> $desc,
 								'docu'		=> [
-									'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#transform-settings'
 								],
 								'id'		=> $resp_size_key . $id . '_skew',
 								'type'		=> 'multi_input',
@@ -931,7 +914,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 								'name'		=> __( 'Translate Coordinates', 'avia_framework' ) . ' - '. $resp_sizes_desc[ $size ],
 								'desc'		=> $desc,
 								'docu'		=> [
-									'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#transform-settings'
 								],
 								'id'		=> $resp_size_key . $id . '_translate',
 								'type'		=> 'multi_input',
@@ -982,7 +964,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Positioning Toggle
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -1159,7 +1140,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Responsive Margin and Padding Toggle
-		 *
 		 * @since 5.1
 		 * @param array $element
 		 * @return array
@@ -1335,7 +1315,6 @@ if( ! class_exists( __NAMESPACE__ . '\aviaPopupTemplatesResppnsive', false ) )
 
 		/**
 		 * Slideshow Section - Margin and Padding Settings
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array

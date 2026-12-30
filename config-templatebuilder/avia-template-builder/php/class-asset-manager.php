@@ -1,10 +1,9 @@
 <?php
-/*
 Description:  	Allows for asset generation/inclusion like css files and js. Also allows to combine files.
 				Basic idea: allows us to enqueue scripts and styles and before the files get enqueued individually,
 				we try to generate a compressed version and enqueue this one instead.
 
-Author: 		Kriesi
+Author: 		MYD Software
 Since:			4.2.4
 */
 if( ! defined( 'ABSPATH' ) ) { exit; }		// Don't load directly
@@ -15,7 +14,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 	{
 		/**
 		 * the database prefix we use to store the script name
-		 *
 		 * @since 4.2.4
 		 * @var string
 		 */
@@ -23,7 +21,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * which files to include by default (all, none, all theme files, only module files)
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
@@ -31,7 +28,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * type of files to compress
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
@@ -39,7 +35,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * files to exclude
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
@@ -47,7 +42,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * collect all files to deregister
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
@@ -55,7 +49,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * files that will be removed from queue and instead ONLY printed to the head of the page, no matter if they are actually set to be minified
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
@@ -64,7 +57,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * files that will be printed to the head in addition to staying enqueued if they are enqueed.
 		 * Helps with above the fold render blocking
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
@@ -72,14 +64,12 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * file that will be added to the compression, even if the $whichfiles setting does not include them
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
 		protected $force_include;
 
 		/**
-		 *
 		 * @since 5.3
 		 * @var array
 		 */
@@ -87,14 +77,12 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * if true the files get regenerated at each page request
-		 *
 		 * @since 4.2.4
 		 * @var boolean
 		 */
 		protected $testmode;
 
 		/**
-		 *
 		 * @since 4.2.4
 		 */
 		public function __construct()
@@ -145,7 +133,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 			 *		'avia-module' 	=> only module files
 			 *		'avia'			=> all framework files
 			 *		'all'			=> all enqueued files
-			 *
 			 * @since 4.2.4
 			 * @param array $this->which_files
 			 * @return array
@@ -155,7 +142,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 			/**
 			 * allow to change the files that should be compressed:
 			 *		true and false allowed
-			 *
 			 * @since 4.2.4
 			 * @param array $this->compress_files
 			 * @return array
@@ -165,7 +151,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 			/**
 			 * files that are always excluded like admin bar files
 			 * files that are processed are added to this list as well, in case another file should be generated
-			 *
 			 * @since 4.2.4
 			 * @param array $this->exclude_files
 			 * @return array
@@ -174,7 +159,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 			/**
 			 * filter to add file to the list that are force included inline in the head if they are loaded on the page
-			 *
 			 * @since 4.2.4
 			 * @param array $this->force_print_to_head
 			 * @return array
@@ -183,7 +167,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 			/**
 			 * filter that allows you to tell the script to also print an asset instead of only enqueuing it
-			 *
 			 * @since 4.2.4
 			 * @param array $this->additional_print_to_head
 			 * @return array
@@ -192,7 +175,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 			/**
 			 * force include an asset, even if the $whichfiles setting does not include it
-			 *
 			 * @since 4.2.4
 			 * @param array $this->force_include
 			 * @return array
@@ -229,7 +211,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * default calling of the merging/compression script.
 		 * the 'merge' function can in theory also be called from outside
-		 *
 		 * @since 4.2.4
 		 */
 		public function try_minifying_scripts()
@@ -248,7 +229,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * extra hook that allows us to minimze scripts that were added to be printed in wp_footer
-		 *
 		 * @since 4.2.4
 		 */
 		public function minimize_footer_scripts()
@@ -258,7 +238,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * Checks if we can merge a group of files based on the passed params
-		 *
 		 * @since 4.2.4
 		 * @param string $file_type					'css' | 'js'
 		 * @param string $file_group_name
@@ -282,7 +261,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 			/**
 			 * Check if we got a db entry with this hash. if so, no further merging needed and we can remove the registered files from the enque array.
-			 *
 			 * A problem occurs that if user makes changes to file content without changing theme version numbers or adding/removing files:
 			 * the same hash is returned and browsers do not recognise the changing until their cache expires.
 			 * Therefore we add a timestamp to each new generated hash.
@@ -339,7 +317,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 				 * Some server configurations seem to cache WP options and do not return changed options - so we generate a new file again and again
 				 * This filter allows to return the same value (or a custom value) for each file. '---' is added to separate and identify as added value.
 				 * Return empty string to avoid adding.
-				 *
 				 * @since 4.7.2.1
 				 * @param string
 				 * @param array $data
@@ -418,7 +395,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 				/**
 				 * Remove unique timestamp again to avoid multiple entries in db.
 				 * Saving theme options will clean up option - only modifying will leave a single entry only for each hash
-				 *
 				 * @since 4.7.5.1
 				 */
 				unset( $generated_files[ $data['hash'] ] );
@@ -435,7 +411,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.4
 		 * @param array $data
 		 * @param string $file_type
@@ -459,7 +434,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * returns a file data array with hash, version number and scripts we need to dequeue.
 		 * the hash we generate consists of parent theme version, child theme version and files to include. if any of this changes we create a new file
-		 *
 		 * @since 4.2.4
 		 * @param string $file_type
 		 * @param string $file_group_name
@@ -548,7 +522,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 						/**
 						 * Allow plugins to alter $data parameters (e.g. like path)
-						 *
 						 * @since 4.5.6
 						 * @param array $data
 						 * @param int $enqueued_index			$enqueued->to_do index
@@ -591,7 +564,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * Return the path to the directory where compressed files are stored excluding / at end
-		 *
 		 * @since 4.2.6
 		 * @added_by Günter
 		 * @return string
@@ -617,7 +589,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * Retrieve the content of a css or js file, compress it and return it.
 		 * Since .min.* files are included content of these files is  used and no more compression
-		 *
 		 * @since 4.2.4
 		 * @since 5.2				.min.* file content is used by default
 		 * @since 5.3				removed using .min.* files as this breaks relative urls to background images e.g. in woocommerce-mod.css
@@ -640,7 +611,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 			 * ================================================================================================
 			 */
 
-//
 //			if( false === $is_min_file )
 //			{
 //				/**
@@ -654,14 +624,11 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 //				 * @param string $fallback_url
 //				 * @param string $enqueue_id
 //				 * @return boolean					true to ignore and use our old compression
-//				 */
 //				$ignore_min_file = apply_filters( 'avf_ignore_min_file_for_merge', false, $path , $file_type , $fallback_url, $enqueue_id );
-//
 //				//	we only take files that have an id of avia
 //				if( false === $ignore_min_file && ( false !== strpos( $enqueue_id, 'avia-' ) ) )
 //				{
 //					$is_min_file = true;
-//
 //					switch( $file_type )
 //					{
 //						case 'css':
@@ -760,7 +727,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * Generates the merged and compressed file
-		 *
 		 * @since 4.2.4
 		 * @param string $file_type
 		 * @param array $data
@@ -864,7 +830,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * removes whitespace and comments, fixes relative urls etc
-		 *
 		 * @since 4.2.4
 		 * @param string $content
 		 * @param string $file_type
@@ -911,7 +876,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		 * For relative paths: https://css-tricks.com/quick-reminder-about-file-paths/
 		 * Full paths: are returned unchanged
 		 *					start with // or http:// or https://
-		 *
 		 * @since 4.2.4  modified 4.5.5
 		 * @param string $content
 		 * @param string $path
@@ -921,7 +885,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		{
 			/**
 			 * e.g. WPML needs relative paths when using directories for languages
-			 *
 			 * @since 4.8.8
 			 */
 			if( current_theme_supports( 'custom_uploaded_fonts_relative_url' ) )
@@ -944,10 +907,8 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 				/**
 				 * callback function. todo once wp switches to 5.3: make it anonymous again
 				 * remove ../../ from urls and iterate into higher folder from the baseurl
-				 *
 				 * $match[0]: url( path_to_file )
 				 * $match[1]: path_to_file, { ", ', &#8216; - &#8221; } removed and trailing / or \ removed
-				 *
 				 * @since 4.2.4  modified 4.5.5, 4.5.6
 				 * @param array $match
 				 * @return string
@@ -968,8 +929,7 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 					/**
 					 * Check if user enters URL to the root directory (starts with / or \ for windows systems)
 					 * or an absolute URL
-					 *
-					 * e.g. /wp-content/themes/enfold/imgages/xxx.jpg
+					 * e.g. /wp-content/themes/Kar-Sabt/imgages/xxx.jpg
 					 */
 					$start = strpos( $match[0], $match[1] );
 					if( false === $start )
@@ -1020,8 +980,7 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * Minify css content
-		 * ( also copied to enfold\framework\php\class-style-generator.php )
-		 *
+		 * ( also copied to Kar-Sabt\framework\php\class-style-generator.php )
 		 * @since 4.2.4
 		 * @since 5.7							added $no_strip_on_debug
 		 * @param string $css
@@ -1083,7 +1042,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * remove all db keys starting with the $this->db_prefix - this way all files will be generated new on next pageload
 		 * clean up the generated files in the folder
-		 *
 		 * @since 4.2.4
 		 */
 		public function reset_db_asset_list()
@@ -1105,8 +1063,7 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 				$file_group_name = str_replace( $this->db_prefix, '', $result->option_name );
 
 				/**
-				 *
-				 * @used_by					enfold\includes\helper-assets.php  av_delete_asset_switch()		10
+				 * @used_by					Kar-Sabt\includes\helper-assets.php  av_delete_asset_switch()		10
 				 * @since 4.2.4
 				 * @param boolean $delete
 				 * @return boolean
@@ -1147,7 +1104,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * dequeue and deregister scripts
 		 * update: instead of removing the scripts just remove the src attribute. this way the file does not get loaded but dependencies stay intact
-		 *
 		 * @since 4.2.4
 		 * @param string|false $attach_data_to
 		 */
@@ -1188,12 +1144,7 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 							{
 								/**
 								 * Fix a possible bug occurring on some installs - occur ocasionally - reporting "Creating default object from empty value"
-								 * https://kriesi.at/support/topic/clean-enfold-install-with-woocommerce-and-demo-data-results-in-critical-error/
-								 * https://github.com/KriesiMedia/wp-themes/issues/3281
-								 *
 								 * Still occurring - added a check for $enqueued->registered[ $attach_data_to ]
-								 * https://github.com/KriesiMedia/wp-themes/issues/4051
-								 *
 								 * @since 4.8.4
 								 */
 								if( ! isset( $enqueued->registered[ $attach_data_to ]->extra ) )
@@ -1240,7 +1191,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.4
 		 * @param string $registered_path
 		 * @return string
@@ -1262,7 +1212,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * Handler to print inline
-		 *
 		 * @since 4.2.4
 		 */
 		public function inline_print_assets()
@@ -1323,7 +1272,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * Update option and provide a fix for caching plugins
 		 * see https://github.com/pantheon-systems/wp-redis/issues/221
-		 *
 		 * @since 4.7.5.1
 		 * @param string $option
 		 * @param mixed $value
@@ -1341,7 +1289,6 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 		/**
 		 * Delete option and provide a fix for caching plugins
 		 * see https://github.com/pantheon-systems/wp-redis/issues/221
-		 *
 		 * @since 4.7.5.1
 		 * @param string $option
 		 * @return bool
@@ -1356,10 +1303,8 @@ if ( ! class_exists( 'aviaAssetManager', false ) )
 
 		/**
 		 * Fix racing condition in options table
-		 *
 		 * see https://github.com/pantheon-systems/wp-redis/issues/221
 		 * see https://core.trac.wordpress.org/ticket/31245#comment:57
-		 *
 		 * @since 4.7.5.1
 		 * @param string $option
 		 * @param boolean $force_reload
