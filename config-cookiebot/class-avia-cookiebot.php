@@ -12,10 +12,10 @@ namespace enfold\Cookiebot;
  *
  *
  * Implements support for plugin "Cookie banner plugin for WordPress – Cookiebot CMP by Usercentrics" ( https://wordpress.org/plugins/cookiebot/  )
- * Base solution inspired and based on Jan Thiel - see link to support forum
+ * Base solution inspired by community contribution from Jan Thiel.
  *
  *
- * @link https://kriesi.at/support/topic/cookiebot-support-feature-request-with-patch/
+ * @link https://wordpress.org/plugins/cookiebot/
  * @added_by Guenter
  * @since 5.7
  */
