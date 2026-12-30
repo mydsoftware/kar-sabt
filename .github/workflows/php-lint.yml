@@ -101,6 +101,8 @@ jobs:
   dependency-modernization:
     name: Gulp 5 compatibility and dependency audit
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -155,3 +157,17 @@ jobs:
             dev/package-lock.json
             ${{ runner.temp }}/kar-sabt-gulp5-audit.json
           if-no-files-found: warn
+
+      - name: Commit verified dependency updates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev/package.json dev/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Dependency files are already up to date."
+          else
+            git commit -m "Upgrade Gulp and remediate build dependency advisories"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
