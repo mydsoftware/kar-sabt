@@ -279,7 +279,7 @@ if( ! class_exists( 'Avia_Gutenberg', false ) )
 			wp_register_style( 'avia_gutenberg_css', "{$template_url}/config-gutenberg/css/avia_gutenberg{$min_css}.css", array( 'avia-modal-style', 'avia-builder-style' ), $vn );
 			Avia_Builder()->add_registered_admin_style( 'avia_gutenberg_css' );
 
-			if( function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl() )
+			if( function_exists( 'karsabt_is_rtl' ) ? karsabt_is_rtl() : is_rtl() )
 			{
 				wp_register_style( 'avia_gutenberg_rtl_css', "{$template_url}/config-gutenberg/css/avia_gutenberg-rtl{$min_css}.css", array( 'avia_gutenberg_css' ), $vn );
 				Avia_Builder()->add_registered_admin_style( 'avia_gutenberg_rtl_css' );
