@@ -99,19 +99,19 @@ Gallery
 	height:auto;
 }
 
-/* Fix for Chrome https://kriesi.at/support/topic/gallery-thumbnail-layout-issue-on-chromium-based-browsers/  */
+/* Fix for Chrome   */
 .avia-chrome .avia-gallery-thumb{
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
 }
 
-/* @since 4.8.4.1 moved see https://kriesi.at/support/topic/gallery-light-box-not-working/#post-1312261 */
+/* @since 4.8.4.1 moved see  */
 .av-hide-gallery-thumbs .avia-gallery-thumb{
 	display: none;
 }
 
-/* @since 7.1.2 to fix https://kriesi.at/support/topic/gallery-are-far-out/ */
+/* @since 7.1.2 to fix  */
 .avia-gallery-big-wrapper {
 	position: relative;
 }

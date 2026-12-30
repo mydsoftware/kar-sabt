@@ -87,7 +87,7 @@
 					}
 
 					if (big_prev.hasClass('avia-gallery-big-no-crop-thumb')) {
-						//						changed 5.4: https://github.com/KriesiMedia/wp-themes/issues/4028
+						//						changed 5.4: 
 						//						newPrev.css( {'height':big_prev.height(),'width':'auto'} );
 						newPrev.css({ 'height': 'auto', 'width': 'auto', 'max-height': '100%', 'max-width': '100%' });
 					}

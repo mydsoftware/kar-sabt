@@ -1,9 +1,7 @@
 <?php
 /**
  * Google Maps Shortcode
- *
  * Allows to display a Google Map with one or more locations
- *
  * This class does not support post css files
  * ==========================================
  */
@@ -15,13 +13,11 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 	class avia_sc_gmaps extends aviaShortcodeTemplate
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static $map_count = 0;
 
 		/**
-		 *
 		 * @var array
 		 */
 		static $js_vars = array();
@@ -56,7 +52,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 		}
 
 		/**
-		 *
 		 */
 		protected function extra_assets()
 		{
@@ -74,10 +69,8 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -194,7 +187,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 				/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -365,7 +357,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 							'name' 	=> __( 'Link to Google Maps', 'avia_framework' ),
 							'desc' 	=> __( 'Ask visitors before loading the map, for example for data privacy.', 'avia_framework' ),
 							'docu'	=> [
-											'url'	=> 'https://kriesi.at/documentation/enfold/google-map/#loading-the-map-only-with-consent'
 										],
 							'id' 	=> 'google_link',
 							'type' 	=> 'select',
@@ -424,7 +415,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 		/**
 		 * Creates the modal popup for a single entry
-		 *
 		 * @since 4.6.4
 		 * @return array
 		 */
@@ -472,7 +462,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -576,7 +565,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			this array holds the default values for $content and $args.
 		 * @return array				the return array usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -627,7 +615,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @param array $params			this array holds the default values for $content and $args.
 		 * @return array				the return array usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -645,7 +632,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts					array of attributes
 		 * @param string $content				text within enclosing form of shortcode element
 		 * @param string $shortcodename			the shortcode found, when == callback name
@@ -703,7 +689,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 			/**
 			 * Allow to change the conditional display setting - e.g. if user is opt in and allows to connect directly
-			 *
 			 * @since 4.4
 			 * @param string $google_link			'' | 'confirm_link' | 'page_only'
 			 * @param string $context
@@ -838,7 +823,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 				/**
 				 * Allow to filter Google Maps data array
-				 *
 				 * @since 4.4
 				 * @param array $content
 				 * @param string context
@@ -934,7 +918,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 		/**
 		 * Returns the height styling
-		 *
 		 * @since 4.4
 		 * @param string $height
 		 * @return array
@@ -961,7 +944,6 @@ if( ! class_exists( 'avia_sc_gmaps', false ) )
 
 		/**
 		 * Adds the map to the map list and returns the id for the map
-		 *
 		 * @since 4.3.2
 		 * @param array $shortcodes
 		 * @param array $atts

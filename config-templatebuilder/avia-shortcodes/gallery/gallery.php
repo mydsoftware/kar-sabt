@@ -1,7 +1,6 @@
 <?php
 /**
  * Gallery
- *
  * Shortcode that allows to create a gallery based on images selected from the media library
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -15,14 +14,12 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $gallery = 0;
 
 		/**
 		 * Array of WP_Post attachments
-		 *
 		 * @since 4.8.4
 		 * @var array
 		 */
@@ -95,10 +92,8 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -215,7 +210,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -593,7 +587,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -607,7 +600,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -764,7 +756,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 			/**
 			 * Backwards comp. for old elements
-			 *
 			 * @since 5.5
 			 */
 			if( empty( $atts['control_layout'] ) )
@@ -896,7 +887,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -961,7 +951,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 				/**
 				 * Allows to add a custom link class.
 				 * To change the default lightbox image size use above filter avf_alb_lightbox_image_size (added 4.8.2).
-				 *
 				 * @since ????
 				 * @param array $link
 				 * @param WP_Post $attachment
@@ -1063,7 +1052,7 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 				$img_tag = Av_Responsive_Images()->prepare_single_image( $img_tag, $attachment->ID, $html_lazy_loading );
 				$lightbox_attr = Av_Responsive_Images()->html_attr_image_src( $lightbox_img_src, false );
 
-				// @since 4.8.8.2 support for responsive images:  https://kriesi.at/support/topic/missing-scrset-in-alb-gallery/
+				// @since 4.8.8.2 support for responsive images:  
 				$prev_img_tag = "<img width='{$prev[1]}' height='{$prev[2]}' src='{$prev[0]}' title='{$title}' alt='{$alt}' />";
 				$prev_img_tag = Av_Responsive_Images()->prepare_single_image( $prev_img_tag, $attachment->ID, 'enabled' );
 
@@ -1092,8 +1081,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 			$markup_gallery = avia_markup_helper( array( 'context' => 'image', 'echo' => false, 'custom_markup' => $meta['custom_markup'] ) );
 
 			/**
-			 * https://kriesi.at/support/topic/contenturl-or-url-missing-from-rich-snippets/
-			 *
 			 * @since 4.8.9.1
 			 */
 			$post_link = trim( get_the_permalink( get_the_ID() ) );
@@ -1146,7 +1133,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 		/**
 		 * Sample product to source images from in the builder preview / admin, where there is no
 		 * current product. Prefers a published product that actually has gallery images.
-		 *
 		 * @return int
 		 */
 		protected function woo_sample_product_id()
@@ -1180,7 +1166,6 @@ if ( ! class_exists( 'avia_sc_gallery', false ) )
 
 		/**
 		 * Create arrows to scroll image slides
-		 *
 		 * @since 5.5			reroute to aviaFrontTemplates
 		 * @param array $atts
 		 * @return string

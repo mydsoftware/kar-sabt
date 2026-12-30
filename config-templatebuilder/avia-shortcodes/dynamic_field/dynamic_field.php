@@ -1,7 +1,6 @@
 <?php
 /**
  * Custom Field Element
- *
  * @since 6.0
  * @added_by Günter
  */
@@ -32,7 +31,6 @@ if( ! class_exists( 'avia_sc_dynamic_field', false ) )
 
 		/**
 		 * Create the config array for the shortcode button
-		 *
 		 * @since 6.0
 		 */
 		protected function shortcode_insert_button()
@@ -76,10 +74,8 @@ if( ! class_exists( 'avia_sc_dynamic_field', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @since 6.0
 		 * @return void
 		 */
@@ -179,7 +175,6 @@ if( ! class_exists( 'avia_sc_dynamic_field', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 6.0
 		 */
 		protected function register_dynamic_templates()
@@ -199,7 +194,6 @@ if( ! class_exists( 'avia_sc_dynamic_field', false ) )
 								'desc'				=> $desc,
 								'attention'			=> $att1,
 								'docu'				=> [
-															'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#dynamic-content'
 														],
 								'id'				=> 'dynamic_content',
 								'type'				=> 'textarea',
@@ -323,7 +317,6 @@ if( ! class_exists( 'avia_sc_dynamic_field', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 6.0
 		 * @param array $args
 		 * @return array
@@ -391,7 +384,6 @@ if( ! class_exists( 'avia_sc_dynamic_field', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @since 6.0
 		 * @param array $atts					array of attributes
 		 * @param string $content				text within enclosing form of shortcode element
