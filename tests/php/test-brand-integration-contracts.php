@@ -56,5 +56,14 @@ $events_css = kar_sabt_read( 'config-events-calendar/event-mod.css' );
 $events_min_css = kar_sabt_read( 'config-events-calendar/event-mod.min.css' );
 kar_sabt_assert( strpos( $events_css, 'tribe-theme-kar-sabt' ) !== false, 'Events Calendar readable CSS uses the Kar-Sabt theme class' );
 kar_sabt_assert( strpos( $events_min_css, 'tribe-theme-kar-sabt' ) !== false, 'Events Calendar minified CSS uses the Kar-Sabt theme class' );
+kar_sabt_assert( strpos( $events_css, 'tribe-theme-parent-kar-sabt' ) !== false, 'Events Calendar CSS supports Kar-Sabt child themes' );
+
+$dynamic_css = kar_sabt_read( 'css/dynamic-css.php' );
+kar_sabt_assert( strpos( $dynamic_css, '\\karsabt\\styling\\Responsive_Typo()' ) !== false, 'Dynamic CSS calls the migrated responsive typography namespace' );
+kar_sabt_assert( strpos( $dynamic_css, '--karsabt-' ) !== false && strpos( $dynamic_css, '--enfold-' ) !== false, 'Dynamic CSS emits Kar-Sabt variables with legacy custom-property aliases' );
+
+$product_image = kar_sabt_read( 'shortcodes/spiderfly-woocommerce/product_image.php' );
+kar_sabt_assert( strpos( $product_image, 'get_template_directory_uri()' ) !== false, 'Sale badge image URL follows the active parent theme directory' );
+kar_sabt_assert( strpos( $product_image, '/wp-content/themes/enfold/' ) === false, 'Sale badge image URL has no hard-coded legacy theme path' );
 
 echo "All Kar-Sabt static integration-contract checks passed.\n";
