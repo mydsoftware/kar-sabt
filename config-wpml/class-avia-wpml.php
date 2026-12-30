@@ -691,7 +691,7 @@ if( ! class_exists( 'avia_WPML', false ) )
 			{
 				$flag_element = array(
 						'slug'		=> 'header',
-						'name'		=> __( 'Enfold WPML Language Flags', 'avia_framework' ),
+						'name'		=> __( 'Kar-Sabt WPML Language Flags', 'avia_framework' ),
 						'desc'		=> __( 'Show or hide the language flags in the header menus.', 'avia_framework' ),
 						'id'		=> 'wpml_header_lang_flags',
 						'type'		=> 'select',
