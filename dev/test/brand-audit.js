@@ -28,7 +28,6 @@ function walk(dir) {
     const full = path.join(dir, entry.name);
     const relative = path.relative(root, full).replaceAll(path.sep, '/');
     if (relative.startsWith('docs/') || relative.startsWith('tests/') || relative === 'dev/test/brand-audit.js' || relative === 'dev/test/phase3-rebrand-sweep.js') continue;
-    if (relative.startsWith('docs/') || relative.startsWith('tests/') || relative === 'dev/test/brand-audit.js' || relative === 'dev/test/phase3-rebrand-sweep.js') continue;
     if (!textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
     if (/\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|pdf|zip|gz|mo)$/i.test(entry.name)) continue;
 
