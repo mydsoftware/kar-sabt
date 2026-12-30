@@ -99,7 +99,7 @@ jobs:
         run: node dev/test/phase3-rebrand-sweep.js
 
       - name: Scan repository for legacy brand traces
-        run: node dev/test/brand-audit.js
+        run: node dev/test/brand-audit.js --strict
 
   dependency-modernization:
     name: Gulp 5 compatibility and dependency audit
