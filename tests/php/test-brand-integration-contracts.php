@@ -56,6 +56,11 @@ kar_sabt_assert( strpos( $layer_slider, "LS_Config::forceSettings( 'Kar-Sabt'" )
 $layer_slider_config = kar_sabt_read( 'config-layerslider/LayerSlider/assets/classes/class.ls.config.php' );
 kar_sabt_assert( strpos( $layer_slider_config, 'self::$forcedBy[ $key ] = $name;' ) !== false, 'LayerSlider theme label is used as forced-settings attribution, not as an option key' );
 
+
+$events_config = kar_sabt_read( 'config-events-calendar/config.php' );
+kar_sabt_assert( strpos( $events_config, 'function karsabt_events_calendar_theme_classes' ) !== false, 'Events Calendar theme class compatibility helper exists' );
+kar_sabt_assert( strpos( $events_config, "add_filter( 'body_class', 'karsabt_events_calendar_body_class_filter'" ) !== false, 'Events Calendar theme body class filter is registered' );
+
 $events_css = kar_sabt_read( 'config-events-calendar/event-mod.css' );
 $events_min_css = kar_sabt_read( 'config-events-calendar/event-mod.min.css' );
 kar_sabt_assert( strpos( $events_css, 'tribe-theme-kar-sabt' ) !== false, 'Events Calendar readable CSS uses the Kar-Sabt theme class' );
