@@ -167,7 +167,7 @@ function deleteJS()
 	console.log( 'Finished delete minified JS' );
 }
 
-function minifyEnfoldCSS( cb )
+function minifyKarSabtCSS( cb )
 {
 	minifyCSS();
 
@@ -175,7 +175,7 @@ function minifyEnfoldCSS( cb )
 	cb();
 }
 
-function minifyEnfoldJS( cb )
+function minifyKarSabtJS( cb )
 {
 	minifyJS();
 
@@ -183,7 +183,7 @@ function minifyEnfoldJS( cb )
 	cb();
 }
 
-function minifyEnfold( cb )
+function minifyKarSabt( cb )
 {
 	minifyCSS();
 	minifyJS();
@@ -192,7 +192,7 @@ function minifyEnfold( cb )
 	cb();
 }
 
-function deleteEnfoldJS( cb )
+function deleteKarSabtJS( cb )
 {
 	deleteJS();
 
@@ -200,7 +200,7 @@ function deleteEnfoldJS( cb )
 	cb();
 }
 
-function deleteEnfoldCSS( cb )
+function deleteKarSabtCSS( cb )
 {
 	deleteCSS();
 
@@ -208,7 +208,7 @@ function deleteEnfoldCSS( cb )
 	cb();
 }
 
-function deleteEnfold( cb )
+function deleteKarSabt( cb )
 {
 	deleteCSS();
 	deleteJS();
@@ -218,10 +218,10 @@ function deleteEnfold( cb )
 }
 
 
-exports.minifyEnfoldCSS = minifyEnfoldCSS;
-exports.minifyEnfoldJS = minifyEnfoldJS;
-exports.minifyEnfold = minifyEnfold;
+exports.minifyKarSabtCSS = minifyKarSabtCSS;
+exports.minifyKarSabtJS = minifyKarSabtJS;
+exports.minifyKarSabt = minifyKarSabt;
 
-exports.deleteEnfoldCSS = deleteEnfoldCSS;
-exports.deleteEnfoldJS = deleteEnfoldJS;
-exports.deleteEnfold = deleteEnfold;
+exports.deleteKarSabtCSS = deleteKarSabtCSS;
+exports.deleteKarSabtJS = deleteKarSabtJS;
+exports.deleteKarSabt = deleteKarSabt;
