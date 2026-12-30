@@ -28,8 +28,11 @@ if( ! class_exists( __NAMESPACE__ . '\helperCompatUpdate', false ) )
 		return helperCompatUpdate::instance();
 	}
 
-	//	activate class
-	karsabt_helperCompatUpdate();
+	// Activate only when the singleton implementation is available in this distribution.
+	if ( method_exists( helperCompatUpdate::class, 'instance' ) )
+	{
+		karsabt_helperCompatUpdate();
+	}
 
 }
 
