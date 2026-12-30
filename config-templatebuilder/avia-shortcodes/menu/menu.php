@@ -308,7 +308,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 			 * ===========
 			 */
 
-			$desc  = __( 'Color schemes are set in Enfold > General Styling.', 'avia_framework' );
+			$desc  = __( 'Color schemes are set in Kar-Sabt > General Styling.', 'avia_framework' );
 			$desc .= ' <a target="_blank" href="' . admin_url( 'admin.php?page=avia#goto_styling' ) . '">';
 			$desc .= __( 'Open General Styling', 'avia_framework' ) . '</a>';
 
