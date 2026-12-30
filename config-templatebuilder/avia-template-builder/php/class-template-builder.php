@@ -2459,7 +2459,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			/**
 			 * @since 4.2.3 we support columns in rtl order (before they were ltr only). To be backward comp. with old sites use this filter.
 			 */
-			$is_theme_rtl = function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl();
+			$is_theme_rtl = function_exists( 'karsabt_is_rtl' ) ? karsabt_is_rtl() : ( function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl() );
 
 			if( $is_theme_rtl && ( 'yes' == apply_filters( 'avf_rtl_column_support', 'yes' ) ) )
 			{
