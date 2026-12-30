@@ -1,8 +1,10 @@
 <?php
 if( ! defined( 'ABSPATH' ) )	{	exit;	}	// Exit if accessed directly
 
+/*
  * Rank Math SEO Integration
  * =========================
+ *
  * @since 5.0
  */
 
@@ -14,6 +16,7 @@ if( ! defined('RANK_MATH_VERSION') && ! class_exists( 'RankMath', false ) )
 if( ! function_exists('avia_rank_math_register_assets' ) )
 {
 	/**
+	 *
 	 * @since 5.0
 	 */
 	function avia_rank_math_register_assets()
@@ -30,6 +33,7 @@ if( ! function_exists('avia_rank_math_register_assets' ) )
 		/**
 		 * Our analytics script extends the Layout Builder script - only add it where the builder is loaded.
 		 * Hooked with priority 20 so the builder (priority 10) has registered its script already.
+		 *
 		 * @since 8.3
 		 */
 		if( ! wp_script_is( 'avia_builder_js', 'registered' ) )
@@ -65,6 +69,7 @@ if( ! function_exists( 'avia_rank_math_register_toc_widget' ) )
 	/**
 	 * Notifies Rank Math that the theme contains a TOC widget or element.
 	 * https://rankmath.com/kb/table-of-contents-not-detected/
+	 *
 	 * @since 5.0
 	 * @param array $toc_plugins
 	 * @return array
@@ -82,7 +87,10 @@ if( ! function_exists( 'avia_rank_math_register_toc_widget' ) )
 if( ! function_exists( 'avia_rank_math_extract_shortcodes_attachment_ids' ) )
 {
 	/**
+	 *
 	 * Enable Rank Math to index ALB elements containing images.
+	 * 
+	 *
 	 * @since 5.7
 	 * @param array $elements
 	 * @param string $content
@@ -150,7 +158,9 @@ if( ! function_exists( 'avia_rank_math_extract_shortcodes_attachment_ids' ) )
 if( ! function_exists( 'avia_rank_math_sitemap_url_images' ) )
 {
 	/**
+	 *
 	 * Filter images to be included for the post in XML sitemap.
+	 *
 	 * @param array $images  Array of image items.
 	 * @param int   $post_id ID of the post.
 	 */
@@ -271,6 +281,7 @@ if( ! function_exists( 'avia_rank_math_sitemap_url_images' ) )
 			}
 
 			/**
+			 *
 			 * @param array $elements
 			 * @param int $post_id
 			 * @return array
@@ -298,7 +309,9 @@ if( ! function_exists( 'avia_rank_math_sitemap_url_images' ) )
 if( ! function_exists( 'avia_rank_math_get_shortcodes_by_name' ) )
 {
 	/**
+	 *
 	 * @since 5.7
+	 *
 	 * @param string $shortcode_name
 	 * @param string $content
 	 * @return bool|string
@@ -321,7 +334,9 @@ if( ! function_exists( 'avia_rank_math_get_shortcodes_by_name' ) )
 if( ! function_exists( 'avia_rank_math_process_shortcode_for_thumbnails' ) )
 {
 	/**
+	 *
 	 * @since 5.7
+	 *
 	 * @param string $shortcode_name
 	 * @param string $shortcode_content
 	 * @return array
