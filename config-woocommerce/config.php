@@ -150,7 +150,7 @@ add_filter( 'body_class', 'avia_woocommerce_add_body_classes', 10, 2 );
 if( ! function_exists( 'avia_woocommerce_ignore_duplicate_post_types' ) )
 {
 	/**
-	 * WooCommerce has its own duplicate product logic - remove Enfold link
+	 * WooCommerce has its own duplicate product logic - remove Kar-Sabt link
 	 *
 	 * @since 5.6.9
 	 * @param array $post_types
@@ -310,7 +310,7 @@ if( ! function_exists( 'avia_woocommerce_product_gallery_support_setup' ) )
 		if( 'wc_30_gallery' == $options['product_gallery'] )
 		{
 			add_theme_support( 'wc-product-gallery-zoom' );
-				//	uncomment the following line if you want default WooCommerce lightbox - else Enfold lightbox will be used
+				//	uncomment the following line if you want default WooCommerce lightbox - else Kar-Sabt lightbox will be used
 //			add_theme_support( 'wc-product-gallery-lightbox' );
 			add_theme_support( 'wc-product-gallery-slider' );
 			add_theme_support( 'avia-wc-30-product-gallery-feature' );
@@ -391,7 +391,7 @@ if( ! function_exists( 'avia_woocommerce_lazy_load' ) )
 {
 	/**
 	 * Remove default 'loading' attribute
-	 * We hook before Enfold to remove lazy attribute
+	 * We hook before Kar-Sabt to remove lazy attribute
 	 *
 	 * @since 4.8.6.3
 	 * @param array $attr
@@ -3646,7 +3646,7 @@ if( ! function_exists( 'avia_wc_get_default_catalog_order_by' ) )
 	/**
 	 * Returns the default settings for catalog order by and clears any set filter hook by this function
 	 *
-	 * With Enfold 4.7.6.4 default $order extended to be equal to WC()->query->get_catalog_ordering_args()
+	 * With Kar-Sabt 4.7.6.4 default $order extended to be equal to WC()->query->get_catalog_ordering_args()
 	 *
 	 * @since ????
 	 * @return array
@@ -3813,7 +3813,7 @@ add_filter( 'woocommerce_get_settings_checkout' , 'avia_wc_filter_terms_page_sel
 
 
 /**
- * Force WC images in widgets to have Enfold default image size
+ * Force WC images in widgets to have Kar-Sabt default image size
  * ============================================================
  *
  * @since 4.4.2
