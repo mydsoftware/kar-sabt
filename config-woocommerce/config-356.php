@@ -2,7 +2,7 @@
 /**
  * File is valid for WC < 3.5.7
  *
- * Logic for sortig has changed - not sure when - tested and changed for Enfold with 3.5.7
+ * Logic for sortig has changed - not sure when - tested and changed for Kar-Sabt with 3.5.7
  * =======================================================================================
  *
  */
@@ -164,7 +164,7 @@ if( ! function_exists( 'avia_woocommerce_product_gallery_support_setup' ) )
 		if( 'wc_30_gallery' == $options['product_gallery'] )
 		{
 			add_theme_support( 'wc-product-gallery-zoom' );
-				//	uncomment the following line if you want default WooCommerce lightbox - else Enfold lightbox will be used
+				//	uncomment the following line if you want default WooCommerce lightbox - else Kar-Sabt lightbox will be used
 //			add_theme_support( 'wc-product-gallery-lightbox' );
 			add_theme_support( 'wc-product-gallery-slider' );
 			add_theme_support( 'avia-wc-30-product-gallery-feature' );
@@ -2357,7 +2357,7 @@ if( ! function_exists( 'avia_wc_filter_terms_page_selection' ) )
 }
 
 /**
- * Force WC images in widgets to have Enfold default image size
+ * Force WC images in widgets to have Kar-Sabt default image size
  *
  * @since 4.4.2
  * @added_by Günter
