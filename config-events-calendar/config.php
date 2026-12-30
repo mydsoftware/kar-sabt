@@ -14,6 +14,61 @@ define( 'AVIA_EVENT_PATH', AVIA_BASE . 'config-events-calendar/' );
 
 include( 'event-mod-css-dynamic.php');
 
+/**
+ * Provide stable theme body classes for The Events Calendar.
+ *
+ * The plugin only adds its legacy theme classes for selected compatibility
+ * cases; Kar-Sabt styles require these classes for every event view.
+ *
+ * @param array       $classes   Existing body classes.
+ * @param string|null $template  Parent theme directory slug.
+ * @param string|null $stylesheet Active stylesheet directory slug.
+ * @return array
+ */
+if( ! function_exists( 'karsabt_events_calendar_theme_classes' ) )
+{
+	function karsabt_events_calendar_theme_classes( $classes, $template = null, $stylesheet = null )
+	{
+		$template   = null === $template ? get_option( 'template' ) : $template;
+		$stylesheet = null === $stylesheet ? get_option( 'stylesheet' ) : $stylesheet;
+
+		if( empty( $template ) )
+		{
+			return $classes;
+		}
+
+		if( $template === $stylesheet )
+		{
+			$classes[] = 'tribe-theme-' . sanitize_html_class( $template );
+		}
+		else
+		{
+			$classes[] = 'tribe-theme-parent-' . sanitize_html_class( $template );
+			$classes[] = 'tribe-theme-child-' . sanitize_html_class( $stylesheet );
+		}
+
+		return array_values( array_unique( $classes ) );
+	}
+}
+
+if( ! function_exists( 'karsabt_events_calendar_body_class_filter' ) )
+{
+	function karsabt_events_calendar_body_class_filter( $classes )
+	{
+		$is_event_view = function_exists( 'tribe_is_event_query' ) && tribe_is_event_query();
+		$is_event_view = $is_event_view || is_singular( 'tribe_events' ) || is_post_type_archive( 'tribe_events' );
+
+		if( ! $is_event_view )
+		{
+			return $classes;
+		}
+
+		return karsabt_events_calendar_theme_classes( $classes );
+	}
+
+	add_filter( 'body_class', 'karsabt_events_calendar_body_class_filter', 20, 1 );
+}
+
 
 //register my own styles
 if( ! function_exists( 'avia_events_register_assets' ) )
