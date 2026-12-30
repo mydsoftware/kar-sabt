@@ -1,6 +1,7 @@
 <?php
 /**
  * Grid Row
+ *
  * Shortcode which adds multiple Grid Rows below each other to create advanced grid layouts. Cells can be styled individually
  */
 
@@ -16,6 +17,7 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 	{
 
 		/**
+		 *
 		 * @var int
 		 */
 		static $count = 0;
@@ -75,8 +77,10 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -197,6 +201,7 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -390,11 +395,13 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
 		public function editor_element( $params )
 		{
+/*
 			$params['content'] = trim($params['content']);
 			if(empty($params['content'])) $params['content'] = '[av_cell_one_half first][/av_cell_one_half] [av_cell_one_half][/av_cell_one_half]';
 */
@@ -491,6 +498,7 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 
 		/**
 		 * Create custom stylings
+		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -529,6 +537,7 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 
 			/**
 			 * Removed option, allows to place top of folded container from screen top when top of container unvisible
+			 *
 			 * @since 5.6
 			 * @param int $avf_fold_top_offset
 			 * @param array $atts
@@ -659,6 +668,7 @@ if( ! class_exists( 'avia_sc_grid_row', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
