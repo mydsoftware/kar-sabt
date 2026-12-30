@@ -7,12 +7,21 @@ const css = require('../gulpfile_data_css.js');
 const js = require('../gulpfile_data_js.js');
 const gulpTasks = require('../gulpfile.js');
 const packageJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+const bundlePackage = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package_bundle_gulp.json'), 'utf8'));
 
 test('Kar-Sabt build metadata is rebranded and testable', () => {
   assert.equal(packageJson.name, 'kar-sabt-build-tools');
   assert.equal(packageJson.author, 'MYD Software');
   assert.equal(packageJson.scripts.test, 'node --test');
   assert.equal(packageJson.engines.node, '>=18');
+});
+
+test('bundled build manifest has independent Kar-Sabt metadata and executable scripts', () => {
+  assert.equal(bundlePackage.name, 'kar-sabt-build-bundle');
+  assert.equal(bundlePackage.author, 'MYD Software');
+  assert.equal(bundlePackage.scripts.test, 'node --test');
+  assert.equal(bundlePackage.scripts.gbuild, 'gulp minifyKarSabt');
+  assert.equal(bundlePackage.devDependencies.gulp, '5.0.1');
 });
 
 test('CSS build configuration exports non-empty groups', () => {
