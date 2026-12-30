@@ -174,3 +174,98 @@ jobs:
             git commit -m "Upgrade Gulp and remediate build dependency advisories"
             git push origin HEAD:${{ github.ref_name }}
           fi
+
+  wordpress-runtime:
+    name: WordPress install, theme activation and integration smoke
+    runs-on: ubuntu-22.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+          MYSQL_USER: wordpress
+          MYSQL_PASSWORD: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, gd, intl, mbstring, mysqli, xml, zip
+          coverage: none
+
+      - name: Install WP-CLI
+        run: |
+          curl -fsSLo wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          php wp-cli.phar --info
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+
+      - name: Install WordPress
+        env:
+          WP_PATH: ${{ runner.temp }}/wordpress
+        run: |
+          wp core download --path="$WP_PATH"
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306 --skip-check
+          wp core install --path="$WP_PATH" --url=http://127.0.0.1:8080 --title="Kar-Sabt CI" --admin_user=ci-admin --admin_password="KarSabt-CI-Only-2026!" --admin_email=ci@example.invalid --skip-email
+
+      - name: Install Kar-Sabt theme and MYD Site Core
+        env:
+          WP_PATH: ${{ runner.temp }}/wordpress
+        run: |
+          mkdir -p "$WP_PATH/wp-content/themes/kar-sabt" "$WP_PATH/wp-content/plugins/myd-site-core"
+          rsync -a --exclude=.git "$GITHUB_WORKSPACE/" "$WP_PATH/wp-content/themes/kar-sabt/"
+          rsync -a "$GITHUB_WORKSPACE/myd-site-core/" "$WP_PATH/wp-content/plugins/myd-site-core/"
+          wp theme activate kar-sabt --path="$WP_PATH"
+          wp plugin activate myd-site-core --path="$WP_PATH"
+
+      - name: Verify theme bootstrap and migrated typography
+        env:
+          WP_PATH: ${{ runner.temp }}/wordpress
+        run: |
+          wp eval --path="$WP_PATH" 'if ( get_template() !== "kar-sabt" ) { fwrite(STDERR, "Unexpected template slug\n"); exit(1); }'
+          wp eval --path="$WP_PATH" 'if ( ! function_exists("karsabt_is_rtl") ) { fwrite(STDERR, "Missing karsabt_is_rtl\n"); exit(1); }'
+          wp eval --path="$WP_PATH" 'if ( ! function_exists("\\karsabt\\styling\\Responsive_Typo") ) { fwrite(STDERR, "Missing responsive typography function\n"); exit(1); }'
+          wp eval --path="$WP_PATH" 'if ( ! class_exists("KAR_SABT_Core") ) { fwrite(STDERR, "MYD Site Core did not bootstrap\n"); exit(1); }'
+
+      - name: Verify Gutenberg missing-asset guard
+        env:
+          WP_PATH: ${{ runner.temp }}/wordpress
+        run: |
+          wp eval --path="$WP_PATH" 'if ( WP_Block_Type_Registry::get_instance()->is_registered("enfold/custom-text-block") ) { fwrite(STDERR, "Missing Gutenberg assets must not register the legacy block\n"); exit(1); }'
+
+      - name: Install The Events Calendar and verify parent/child theme classes
+        env:
+          WP_PATH: ${{ runner.temp }}/wordpress
+        run: |
+          wp plugin install the-events-calendar --activate --path="$WP_PATH"
+          wp eval --path="$WP_PATH" '$classes = Tribe__Events__Templates::theme_body_class(array()); if ( ! in_array("tribe-theme-kar-sabt", $classes, true) ) { fwrite(STDERR, "Parent theme class missing: " . implode(" ", $classes) . "\n"); exit(1); }'
+          mkdir -p "$WP_PATH/wp-content/themes/kar-sabt-child"
+          printf '%s\n' '/*' 'Theme Name: Kar-Sabt Child' 'Template: kar-sabt' '*/' > "$WP_PATH/wp-content/themes/kar-sabt-child/style.css"
+          wp theme activate kar-sabt-child --path="$WP_PATH"
+          wp eval --path="$WP_PATH" '$classes = Tribe__Events__Templates::theme_body_class(array()); if ( ! in_array("tribe-theme-parent-kar-sabt", $classes, true) ) { fwrite(STDERR, "Parent class missing for child theme: " . implode(" ", $classes) . "\n"); exit(1); }'
+
+      - name: Render WordPress front page
+        env:
+          WP_PATH: ${{ runner.temp }}/wordpress
+        run: |
+          php -S 127.0.0.1:8080 -t "$WP_PATH" > "$RUNNER_TEMP/kar-sabt-wordpress.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ -o "$RUNNER_TEMP/kar-sabt-home.html"; then break; fi
+            sleep 2
+          done
+          test -s "$RUNNER_TEMP/kar-sabt-home.html"
+          ! grep -qi 'Fatal error\|Uncaught Error' "$RUNNER_TEMP/kar-sabt-home.html"
+          grep -qi 'Kar-Sabt' "$RUNNER_TEMP/kar-sabt-home.html"
