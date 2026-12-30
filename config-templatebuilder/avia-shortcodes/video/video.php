@@ -1,9 +1,7 @@
 <?php
 /**
  * Video
- *
  * Shortcode which display a video
- *
  * @since ????
  * @since 4.8.9 - complete refactored code
  */
@@ -55,10 +53,8 @@ if( ! class_exists( 'avia_sc_video', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -182,7 +178,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -380,7 +375,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -405,7 +399,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -446,14 +439,11 @@ if( ! class_exists( 'avia_sc_video', false ) )
 			$atts = shortcode_atts( $default, $atts, $this->config['shortcode'] );
 
 			/**
-			 * Bugfix: value is stored with leading , - https://github.com/KriesiMedia/wp-themes/issues/4104
+			 * Bugfix: value is stored with leading , - 
 			 * Caused because the video buttons also have hidden fields with same name for src, attachment, attachment_size and
 			 * these are stored in an array in js on modal close -> ,,,x.
-			 *
 			 * Hackish fix is to take the last entry.
-			 *
 			 * Fixed with 5.6 by removing the double attributes in modal popup. It needs to upload the image again !!!
-			 *
 			 * @since 5.6
 			 */
 			$tmp_val = explode( ',', $atts['attachment'] );
@@ -568,7 +558,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -597,7 +586,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 				/**
 				 * Activate a custom lightbox to show video.
 				 * In frontend hook into trigger 'avia-open-video-in-lightbox' (<a> tag containing link to video) to load video in your lightbox
-				 *
 				 * @since 4.6.3
 				 * @param array $atts array of attributes
 				 * @param string $content text within enclosing form of shortcode element
@@ -773,7 +761,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 			/**
 			 * Allow plugins to change output in case they want to handle it by themself.
 			 * They must return the complete HTML structure.
-			 *
 			 * @since 4.5.7.2
 			 * @since 4.8.7							added $element_styling
 			 * @param string $output
@@ -794,7 +781,6 @@ if( ! class_exists( 'avia_sc_video', false ) )
 		 * Check for valid HTML5 videos and return split info to build html.
 		 * Only given HTML 5 video sources are returned.
 		 * If no one found return false
-		 *
 		 * @since 4.8
 		 * @since 4.8.9						modified to return false if no HTML5 found
 		 * @param array $source_files

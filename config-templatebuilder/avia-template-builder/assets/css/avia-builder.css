@@ -394,7 +394,7 @@ body.avia-noscroll-box{
 	visibility: hidden;
 }
 
-.avia-expanded:not(.rtl):not(.enfold-force-rtl) .avia-fixed-controls,
+.avia-expanded:not(.rtl):not(.:is(.karsabt-force-rtl, .enfold-force-rtl)) .avia-fixed-controls,
 html:not([dir="rtl"]) .avia-expanded .avia-fixed-controls {
 	position: fixed;
 	top: 0px;
@@ -409,7 +409,7 @@ html:not([dir="rtl"]) .avia-expanded .avia-fixed-controls {
 
 html[dir="rtl"] .avia-expanded .avia-fixed-controls,
 body.rtl .avia-expanded .avia-fixed-controls,
-body.enfold-force-rtl .avia-expanded .avia-fixed-controls {
+body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-expanded .avia-fixed-controls {
 	position: fixed;
 	top: 0px;
 	left: 16px;
@@ -445,7 +445,7 @@ body.enfold-force-rtl .avia-expanded .avia-fixed-controls {
 
 html[dir="rtl"] .avia-fixed-controls #publish,
 body.rtl .avia-fixed-controls #publish,
-body.enfold-force-rtl .avia-fixed-controls #publish {
+body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #publish {
 	float: right;
 	margin-right: 0;
 	margin-left: 4px;
@@ -461,7 +461,7 @@ body.enfold-force-rtl .avia-fixed-controls #publish {
 
 html[dir="rtl"] .avia-fixed-controls #post-preview,
 body.rtl .avia-fixed-controls #post-preview,
-body.enfold-force-rtl .avia-fixed-controls #post-preview {
+body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #post-preview {
 	float: right;
 	margin-right: 0;
 	margin-left: 4px;
@@ -696,14 +696,11 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	opacity: 1;
 }
 
-/*
  * Tooltips.
- *
  * Drawn in the top layer as a popover (see avia-tooltip.js), which is why there is no z-index here:
  * nothing on the page can be in front of it, and no ancestor can clip it. The reset below is against
  * the browser's own popover styling - a popover is centred in the viewport with a border and a
  * background of its own until told otherwise, and the script writes the position it should have.
- *
  * Every rule is tied to the popover attribute rather than the class alone. The frontend shortcode
  * stylesheet is loaded in here as well so element previews look right, and it styles .avia-tooltip
  * for its own, absolutely positioned tooltip - at the same weight and later in the order, so on the
@@ -744,7 +741,6 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	border:none;
 }
 
-/*
  * The script writes left, so that the arrow points at the element wherever the box had to go - and
  * the margin is cleared for the same reason the box clears its own: the frontend stylesheet nudges
  * this arrow sideways to suit its own centring, which would take the arrow back off the element.
@@ -761,9 +757,7 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	overflow: hidden;
 }
 
-/*
  * The hints on the panel's own row of icons, drawn smaller than the rest.
- *
  * Those name a button in a word or two, where the others describe an element in a sentence or more -
  * so this one is sized to its text instead of being held at a fixed width, which would otherwise
  * draw a 140px box around the word "Fullscreen".
@@ -777,9 +771,7 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	white-space: nowrap;
 }
 
-/*
  * A hint is something to read, never something to point at.
- *
  * Both of these open on hover, and the arrow reaches twenty pixels past the box towards whatever the
  * hint belongs to - so without this the top of that element is covered by its own hint. Pointing at
  * it then means pointing at the hint instead, which drops the hover: on the sorting icon that closed
@@ -806,9 +798,7 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 
 }
 
-/*
  * Hands the builder the whole screen - see avia-panel-fullscreen.js.
- *
  * Shown only once it has been moved into the panel row, which settles two things at once. It is
  * written into the markup beside the sorting menu, nowhere near where it belongs, so this keeps it
  * from appearing in the corner of the builder for a moment on every page load. And it means the
@@ -833,7 +823,6 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	display: block;
 }
 
-/*
  * Switched on, it is filled with whatever colour the admin is wearing - the same token the admin
  * colour scheme gives its primary buttons, so it matches the Save button of the screen it sits on
  * rather than a blue of our own.
@@ -848,7 +837,6 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	background-color: #fff;
 }
 
-/*
  * While the builder is expanded, the sorting dropdown and the hotkey info are moved into this row
  * next to the publish/preview/close buttons (see avia-element-behavior.js). Laying the row out with
  * flex means nothing in it needs coordinates of its own: it stays correct in both editors, in every
@@ -860,7 +848,6 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	gap: 6px;
 }
 
-/*
  * The extra class is carried by the elements themselves (added when they are moved into the row) so
  * these win outright. Both are pinned into a corner with their own coordinates by the base and the
  * block editor stylesheet, and those have to be neutralised here or they leave the row and reappear
@@ -869,7 +856,6 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 .avia-fixed-controls .avia-alb-panel-row > #avia-sort-list-dropdown.avia-in-panel-row,
 .avia-fixed-controls .avia-alb-panel-row > .avia-alb-fullscreen.avia-in-panel-row,
 .avia-fixed-controls .avia-alb-panel-row > .avia-hotkey-info.avia-in-panel-row{
-	/*
 	 * relative, not static: these draw their icon with an inset ::before, which would otherwise take
 	 * the whole panel as its containing block and paint the glyph centred in the middle of it.
 	 */
@@ -997,13 +983,10 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	opacity: 0.5;
 }
 
-/*
  * Element icons - inlined svg rather than a linked bitmap, so the glyph takes its
  * colour from here instead of carrying it in the file. 20px keeps the picker and the
  * canvas laid out exactly as the 20x20 pngs did.
- *
  * The img rules above still apply to icons registered by plugins, which stay <img>.
- *
  * @since 8.0
  */
 .avia-element-icon{
@@ -1025,9 +1008,7 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	color: var( --av-ui-icon-hover );
 }
 
-/*
  * Icon and name as one row - see the avia-element-head wrapper in class-shortcode-template.php.
- *
  * These used to be two inline-blocks with the icon pushed down 6px to look centred, which only held
  * while the name stayed on one line: a name that wrapped, or the description some elements add after
  * it, left the icon sitting against the first line instead of the block. Aligning them properly is
@@ -1052,9 +1033,7 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	margin-top:15px;
 }
 
-/*
  * The box around an element that draws its own preview.
- *
  * Elements without a preview are drawn inside a container of their own, which is what makes the icon
  * and name read as belonging to the thing below them. Those with a preview - a text block, a heading,
  * an image - replace that container to make room for it, so their name sat above a separate box with
@@ -1073,7 +1052,6 @@ div .avia-template-save-button-inner ul li .avia-delete-template.preloading:hove
 	color:#111;
 }
 
-/*
  * A plugin may still register an svg through the <img> fallback, and the catch-all
  * rule near the top of this file would blow it up to 1500px. Element icons are a
  * known size, so pin them.
@@ -1226,7 +1204,6 @@ div .avia_sorthandle{
     box-shadow: none;
 }
 
-/*
  * The buttons flow in a single row - order decides where they sit, so no button
  * needs to know the width of the ones before it. Hidden buttons (.av-no-drag-drop)
  * drop out of the flow on their own and the rest closes the gap.
@@ -1584,7 +1561,6 @@ div .avia_inner_shortcode .avia_image_container img{
 	font-size: 11px;
 }
 
-/*
  * Once it carries a label the button is no longer a 24px square, it is as wide as its text with the
  * glyph in the gutter the padding above reserves. The layer that draws the glyph is pinned to all
  * four edges and centres it, so left to itself it centres over the whole button and the icon lands
@@ -1684,7 +1660,6 @@ div .avia_layout_column .avia_sortable_element:hover .avia_hidden_bg_box {
 	color: #666;
 }
 
-/*
  * The icon font's glyphs - the lock on a locked element and its kin - drawn at the size of the text
  * around them. Element icons are excluded: they are artwork with a size of their own, and this rule
  * outranks it, so without the exclusion they collapse to one em and take a hardcoded grey with them.
@@ -1740,7 +1715,6 @@ opacity: 0;
     top: calc( ( var(--av-handle-btn-size) + 7px )* -1);
     right: 0px;
     left: 0px;
-    /*
      * Solid, and no backdrop-filter: a blur gives every element's handle - and the element beside
      * it - a compositing layer of its own, two per element on the canvas. A page of a hundred
      * elements then had two hundred layers to re-sync with every change in a settings window,
@@ -2009,7 +1983,6 @@ div .avia-element-tiny_mce iframe{
 	padding: 0 7px 0 27px;
 }
 
-/*
  * Both of these are as wide as their words with the glyph in the gutter the padding above reserves,
  * and the layer that draws the glyph is pinned to all four edges - so left alone it centres the icon
  * over the middle of the button, on top of the label. Confining it to that gutter puts it back.
@@ -3206,7 +3179,6 @@ a.avia-modal-toggle-title.active-modal-toggles{
 .avia-modal-toggle-container.avia-modal-toggle-ready.avia-modal-section_headers a.avia-modal-toggle-title svg{
 	display: none;
 }
-/*
 A section alone in its tab stays open, so its title is a header rather than a
 control - drawn like the section_headers layout, whatever layout is chosen.
 */
@@ -3266,7 +3238,6 @@ a.avia-modal-toggle-title span {
 	font-weight: normal;
 }
 
-/*
 modified marker: a dot on any toggle holding a value that differs from what a
 freshly inserted element would have. The flag is set on the field container
 (.av-option-modified) - by php while the modal is built, and by javascript while
@@ -3291,7 +3262,6 @@ rule above, which would otherwise force it back to a full width block.
 	background: #008ec2;
 }
 
-/*
 The dot is deliberately small, which would leave a hover target too fiddly to
 aim at for the hint it carries. This reaches eight pixels past it on every side
 without drawing anything, giving a 24px target around an 8px mark.
@@ -3305,7 +3275,6 @@ without drawing anything, giving a 24px target around an 8px mark.
 	left: -8px;
 }
 
-/*
 The type selector is needed to beat the generic "a.avia-modal-toggle-title span"
 rule above, which would otherwise force the dot back to a full width block.
 */
@@ -3317,7 +3286,6 @@ a.avia-modal-toggle-title span.av-option-modified-dot {
 	display: block;
 }
 
-/*
 An open toggle is painted solid blue in the default layout and stays grey in
 section_headers - a dark dot is the one colour that holds up on both, where the
 blue used elsewhere would sink into the open bar.
@@ -3326,7 +3294,6 @@ blue used elsewhere would sink into the open bar.
 	background: #000000cc;
 }
 
-/*
 A section's dot is also its reset: under the pointer it becomes a white x on a red
 disc, twice its size around the same centre. Only where there is a pointer that can
 hover - on touch the dot stays a dot. The selector is as long as the rules above,
@@ -3361,7 +3328,6 @@ a.avia-modal-toggle-title span.av-option-modified-dot.av-section-reset-busy {
 	cursor: progress;
 }
 
-/*
 Tab titles carry the same marker, so a changed value can be found from the tab
 row. Driven by a class rather than :has() because the fields sit in a different
 branch of the modal than the title does.
@@ -4187,10 +4153,8 @@ a.avia-toggle-visibility:hover{
 	z-index: -1;
 }
 
-/*
  * The colour of an element is shown as a dot until it is hovered, and then it gives way to the
  * buttons that appear in the same corner.
- *
  * A cell is left out of that. It carries the column class as well, so it used to fade its dot too -
  * but a cell keeps its dot beside the size label at the other end of the row, where no button ever
  * appears, so it was making room for nothing and the colour disappeared exactly when it was being
@@ -4272,7 +4236,6 @@ a.avia-toggle-visibility:hover{
     top: 14px;
 }
 
-/*
  * Same as the labelled add buttons above: this one is as wide as its words with the glyph in the
  * gutter its padding reserves, and the layer that draws the glyph is pinned to all four edges - so
  * left alone it centres the plus over the middle of the button, on top of "Add Tab". Confining it to
@@ -4640,7 +4603,7 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
    cell - and a mask on the element would clip that away with the glyph.
 
    Colours are the ones the sprites were drawn in: black at low opacity resting,
-   Enfold blue on hover, and the delete red for anything destructive.
+   Kar-Sabt blue on hover, and the delete red for anything destructive.
 
    @since 8.0
    ---------------------------------------------------------------------------- */
@@ -4649,11 +4612,9 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	--av-ui-icon-hover: #278ab7;
 	--av-ui-icon-danger: #cb4a1f;
 
-	/*
 	 * One knob for every icon in the builder. The width and height inside each svg
 	 * file are only the intrinsic size a browser falls back to - these win over them,
 	 * so the files never need touching to change the scale.
-	 *
 	 * The element icons sit at 32px: they label a button in the picker and carry the
 	 * element name on the canvas, so they read as artwork rather than as controls -
 	 * and on the canvas they are the only thing distinguishing one row from the next.
@@ -4664,16 +4625,13 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	--av-element-icon-size: 32px;
 }
 
-/*
  * What an element holds, listed under its name on the canvas - see editor_element_items() in
  * class-shortcode-template.php.
- *
  * Set quieter and smaller than the name: it answers "which accordion is this" at a glance, and the
  * moment it competes with the element name it stops doing that. One line only - a long list turns a
  * canvas of elements back into a wall of text, which is what the icons were meant to fix.
  */
 .avia_inner_shortcode .avia-element-items{
-	/*
 	 * Centred to sit under the element name above it, and allowed to wrap: a chip cut in half by the
 	 * edge of the element says less than no chip at all, and the count past the cap keeps the row
 	 * short enough that wrapping stays rare.
@@ -4686,7 +4644,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	color: #888;
 }
 
-/*
  * Each item is its own span, so it can be drawn as a thing rather than as a run of words - which is
  * what makes four field names read as four fields. Spacing is the container's gap, not a character
  * written between them.
@@ -4703,7 +4660,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	border-style: dashed;
 }
 
-/*
  * The items themselves, when there is wording either side of them. It exists only to be the thing a
  * live update rebuilds, so it hands its children straight to the row above and takes up no space of
  * its own - the chips stay in one row with the sentence rather than forming a row inside it.
@@ -4712,7 +4668,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	display: contents;
 }
 
-/*
  * Wording of the element's own that belongs with the items - the text a Headline Rotator keeps either
  * side of the words it cycles through. Left unboxed on purpose: it is the sentence around the items,
  * not another one of them, and drawing it as a chip would say the opposite.
@@ -4728,16 +4683,12 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	display: none;
 }
 
-/*
  * The first lines of a code block, as written.
- *
  * Clipped rather than scrolled: the canvas is scanned, and a box that scrolls invites the reader to
  * work through it. The server sends only the first lines anyway - this holds the height while the
  * live update, which sends what is being typed, is longer than that.
  */
-/*
  * The share buttons an element offers, drawn as the icons themselves.
- *
  * Every network the element knows is drawn and the stylesheet keeps the chosen ones. A checkbox that
  * is off leaves its class ending in nothing - avia-share_svg__facebook- with no value after it - and
  * that is what the rule below reads. It works for any network without naming one, and it keeps up as
@@ -4759,7 +4710,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	display: none;
 }
 
-/*
  * Shown only when its checkbox carries a value. Unticked reads two ways depending on who drew it -
  * the server leaves the class ending in nothing after the dash, the canvas empties the attribute
  * altogether when it rewrites it - so the rule turns icons on rather than off, and neither form of
@@ -4769,7 +4719,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	display: block;
 }
 
-/*
  * Where the blog's own set is chosen, shown only while the element follows it. Quiet, because it is a
  * note about where a setting lives rather than part of what the element will render.
  */
@@ -4798,13 +4747,10 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	fill: currentColor;
 }
 
-/*
  * The pictures an element holds, shown as they are.
- *
  * Drawn like the previews in the element window - a square on a light ground with a hairline round it -
  * so the canvas and the window that fills it look like the same thing, only smaller. A gallery is told
  * from the one below it by what is in it, which no amount of naming achieves.
- *
  * The first few only, with a count for the rest: this is a glance, and a row that wraps for three lines
  * stops being one.
  */
@@ -4856,7 +4802,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	text-overflow: ellipsis;
 }
 
-/*
  * An element that can take its content from two places draws both and hides one, so that flipping the
  * setting in the element window swaps them at once rather than at the next redraw. The class comes
  * from the setting itself and the canvas keeps it in step - see editor_element_items().
@@ -4866,7 +4811,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	display: none;
 }
 
-/*
  * The Custom Layout element names the entry it pulls in, and that name opens it for editing. It is
  * underlined only on hover: on a canvas full of element names, one permanently underlined would read
  * as an error rather than as a link.
@@ -4887,7 +4831,6 @@ body.block-editor-page.avia-force-alb .avia-builder-button{
 	opacity: 0.8;
 }
 
-/*
  * Says that this one leaves the page - it opens the entry it names in a tab of its own, which is worth
  * knowing before it is clicked rather than after. Drawn from the icon rather than written into the
  * markup, so the live update does not have to carry it.
@@ -5013,7 +4956,6 @@ div .avia-delete-row .avia-table-cell:hover::before,
 	background-color: var( --av-ui-icon-danger );
 }
 
-/*
  * The template button is the one control where the glyph is not centred: it sits
  * beside a text label, which is what the 33px left padding is holding room for.
  */
@@ -5044,10 +4986,8 @@ body{
 	--av-alb-chrome-start: 0px;
 	/* fits three element icons per row - the default until the user drags the edge */
 	--av-alb-sidebar-width: 309px;
-	/*
 	 * What one column of element buttons costs the panel. Read by avia-panel-resize.js to work out
 	 * which step the user is dragging towards; the widths below are the same arithmetic written out.
-	 *
 	 * 92px, not the 86px a button measures: the buttons are floated, and a float wraps on its margin
 	 * box, so the 6px gutter after the last one in a row has to fit as well or the row is one short.
 	 * The measured minimums are 215, 307 and 399 - each width below clears its own by 2px so that a
@@ -5057,9 +4997,7 @@ body{
 	--av-alb-panel-width-step: 92px;
 }
 
-/*
  * The four widths the panel snaps to, one per column of elements.
- *
  * Written as an attribute on <html> rather than an inline style on <body> for two reasons: an inline
  * style would beat the full width fallback in the media query at the end of this file, and the panel
  * watches the body class to know when the editor chrome moved - writing there would make it
@@ -5093,7 +5031,6 @@ html[data-av-alb-cols="4"] body{
 	position: fixed;
 	top: var(--av-alb-chrome-top);
 	bottom: 0;
-	/*
 	 * Logical rather than left/right so the panel sits on the starting side of whichever direction
 	 * the admin runs in. The right to left stylesheet is behind a filter a site can switch off, so
 	 * the layout must not depend on it being loaded.
@@ -5105,10 +5042,8 @@ html[data-av-alb-cols="4"] body{
 	padding: 0;
 	z-index: 8000;
 
-	/*
 	 * Frosted rather than a solid slab, so the panel reads as an overlay on the editor instead of a
 	 * second page chrome competing with the admin menu next to it.
-	 *
 	 * backdrop-filter is decoration only - the canvas is inset rather than running underneath, so
 	 * there is little behind to blur. Browsers without it just get the translucent tint, which is the
 	 * greater part of the effect anyway.
@@ -5126,25 +5061,20 @@ html[data-av-alb-cols="4"] body{
 	overflow-x: hidden;
 	overscroll-behavior: contain;
 
-	/*
 	 * Hidden until it has been measured. The offsets are only known once the editor has finished
 	 * drawing its chrome, and showing the panel before then means it appears in the wrong place and
 	 * jumps. The room for it is reserved from the start, so nothing else shifts when it appears.
-	 *
 	 * visibility rather than display: it still has to be measurable while it waits.
 	 */
 	visibility: hidden;
 	opacity: 0;
 }
 
-/*
  * The other half of the line above the panel, taken off.
- *
  * The block editor draws a border along the top of every metabox header, and on the builder that
  * one lands directly above the "Avia Layout Builder" title. It meets the panel's own top border at
  * the same height, so the two run together as a single rule across the width - darker on the
  * builder's side, because the editor's is a solid grey where the panel's is barely there.
- *
  * Only this metabox gives it up. Every other one keeps the border, where it is still doing the job
  * of separating one box from the next.
  */
@@ -5157,7 +5087,6 @@ html[data-av-alb-cols="4"] body{
 	opacity: 1;
 }
 
-/*
  * Added a frame after the panel is revealed, never before: it should not slide in from wherever it
  * started. From then on the editor chrome changing - fullscreen, the admin menu folding - moves the
  * panel as a deliberate step instead of a jump.
@@ -5174,13 +5103,10 @@ html[data-av-alb-cols="4"] body{
 	}
 }
 
-/*
  * The grip that sets how wide the panel is - see avia-panel-resize.js.
- *
  * Fixed to the same edge the panel ends at rather than living inside it: the panel scrolls its
  * elements, and a handle within it would scroll away with them. Being its own fixed element also
  * keeps it clear of the panel's overflow, which would otherwise clip it.
- *
  * Wider than it looks. The line drawn on hover is one pixel, which is a miserable thing to aim at,
  * so the part that answers the pointer reaches a few pixels either side of it.
  */
@@ -5219,7 +5145,6 @@ html.avia-alb-resizing .avia-alb-panel-resize::before{
 	outline: none;
 }
 
-/*
  * While dragging, the pointer is over the canvas as often as it is over the handle, and without this
  * the cursor flickers between the two and the drag selects whatever text it passes over.
  */
@@ -5230,13 +5155,10 @@ html.avia-alb-resizing body{
 	user-select: none;
 }
 
-/*
  * Reserve the column at the level of the editor's own content region, not on the builder metabox.
- *
  * Everything the editor puts above and around the builder lives inside these - the autosave notice,
  * admin notices, anything a plugin injects - so insetting the region means nothing can end up under
  * the panel, whoever added it. Insetting only the metabox would leave all of that overlapped.
- *
  * The two editors are kept apart on purpose: in the block editor the metabox sits in normal flow
  * inside the scrolling region, so insetting both would indent the builder twice.
  */
@@ -5250,16 +5172,13 @@ body:not(.block-editor-page).avia-alb-sidebar-open #wpbody-content{
 	box-sizing: border-box;
 }
 
-/*
  * Fullscreen is a separate case: the metabox is lifted out and covers the viewport, so it is inset in
  * its own right and the panel moves into the corner with it (sync_chrome_offset zeroes the offsets).
  */
-/*
  * The panel belongs to the Layout Builder, so it goes away with it when the user switches to the
  * default WordPress editor - and so does the room reserved for it, or the editor would keep an empty
  * gutter. The toolbar is inside the metabox and gets hidden along with it; the sidebar is attached to
  * <body>, so it has to be hidden here.
- *
  * These come after the rules above on purpose: they carry the same specificity, so being last is what
  * lets them win.
  */
@@ -5276,7 +5195,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	padding-inline-start: 0;
 }
 
-/*
  * A column so the header row can be ordered above the tabs. The markup renders it last because in the
  * toolbar it is positioned absolutely into the corner; here it is a real row at the top of the panel.
  */
@@ -5297,7 +5215,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 
 .avia-alb-panel-side .avia-alb-panel-row{
 	position: static;
-	/*
 	 * One line, always. The search field is the only thing here that can give, and it is set to - the
 	 * two icons keep their size. Letting the row wrap instead would drop them onto a second line at
 	 * the opposite end, and the sort menu hangs off the icon: it would open away from the panel and
@@ -5310,9 +5227,7 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	background: transparent;
 }
 
-/*
  * Search takes the room, and the two controls beside it are icons.
- *
  * The row used to spend its whole width on a dropdown reading "Sorting: Default" - a lot of space to
  * describe something most people set once, in a panel where the useful thing to do is find an element
  * among a hundred. Sorting keeps its menu, it just opens from an icon now.
@@ -5339,9 +5254,7 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	box-shadow: none;
 }
 
-/*
  * The clear button, drawn small but aimed at large.
- *
  * The browser's own is a few pixels across, which is a poor target for something people reach for the
  * moment they are done searching. Replacing it lets the two sizes be set apart: the element is the
  * full height of the field and wide enough to hit without looking, while the mask inside it stays the
@@ -5353,7 +5266,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	width: 26px;
 	height: 26px;
 	margin-inline-end: -7px;
-	/*
 	 * A background rather than the mask the rest of the builder's icons use: this pseudo element does
 	 * not paint one, so the mark is drawn straight and softened with opacity instead of a colour.
 	 */
@@ -5367,12 +5279,10 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 }
 
 .avia-alb-panel-side .avia-alb-panel-row > #avia-sort-list-dropdown{
-	/*
 	 * Last in the row on purpose, and the reason is worth keeping: the menu hangs from this icon's
 	 * end edge, so that edge has to be the panel's own. Put anything after it and the menu is pushed
 	 * inwards by that much - at the narrow panel widths it is nearly as wide as the panel, so it
 	 * reaches back past the opposite edge and is cut off by the panel's overflow.
-	 *
 	 * The same overflow is what opens and closes it - the container clips the menu until it is
 	 * hovered - so the menu cannot be moved out of the container's reach to escape the clipping
 	 * either. It stays here, and everything else goes in front of it.
@@ -5398,13 +5308,10 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	height: 28px;
 }
 
-/*
  * Narrow panel: the icons keep the first line and the search moves under them.
- *
  * A third icon is what makes this necessary - at one and two columns there is no longer a usable
  * field left beside them (26px and 84px of it), and a search box too small to read what was typed
  * into it is worse than one on a line of its own.
- *
  * Only the field wraps. Letting the row wrap freely would carry an icon down instead, and the
  * sorting menu hangs off its icon: from a second line it would open past the bottom of the row and
  * be clipped by the panel. Keyed to the panel width rather than measured, because the panel only
@@ -5414,7 +5321,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 [data-av-alb-cols="2"] .avia-alb-panel-side .avia-alb-panel-row{
 	flex-wrap: wrap;
 	row-gap: 8px;
-	/*
 	 * The icons keep to the end of their line rather than the start, which is where they sit at the
 	 * wider panel widths anyway - and it is what the sorting menu needs: it hangs from the end of the
 	 * last icon, so that edge has to stay the panel's own or the menu reaches out of the panel.
@@ -5428,7 +5334,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	flex: 1 1 100%;
 }
 
-/*
  * At the narrowest width the three icons want 92px of the 90px there are, and the last of them
  * wraps to a line of its own - a row of icons broken across two lines for the sake of two pixels.
  * They are drawn a little tighter here so they stay on one line with room to spare.
@@ -5444,9 +5349,7 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 }
 
 
-/*
  * The trigger, reduced to its icon.
- *
  * The words beside it are bare text nodes inside the <strong>, and a text node cannot be selected -
  * so the only way to take them out is to zero the font size on the parent and give it back to the
  * icon. The label span inside collapses with them, which is what we want.
@@ -5473,7 +5376,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	background: rgba( 0, 0, 0, 0.06 );
 }
 
-/*
  * The glyph is the one icon in the panel still coming from the old icon font's arrow-combo, drawn as
  * an inline svg by the markup that both layouts share. Rather than change that markup and the toolbar
  * with it, the inline drawing is set aside here and the span wears a mask instead, exactly as every
@@ -5493,7 +5395,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	display: none;
 }
 
-/*
  * The label span is a sibling of the icon span, not a child of it, so anything aimed at "the span
  * inside the trigger" hits both and the glyph gets drawn twice. It is empty of use here - the
  * trigger is an icon - so it goes rather than merely being collapsed by the font size above.
@@ -5502,7 +5403,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	display: none;
 }
 
-/*
  * With the trigger down to an icon the menu no longer has a box to hang under, so it is given one and
  * lifted out of the flow - in the row it would otherwise stretch the header as it opens. The panel
  * clips it until then, exactly as it did before: the container is overflow:hidden and turns visible
@@ -5511,7 +5411,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 .avia-alb-panel-side #avia-sort-list-dropdown .avia-sort-list-main{
 	position: absolute;
 	top: 100%;
-	/*
 	 * Hung from the end of the icon and grown inwards. The icon sits at the far edge of the row, and
 	 * the panel clips anything wider than itself - so a menu anchored the other way would have its
 	 * last 20px cut off. The width is held to the panel for the same reason: at one column there is
@@ -5527,9 +5426,7 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	z-index: 30;
 }
 
-/*
  * Bridges the gap above the menu.
- *
  * The menu stays open by keeping its own container hovered, which works anywhere on the icon and
  * anywhere on the menu - but not in the few pixels of nothing between them, and that is the line
  * every pointer crosses on its way from one to the other. This covers those pixels and belongs to the
@@ -5543,7 +5440,6 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	height: 5px;
 }
 
-/*
  * While a search is running the sections stop being drawers and become the results themselves: every
  * one with a match is open, and the ones without are not there at all. A chevron would be inviting
  * the user to collapse a group the search just opened, so it goes - the click behind it is stopped in
@@ -5567,20 +5463,16 @@ body.wp-default-editor-enabled.avia-alb-sidebar-open #wpbody-content{
 	text-align: center;
 }
 
-/*
  * The close button is positioned absolutely by default and pinned by a rule that only reaches inside
  * the expanded metabox. The sidebar lives on <body>, outside that, so it has to be placed here or it
  * drops to the bottom of the scrolling panel and off screen.
  */
-/*
  * The template button sits in the undo/redo bar (moved there by move_template_button). It keeps
  * position:relative so its dropdown still opens against the button rather than against the bar.
- *
  * The long selector is deliberate: the button is pinned into a corner with a bottom offset by both
  * the base and the block editor stylesheet, and those offsets have to be outranked here or the button
  * hangs out of the top of the bar.
  */
-/*
  * The bar sets a z-index, which makes it a stacking context - so the dropdown inside it cannot rise
  * above anything in the layout that outranks the bar, and it ends up behind the elements on the
  * canvas. Raising the bar lifts the dropdown with it. Hover is included because the bar raises itself
@@ -5600,7 +5492,6 @@ body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-save-button-conta
 	margin: 0;
 }
 
-/*
  * float has no logical form that is safe to rely on yet, so the one case that needs it is turned
  * round here. Keyed off the dir attribute rather than a body class: WordPress always sets it, while
  * the rtl class the theme adds depends on a filter.
@@ -5683,7 +5574,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 
 /* --- the element buttons ------------------------------------------------ */
 
-/*
  * The buttons keep the floated layout of the toolbar and simply wrap inside the narrower panel.
  * They deliberately are not a grid: the tab script toggles panels with an inline display:block,
  * which would override a display:grid here - and overriding that back with !important would also
@@ -5717,12 +5607,10 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 
 /* --- custom element buttons --------------------------------------------- */
 
-/*
  * "Editing of custom elements is not allowed on fullscreen mode" belonged to the old fullscreen view,
  * where the panel was duplicated: the edit mode class landed on the original while the copy was the
  * one on screen, so the action buttons never appeared and editing was switched off instead. There is
  * only one panel now, editing works here, and the notice would only be confusing.
- *
  * It shows at all because the rule that normally hides it is scoped to #avia_builder, and the panel
  * sits outside that in this layout.
  */
@@ -5763,7 +5651,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 
 @media only screen and (max-width: 782px){
 
-	/*
 	 * Whatever width the user picked, it is overruled at this size - the panel lies over the canvas
 	 * rather than beside it, so it takes the full width. The attribute selector has to be named again
 	 * because it is the more specific one; the resize handle goes away with it.
@@ -5777,7 +5664,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 		display: none;
 	}
 
-	/*
 	 * The sidebar width is a percentage down here, and the menu measures itself against a 28px icon -
 	 * so the calc above would hold it to a few pixels. There is room for the full menu at this size.
 	 */
@@ -5786,7 +5672,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 		max-width: none;
 	}
 
-	/*
 	 * Open, the panel takes the screen from its row down: on a phone there is no room beside the page
 	 * to show both, and it folds back as soon as an element has been added. Folded, it ends below the
 	 * row - see further down.
@@ -5797,14 +5682,11 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 		border-bottom: 1px solid #dcdcde;
 	}
 
-	/*
 	 * The panel lies over the page down here, so the column reserved beside it on wider screens has to
 	 * go - its width is the 100% above, which pushed the whole page a screen's width to the side.
-	 *
 	 * What it covers instead is a band at the top: folded, the panel is its top row and nothing else,
 	 * and that row is fixed over the start of the page. The band is reserved so nothing sits under it.
 	 * A fixed height rather than a measured one - the row is held to one line at every width below.
-	 *
 	 * Not while the default WordPress editor is in use: the panel is hidden then, and the reset for it
 	 * further up only clears the side.
 	 */
@@ -5819,7 +5701,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 		padding-block-start: calc( var(--av-alb-panel-row-height) + 2px );
 	}
 
-	/*
 	 * One line, whatever width the panel was given on a wider screen: at one and two columns the search
 	 * moves under the icons, which down here would make the row - and the band kept free for it - two
 	 * lines tall. The html in front outranks the column rules it cancels.
@@ -5849,7 +5730,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 		height: 28px;
 	}
 
-	/*
 	 * Keyboard shortcuts need a keyboard, and fullscreen only gives the builder more room beside the
 	 * admin menu - which is not on screen here. In the block editor it would also quietly change the
 	 * user's fullscreen setting for the desktop. Both go, and the row has room for the elements button.
@@ -5866,11 +5746,9 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 		display: inline-flex;
 	}
 
-	/*
 	 * Everything below the row goes, the custom element buttons included - the custom element script
 	 * shows those with an inline style, hence the !important. The sections sit inside the heading
 	 * container, so the inline display the search writes on them goes with it.
-	 *
 	 * The panel stops scrolling while folded: there is nothing to scroll, and the sort menu hangs below
 	 * its icon - out of a 57px panel, which would cut it off.
 	 */
@@ -5885,7 +5763,6 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 	}
 }
 
-/*
  * The button that opens and folds the panel on phones. Only drawn there - the media query above turns
  * it on - and last but one in the row, because the sort icon has to keep the end of it.
  */
@@ -5932,11 +5809,9 @@ html[dir="rtl"] body.avia-alb-sidebar-open .avia-controll-bar > .avia-template-s
 /* Fullscreen in the classic editor                                           */
 /* ------------------------------------------------------------------------- */
 
-/*
  * The block editor has a fullscreen mode of its own and the button simply turns it on. The classic
  * editor has none, so this is it: the admin menu is folded, the two column layout becomes one, and
  * the builder is put at the top of it.
- *
  * That last part is the whole reason there are rules here rather than a class and nothing else.
  * WordPress writes the side column - Publish, Featured Image - into the markup before the main one,
  * so a single column layout on its own drops the builder underneath them, roughly six hundred
