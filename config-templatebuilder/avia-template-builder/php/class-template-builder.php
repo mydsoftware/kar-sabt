@@ -1179,7 +1179,7 @@ if( ! class_exists( 'AviaBuilder', false ) )
 			$output = '';
 			$output .= avia_font_manager::load_font();
 
-			/* if the builder is decoupled from the theme then make sure to only load iconfonts if they are actually necessary. in enfolds case it is
+			/* if the builder is decoupled from the theme then make sure to only load iconfonts if they are actually necessary. in the Kar-Sabt theme's case it is
 
 			foreach( AviaBuilder::$resources_to_load as $element )
 			{
