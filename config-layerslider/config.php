@@ -1076,7 +1076,7 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 			//set default options
 			if( method_exists( 'LS_Config', 'forceSettings' ) )
 			{
-				LS_Config::forceSettings( 'Enfold', array(
+				LS_Config::forceSettings( 'Kar-Sabt', array(
 								'include_at_footer' 			=> true,
 								'conditional_script_loading' 	=> true
 							));
