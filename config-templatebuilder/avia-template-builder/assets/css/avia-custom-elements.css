@@ -293,7 +293,7 @@ body.post-type-alb_elements.post-php.avia-no-terms #avia_builder.element-added #
 
 .avia-modal .avia-form-element-container.av-lock-element-checkbox input[type="checkbox"]:before {
 	content: "\E825";
-	font-family: 'entypo-fontello-enfold';
+	font-family: 'entypo-fontello-karsabt';
 	font-size: 17px;
 	color: #999;
 	margin:0;
@@ -305,7 +305,7 @@ body.post-type-alb_elements.post-php.avia-no-terms #avia_builder.element-added #
 
 .avia-modal .avia-form-element-container.av-lock-element-checkbox input[type="checkbox"]:checked:before {
 	content: "\E824";
-	font-family: 'entypo-fontello-enfold';
+	font-family: 'entypo-fontello-karsabt';
 	font-size: 17px;
 	color: #D54E21;
 	margin: 0;
