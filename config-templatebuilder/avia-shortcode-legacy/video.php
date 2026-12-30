@@ -42,7 +42,7 @@ if( ! class_exists( 'avia_sc_video_old', false ) )
 			$this->config['disabling_allowed'] = false; //only allowed to be disabled by extra options
 			$this->config['disabled']		= array(
 												'condition'	=> ( avia_get_option( 'disable_mediaelement' ) == 'disable_mediaelement' && avia_get_option( 'disable_video' ) == 'disable_video' ),
-												'text'		=> __( 'This element is disabled in your theme options. You can enable it in Enfold &raquo; Performance', 'avia_framework' )
+												'text'		=> __( 'This element is disabled in your theme options. You can enable it in Kar-Sabt &raquo; Performance', 'avia_framework' )
 											);
 			$this->config['id_name']		= 'id';
 			$this->config['id_show']		= 'yes';
