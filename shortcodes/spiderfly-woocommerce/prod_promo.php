@@ -122,7 +122,7 @@ if ( !class_exists( 'avia_prod_promo' ) )
 							
 					array(	
 						"name" 	=> __("Promo Image (desktop) Override", 'avia_framework' ),
-						"desc" 	=> __("Insert the image URL which will be displayed as the round promo image. To ensure desired effect, ensure you choose a square image or modify the link appropriately to call the 'Square' image dimension as created with Enfold. Leave blank to disable.<br /><strong>EXAMPLE:</strong> https://www.yourdomain.com/wp-content/uploads/yourimage-180x180.png", 'avia_framework' ),
+						"desc" 	=> __("Insert the image URL which will be displayed as the round promo image. To ensure desired effect, ensure you choose a square image or modify the link appropriately to call the 'Square' image dimension as created with Kar-Sabt. Leave blank to disable.<br /><strong>EXAMPLE:</strong> https://www.yourdomain.com/wp-content/uploads/yourimage-180x180.png", 'avia_framework' ),
 						"id" 	=> "desktopimg",
 						"std" 	=> "",
 						"container_class" => 'av_half',
@@ -130,7 +130,7 @@ if ( !class_exists( 'avia_prod_promo' ) )
 						
 					array(	
 						"name" 	=> __("Promo Image (mobile) Override", 'avia_framework' ),
-						"desc" 	=> __("Insert the image URL which will be displayed as the wide promo image. To ensure desired effect, ensure you choose a wide image or modify the link appropriately to call the 'Entry Without Sidebar' image dimension as created with Enfold. Leave blank to disable.<br /><strong>EXAMPLE:</strong> https://www.yourdomain.com/wp-content/uploads/yourimage-1210x423.png", 'avia_framework' ),
+						"desc" 	=> __("Insert the image URL which will be displayed as the wide promo image. To ensure desired effect, ensure you choose a wide image or modify the link appropriately to call the 'Entry Without Sidebar' image dimension as created with Kar-Sabt. Leave blank to disable.<br /><strong>EXAMPLE:</strong> https://www.yourdomain.com/wp-content/uploads/yourimage-1210x423.png", 'avia_framework' ),
 						"id" 	=> "mobileimg",
 						"std" 	=> "",
 						"container_class" => 'av_half',
