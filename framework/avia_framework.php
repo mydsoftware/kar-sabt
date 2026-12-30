@@ -3,19 +3,19 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 
 /**
- * AVIA Framework
+ * Kar-Sabt Framework
  *
- * A flexible WordPress framework maintained by MYD Software
+ * A flexible WordPress framework maintained by MYD Software.
  *
- * This file includes the superobject class and loads the parameters neccessary for the backend pages.
- * A new $avia superobject is then created that holds all data necessary for either front or backend, depending what page you are browsing
+ * This file includes the framework superobject and loads the parameters required by backend pages.
+ * The superobject stores the data required by the frontend and backend.
  *
  * @author		MYD Software
  * @copyright	Copyright (c) MYD Software
  * @since		Version 1.0
- * @package 	AviaFramework
+ * @package 	KarSabtFramework
  * @version 	5.6
-*/
+*/*/
 define( 'AV_FRAMEWORK_VERSION', '5.6' );
 
 
