@@ -1,7 +1,9 @@
 <?php
 /**
  * Portfolio Grid
+ *
  * Creates a grid of portfolio excerpts
+ *
  * This class does not support post css files
  * ==========================================
  */
@@ -14,6 +16,7 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 	{
 		/**
 		 * Needed for unique ID if no id specified
+		 *
 		 * @since 4.5.7.2
 		 * @var int
 		 */
@@ -67,8 +70,10 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -185,6 +190,7 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -385,6 +391,7 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 
 			$c = array(
 
+//
 //					array(
 //						'name' 	=> __( 'Style?', 'avia_framework' ),
 //						'desc' 	=> __( 'Choose the style of the entries here', 'avia_framework' ),
@@ -396,6 +403,7 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 //											__( 'Circle Image Stlye', 'avia_framework' )	=> 'grid-circle'
 //										)
 //					),
+//
 					array(
 						'name' 	=> __( 'Portfolio Grid Image Size', 'avia_framework' ),
 						'id' 	=> 'preview_mode',
@@ -562,6 +570,7 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -577,6 +586,7 @@ if( ! class_exists( 'avia_sc_portfolio', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -694,37 +704,44 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 	class avia_post_grid
 	{
 		/**
+		 *
 		 * @var int
 		 */
 		static protected $grid = 0;
 
 		/**
+		 *
 		 * @var array
 		 */
 		static protected $preview_template = array();
 
 		/**
+		 *
 		 * @var array
 		 */
 		protected $atts;
 
 		/**
+		 *
 		 * @var WP_Query
 		 */
 		protected $entries;
 
 		/**
+		 *
 		 * @var array
 		 */
 		protected $screen_options;
 
 		/**
+		 *
 		 * @since 4.7.6.4
 		 * @var int
 		 */
 		protected $current_page;
 
 		/**
+		 *
 		 * @param type $atts
 		 */
 		public function __construct( $atts = array() )
@@ -752,6 +769,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 		}
 
 		/**
+		 *
 		 * @since 4.5.7.2
 		 */
 		public function __destruct()
@@ -763,6 +781,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 		/**
 		 * Returns the default array for this class
+		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -806,6 +825,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 		/**
 		 * generates the html of the post grid
+		 *
 		 * @since < 4.0
 		 * @since 4.8				added $query_var_page
 		 * @param string $query_var_page			set to '' to use stamdard WP pagination query var (e.g. from taxonomy-portfolio_entries.php)
@@ -1204,6 +1224,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 		/**
 		 * Generates the html for the sort buttons
+		 *
 		 * @param array $entries
 		 * @param array $params
 		 * @return string
@@ -1288,6 +1309,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 		/**
 		 * Get the categories for each post and create a string that serves as classes so the javascript can sort by those classes
+		 *
 		 * @param int $the_id
 		 * @param array $params
 		 * @return string
@@ -1299,11 +1321,13 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 			/**
 			 * Terms only, and nothing else that get_the_terms() can hand back.
+			 *
 			 * It returns a WP_Error when the taxonomy is not registered - which is what a page
 			 * imported from another site runs into, when it names a taxonomy that only exists
 			 * there. A WP_Error is an object, so the check this replaced let it through, and
 			 * iterating it yields its properties: arrays, whose 'slug' cannot be assigned.
 			 * PHP 7 warned about it, PHP 8 raises an Error and the page dies.
+			 *
 			 * @since 8.1
 			 */
 			if( is_array( $item_categories ) )
@@ -1321,6 +1345,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 		}
 
 		/**
+		 *
 		 * @param WP_Post $entry
 		 * @return string
 		 */
@@ -1365,6 +1390,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 			/**
 			 * Fullwidth shortcodes like "Fullwidth Button" will break layout because they create an own section.
 			 * This allows to return without creating new sections
+			 *
 			 * @since 4.7.6.4
 			 */
 			if( ! isset( $avia_config['portfolio_preview_template'] ) )
@@ -1496,6 +1522,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 		}
 
 		/**
+		 *
 		 * @param string $ids
 		 * @return string
 		 */
@@ -1545,6 +1572,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 		/**
 		 * Output the preview templates in footer
+		 *
 		 */
 		public function print_preview_templates()
 		{
@@ -1556,6 +1584,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 
 		/**
 		 * Get the entries and add to local variable
+		 *
 		 * @param array $params
 		 */
 		public function query_entries( $params = array() )
@@ -1616,6 +1645,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 			}
 
 			/**
+			 *
 			 * @since < 4.0
 			 * @param array $query
 			 * @param array $params
@@ -1630,6 +1660,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 		/**
 		 * Allows to set the query to an existing post query. usually only needed on pages that already did a query for the entries, like taxonomy archive pages.
 		 * Shortcode uses the query_entries function above
+		 *
 		 */
 		public function use_global_query()
 		{
@@ -1642,6 +1673,7 @@ if ( ! class_exists( 'avia_post_grid', false ) )
 }
 
 
+/*
 Example: how to order posts randomly on page load. put this into functions.php
 
 add_filter('avia_post_grid_query','avia_order_by_random');
