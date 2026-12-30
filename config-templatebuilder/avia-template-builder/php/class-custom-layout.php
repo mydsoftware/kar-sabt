@@ -197,7 +197,7 @@ if( ! class_exists( 'aviaCustomLayout', false ) )
 					];
 
 			/**
-			 * Custom value added by Enfold:
+			 * Custom value added by Kar-Sabt:
 			 *
 			 *  - supress "Edit Table" selectbox in WP write settings screen and ignore modify of CPT edit table columns
 			 *
@@ -335,7 +335,7 @@ if( ! class_exists( 'aviaCustomLayout', false ) )
 			}
 
 			/**
-			 * Possible WP Bug (WP 5.5.1 - Enfold 6.0)
+			 * Possible WP Bug (WP 5.5.1 - Kar-Sabt 6.0)
 			 *
 			 * Main menu has capability 'manage_options'.
 			 * If user has less capabilty than the added menus from here are shown but user cannot access the page because WP rechecks capability of main menu.
@@ -443,7 +443,7 @@ if( ! class_exists( 'aviaCustomLayout', false ) )
 
 				$params['note']  = '<ul>';
 				$params['note'] .=		'<li>';
-				$params['note'] .=			__( 'To see real custom field data while designing, select an &quot;Underlying Entry ID&quot; in the &quot;Enfold Custom Layout Settings&quot; box.', 'avia_framework' );
+				$params['note'] .=			__( 'To see real custom field data while designing, select an &quot;Underlying Entry ID&quot; in the &quot;Kar-Sabt Custom Layout Settings&quot; box.', 'avia_framework' );
 				$params['note'] .=		'</li>';
 				$params['note'] .=		'<li>';
 				$params['note'] .=			__( 'Full width elements such as Color Section, Grid Row or Tab Section may break this layout in posts with a sidebar.', 'avia_framework' );
