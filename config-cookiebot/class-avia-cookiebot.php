@@ -1,5 +1,5 @@
 <?php
-namespace enfold\Cookiebot;
+namespace karsabt\Cookiebot;
 
 /**
  * ==============================================================================
@@ -29,7 +29,7 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Cookiebot', false ) )
 		 * Holds the instance of this class
 		 *
 		 * @since 5.7
-		 * @var enfold\Cookiebot\Avia_Cookiebot
+		 * @var karsabt\Cookiebot\Avia_Cookiebot
 		 */
 		static private $_instance = null;
 
@@ -37,7 +37,7 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Cookiebot', false ) )
 		 * Return the instance of this class
 		 *
 		 * @since 5.7
-		 * @return enfold\Cookiebot\Avia_Cookiebot
+		 * @return karsabt\Cookiebot\Avia_Cookiebot
 		 */
 		static public function instance()
 		{
@@ -102,10 +102,10 @@ if( ! class_exists( __NAMESPACE__ . '\Avia_Cookiebot', false ) )
 	}
 
 	/**
-	 * Returns the main instance of enfold\Cookiebot\Avia_Cookiebot to prevent the need to use globals
+	 * Returns the main instance of karsabt\Cookiebot\Avia_Cookiebot to prevent the need to use globals
 	 *
 	 * @since 5.7
-	 * @return enfold\Cookiebot\Avia_Cookiebot
+	 * @return karsabt\Cookiebot\Avia_Cookiebot
 	 */
 	function AviaCookiebot()
 	{
