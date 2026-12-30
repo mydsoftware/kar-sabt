@@ -31,7 +31,6 @@ const protectedTokens = [
   'enfold-custom-block-js',
   'enfold-custom-block-css',
   '--enfold-',
-  '__FORCE_RTL_COMPAT__',
 ];
 
 function transform(relative, input) {
@@ -85,6 +84,9 @@ function transform(relative, input) {
   for (const [placeholder, token] of protectedValues) {
     source = source.split(placeholder).join(token);
   }
+  source = source.split('__KARSABT_FORCE_RTL__').join(
+    relative.endsWith('.css') ? ':is(.karsabt-force-rtl, .enfold-force-rtl)' : 'karsabt-force-rtl'
+  );
   return source;
 }
 
