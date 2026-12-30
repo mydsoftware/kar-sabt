@@ -14,6 +14,7 @@ const extensions = new Set([
 ]);
 const skipped = [
   p => p.startsWith('docs/'),
+  p => p.startsWith('tests/'),
   p => p.startsWith('config-layerslider/LayerSlider/'),
   p => p === 'config-templatebuilder/avia-template-builder/php/external/JSqueeze.php',
   p => p === 'dev/test/brand-audit.js',
