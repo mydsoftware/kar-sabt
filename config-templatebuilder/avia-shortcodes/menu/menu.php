@@ -1,6 +1,7 @@
 <?php
 /**
  * Fullwidth Sub Menu
+ *
  * Shortcode that allows to display a fullwidth Sub Menu
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -11,22 +12,26 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 	class avia_sc_submenu extends aviaShortcodeTemplate
 	{
 		/**
+		 *
 		 * @var int
 		 */
 		static protected $count = 0;
 
 		/**
+		 *
 		 * @var int
 		 */
 		static protected $custom_items = 0;
 
 		/**
+		 *
 		 * @since 4.8.8
 		 * @var boolean
 		 */
 		protected $in_sc_exec;
 
 		/**
+		 *
 		 * @since 4.8.7
 		 * @param AviaBuilder $builder
 		 */
@@ -89,9 +94,11 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Both of the things this element can be, with the setting deciding which is seen.
+		 *
 		 * It either lists entries of its own or points at a menu built under Appearance, and the
 		 * canvas should say which - a menu element that only says "List Menu" tells you nothing you
 		 * did not already know from the icon.
+		 *
 		 * @since 8.0
 		 * @param array $params
 		 * @return array
@@ -109,8 +116,10 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -201,6 +210,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -228,6 +238,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 										],
 							'id' 	=> 'which_menu',
 							'type' 	=> 'select',
+							/*
 							 * Was 'center', which is not one of the two values below - a leftover from an
 							 * alignment setting. It behaved as "use existing menu" because everything that
 							 * is not 'custom' does, so nothing was visibly wrong, but the dropdown opened
@@ -373,6 +384,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Creates the modal popup for a single entry
+		 *
 		 * @since 4.6.4
 		 * @return array
 		 */
@@ -445,6 +457,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -513,6 +526,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -531,6 +545,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -539,6 +554,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 		/**
 		 * Returns false by default.
 		 * Override in a child class if you need to change this behaviour.
+		 *
 		 * @since 4.2.1
 		 * @param string $shortcode
 		 * @return boolean
@@ -555,6 +571,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Create custom stylings
+		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -659,6 +676,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 		/**
 		 * Create custom stylings for items
 		 * (also called when creating header implicit)
+		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -709,6 +727,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -818,6 +837,7 @@ if( ! class_exists( 'avia_sc_submenu', false ) )
 
 		/**
 		 * Shortcode handler
+		 *
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
