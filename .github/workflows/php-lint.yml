@@ -95,6 +95,9 @@ jobs:
         working-directory: dev
         run: npm test
 
+      - name: Preview controlled legacy branding cleanup
+        run: node dev/test/phase3-rebrand-sweep.js
+
       - name: Scan repository for legacy brand traces
         run: node dev/test/brand-audit.js
 
