@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '../..');
+const apply = process.argv.includes('--apply');
+const extensions = new Set([
+  '.php', '.phtml', '.inc', '.js', '.mjs', '.cjs', '.css', '.scss', '.less',
+  '.html', '.htm', '.txt', '.md', '.json', '.xml', '.yml', '.yaml', '.po',
+  '.pot', '.sh', '.bat', '.cmd', '.ps1', '.properties', '.ini', '.conf', '.map',
+]);
+const skipped = [
+  p => p.startsWith('docs/'),
+  p => p.startsWith('config-layerslider/LayerSlider/'),
+  p => p === 'config-templatebuilder/avia-template-builder/php/external/JSqueeze.php',
+  p => p === 'dev/test/brand-audit.js',
+  p => p === 'dev/test/phase3-rebrand-sweep.js',
+  p => p.endsWith('.svg') || /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|eot|pdf|zip|gz|mo)$/i.test(p),
+];
+
+const protectedTokens = [
+  'Enfold_version',
+  'enfold_version',
+  'avia_options_enfold_child',
+  'avia_options_enfold',
+  'enfold_layerslider_compat_update',
+  'enfold/custom-text-block',
+  'enfold-custom-block-js',
+  'enfold-custom-block-css',
+  '--enfold-',
+  '__FORCE_RTL_COMPAT__',
+];
+
+function transform(relative, input) {
+  let source = input;
+  const protectedValues = [];
+  for (const token of protectedTokens) {
+    const placeholder = '__KARSABT_PRESERVE_' + protectedValues.length + '__';
+    protectedValues.push([placeholder, token]);
+    source = source.split(token).join(placeholder);
+  }
+
+  source = source.replace(/EnfoldSans/g, 'KarSabtSans');
+  source = source.replace(/\\enfold\\styling/gi, '\\karsabt\\styling');
+  source = source.replace(/enfold\\styling/gi, 'karsabt\\styling');
+  source = source.replace(/functions-enfold\.php/gi, 'functions-karsabt.php');
+  source = source.replace(/ENFOLD_MINIFY_TASK/g, 'KARSABT_MINIFY_TASK');
+  source = source.replace(/minifyEnfold\.js/g, 'minifyKarSabt.js');
+
+  if (relative.endsWith('.css')) {
+    source = source.replace(/\.enfold-force-rtl/g, ':is(.karsabt-force-rtl, .enfold-force-rtl)');
+  }
+
+  const lines = source.split(/\r?\n/);
+  const output = [];
+  for (let line of lines) {
+    if (/['"]url['"]\s*=>\s*['"]https?:\/\/(?:www\.)?kriesi\.at\/documentation\/enfold/i.test(line)) {
+      continue;
+    }
+
+    line = line
+      .replace(/<a\s+href=['"]https?:\/\/(?:www\.)?kriesi\.at\/documentation\/enfold\/[^'"]+['"][^>]*>/ig, '')
+      .replace(/<\/a>/ig, '');
+
+    line = line
+      .replace(/https?:\/\/(?:www\.)?kriesi\.at\/[^\s'"]*/ig, '')
+      .replace(/https?:\/\/github\.com\/KriesiMedia\/[^\s'"]*/ig, '')
+      .replace(/https?:\/\/wpml\.org\/(?:errata|forums)\/[^\s'"]*enfold[^\s'"]*/ig, '');
+
+    line = line
+      .replace(/\bEnfold\b/ig, 'Kar-Sabt')
+      .replace(/\bKriesi\b/ig, 'MYD Software')
+      .replace(/\benfold\b/ig, 'Kar-Sabt');
+
+    if (/^\s*(?:\/\*|\/\/|\*|#)\s*(?:\*\/)?\s*$/.test(line)) {
+      continue;
+    }
+    output.push(line);
+  }
+
+  source = output.join('\n');
+  for (const [placeholder, token] of protectedValues) {
+    source = source.split(placeholder).join(token);
+  }
+  return source;
+}
+
+const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
+  .split('\0')
+  .filter(Boolean);
+
+const changed = [];
+for (const relative of tracked) {
+  if (skipped.some(test => test(relative))) continue;
+  if (!extensions.has(path.extname(relative).toLowerCase())) continue;
+
+  const full = path.join(root, relative);
+  let input;
+  try { input = fs.readFileSync(full, 'utf8'); } catch { continue; }
+  if (input.includes('\u0000')) continue;
+
+  const output = transform(relative, input);
+  if (output === input) continue;
+
+  changed.push({ relative, full, before: input, after: output });
+  if (apply) fs.writeFileSync(full, output, 'utf8');
+}
+
+console.log(JSON.stringify({
+  mode: apply ? 'apply' : 'dry-run',
+  changedFiles: changed.length,
+  changedPaths: changed.map(item => item.relative),
+}, null, 2));
+
+if (!apply && changed.length) {
+  console.log('Run with --apply only after reviewing the proposed file list.');
+}
