@@ -1,6 +1,7 @@
 <?php
 /**
  * Fullscreen Slider
+ *
  * Shortcode that allows to display a fullscreen slideshow element
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -11,6 +12,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 	class avia_sc_slider_fullscreen extends aviaShortcodeTemplate
 	{
 		/**
+		 *
 		 * @var int
 		 */
 		static public $slide_count = 0;
@@ -18,7 +20,9 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 		/**
 		 * Save avia_slideshow objects for reuse. As we need to access the same object when creating the post css file in header,
 		 * create the styles and HTML creation. Makes sure to get the same id.
+		 *
 		 *			$element_id	=> avia_slideshow
+		 *
 		 * @since 4.8.9
 		 * @var array
 		 */
@@ -95,8 +99,10 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 
 		/**
 		 * Popup Elements
+		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
+		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -219,6 +225,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -307,6 +314,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 							'lockable'	=> true
 						)
 
+/*
 						array(
 							'name'		=> __('Slideshow custom height','avia_framework' ),
 							'desc'		=> __('Slideshow height is by default 100&percnt;. You can select a different size here. Will only work flawless with images, not videos','avia_framework' ),
@@ -414,6 +422,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 			 */
 
 			/**
+			 * 
 			 * https://bugzilla.mozilla.org/show_bug.cgi?id=1292499
 			 */
 			$desc  = __( 'How the image moves when the page scrolls.', 'avia_framework' );
@@ -492,6 +501,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 
 		/**
 		 * Creates the modal popup for a single entry
+		 *
 		 * @since 4.6.4
 		 * @return array
 		 */
@@ -593,6 +603,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
+		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -974,6 +985,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
+		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -986,6 +998,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
+		 *
 		 * @param array $params this array holds the default values for $content and $args.
 		 * @return $params the return array usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -1020,6 +1033,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 		}
 
 		/**
+		 *
 		 * @since 4.8.9
 		 * @param array $args
 		 * @return array
@@ -1115,6 +1129,7 @@ if( ! class_exists( 'avia_sc_slider_fullscreen', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
+		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
