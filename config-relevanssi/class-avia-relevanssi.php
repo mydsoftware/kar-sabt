@@ -2,7 +2,6 @@
 /**
  * Adds support for plugin Relevanssi
  * Plugin URI: https://www.relevanssi.com/
- *
  * @added_by Günter
  * @since 4.5.7.1
  */
@@ -24,7 +23,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 	{
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.5.7.1
 		 * @var Avia_Relevanssi
 		 */
@@ -32,7 +30,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.5.7.1
 		 * @return Avia_Relevanssi
 		 */
@@ -62,7 +59,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 
 		/**
 		 * Returns the function to call for ajax search
-		 *
 		 * @since 4.5.7.1
 		 * @param string $function_name
 		 * @param array $search_query
@@ -77,7 +73,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 
 		/**
 		 * Process shortcode in backend to be able to initialise index
-		 *
 		 * @since 4.5.7.1
 		 * @param string $process
 		 * @param aviaShortcodeTemplate $class
@@ -101,8 +96,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 		}
 
 		/**
-		 *
-		 *
 		 * @since 5.5
 		 * @param array $query
 		 * @param array $params
@@ -126,8 +119,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 
 		/**
 		 * Modify search query - based on relevansi support
-		 * https://kriesi.at/support/topic/search-results-page-avia_product_slider-get_style_tag-on-null-error/#post-1399098
-		 *
 		 * @since 5.5
 		 * @param array $query
 		 * @return array
@@ -149,7 +140,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.5.7
 		 * @param string $search_query
 		 * @param array $search_parameters
@@ -170,8 +160,7 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 			$tempquery->query_vars = $search_parameters;
 
 			/**
-			 * @link https://kriesi.at/support/topic/enfold-relevanssi-ajax-dropdown-limit/
-			 *
+			 * @link 
 			 * @since 5.6.6
 			 * @param null $post_count
 			 * @param string $search_query
@@ -197,7 +186,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 
 	/**
 	 * Returns the main instance of Avia_Relevanssi to prevent the need to use globals
-	 *
 	 * @since 4.5.7
 	 * @return Avia_Relevanssi
 	 */
@@ -214,7 +202,6 @@ if( ! class_exists( 'Avia_Relevanssi', false ) )
 		/**
 		 * Wrapper to call static method.
 		 * Returns the search result array
-		 *
 		 * @since 4.5.7
 		 * @param type $search_query
 		 * @param array $search_parameters

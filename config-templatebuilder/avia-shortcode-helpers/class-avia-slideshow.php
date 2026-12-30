@@ -1,7 +1,6 @@
 <?php
 /**
  * Helper for slideshows
- *
  * @since ???
  * @since 4.8.9		extended to support post css files
  */
@@ -15,20 +14,17 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		use \aviaBuilder\traits\scSlideshowUIControls;
 
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $slider = 0; 				//slider count for the current page
 
 		/**
 		 * attachment posts for the current slider
-		 *
 		 * @var array
 		 */
 		protected $slides;
 
 		/**
-		 *
 		 * @since 4.8.9
 		 * @var array
 		 */
@@ -36,25 +32,21 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * number of slides
-		 *
 		 * @var int
 		 */
 		protected $slide_count;
 
 		/**
-		 *
 		 * @var array
 		 */
 		protected $id_array;
 
 		/**
-		 *
 		 * @var boolean
 		 */
 		protected $need_conditional_load;
 
 		/**
-		 *
 		 * @since 4.8.9						added $sc_context
 		 * @param array $atts
 		 * @param aviaShortcodeTemplate $sc_context
@@ -70,7 +62,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 			$this->need_conditional_load = false;
 
 			/**
-			 *
 			 * @param array $this->config
 			 * @return array
 			 */
@@ -78,7 +69,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 			/**
 			 * Use this filter additionally
-			 *
 			 * @since 4.8.2
 			 * @param string $image_size
 			 * @param string $context
@@ -113,13 +103,10 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Returns the defaults array.
-		 *
 		 * ATTENTION: Backwards compatibilty different behaviour !!!
 		 * ==========
-		 *
 		 * Allows shortcodes using this class to get the default values used before,
 		 * merge them into shortcode generated defaults
-		 *
 		 * @since 4.8
 		 * @param array
 		 * @return array
@@ -183,7 +170,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Returns the argument array for a subslide
-		 *
 		 * Returns the
 		 * @since 4.8.9
 		 * @param int $key
@@ -249,10 +235,8 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * Attention: Due to paging we cannot add any backgrouund images to selectors !!!!
 		 * =========
-		 *
 		 * @since 4.8.9
 		 * @param array $result
 		 * @return array
@@ -373,7 +357,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		/**
 		 * Create custom item stylings
 		 * Items are called in object of main shortcode attributes
-		 *
 		 * @since 4.8.9
 		 * @param array $result
 		 * @return array
@@ -405,7 +388,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		/**
 		 * Create custom item stylings
 		 * Items are called in object of main shortcode attributes
-		 *
 		 * @since 4.8.9
 		 * @param array $result
 		 * @return array
@@ -481,7 +463,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Check how large the slider is and change the classname accordingly
-		 *
 		 * @since 4.8.9
 		 * @return void
 		 */
@@ -521,7 +502,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $ids
 		 * @return void
 		 */
@@ -589,7 +569,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		}
 
 		/**
-		 *
 		 * @deprecated since 4.8.9
 		 * @param string $size
 		 */
@@ -602,7 +581,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Add a class that is added to container on html()
-		 *
 		 * @since 4.8.9					modified to 'extra_class'
 		 * @param string $class
 		 */
@@ -613,7 +591,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Create the HTML output
-		 *
 		 * @return string
 		 */
 		public function html()
@@ -688,7 +665,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * renders the usual slides. use when we didn't use sub-shorcodes to define the images but ids
-		 *
 		 * @return string
 		 */
 		protected function html_default_slide()
@@ -738,7 +714,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 					/**
 					 * can be filtered and for example be replaced by array('div','div')
-					 *
 					 * @param array $tags
 					 * @return array
 					 */
@@ -768,7 +743,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Renders the slides. use when we did use sub-shortcodes to define the images
-		 *
 		 * @return string
 		 */
 		protected function html_advanced_slide()
@@ -1076,7 +1050,7 @@ if( ! class_exists( 'avia_slideshow', false ) )
 //						}
 					}
 
-					// $img[0] = 'https://kriesi.at/themes/enfold-photography/files/2014/08/darkened_girl.jpg';
+					// $img[0] = '';
 
 					$odd = $counter % 2 ? 'slide-odd' : 'slide-even';
 
@@ -1142,7 +1116,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Action button link (currently added to fullscreen slideshows, not linking to lightbox)
-		 *
 		 * @since ??????
 		 * @param string $link
 		 * @param string $link_target
@@ -1167,7 +1140,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Create arrows to scroll slides
-		 *
 		 * @since 4.8.3			reroute to aviaFrontTemplates
 		 * @return string
 		 */
@@ -1184,7 +1156,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Create navigation dots
-		 *
 		 * @since 4.8.3			reroute to aviaFrontTemplates
 		 * @return string
 		 */
@@ -1202,7 +1173,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		}
 
 		/**
-		 *
 		 * @param array $slide_array
 		 */
 		protected function extract_subslides( array $slide_array )
@@ -1229,7 +1199,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 						{
 							/**
 							 * Allow to change default behaviour to lazy load all video files
-							 *
 							 * @since 4.4
 							 */
 							$this->need_conditional_load = apply_filters( 'avf_video_slide_conditional_load_html5', true, $slide_array, $this );
@@ -1243,7 +1212,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 		}
 
 		/**
-		 *
 		 * @param array $meta
 		 * @return string
 		 */
@@ -1288,7 +1256,6 @@ if( ! class_exists( 'avia_slideshow', false ) )
 
 		/**
 		 * Returns an overlay div if we need late loading of videos
-		 *
 		 * @since 4.4
 		 * @return string
 		 */
@@ -1319,13 +1286,11 @@ if( ! class_exists( 'avia_slideshow_video_helper', false ) )
 
 		/**
 		 * Define extern services that need to be confirmed by user
-		 *
 		 * @var array
 		 */
 		static protected $extern_services = array( 'youtube', 'vimeo' );
 
 		/**
-		 *
 		 * @param string $video_url
 		 * @param string $service
 		 * @param array|false $meta
@@ -1454,7 +1419,6 @@ if( ! class_exists( 'avia_slideshow_video_helper', false ) )
 
 		/**
 		 * get the video service based on the url string fo the video
-		 *
 		 * @param strint $video_url
 		 * @return string
 		 */
@@ -1487,7 +1451,6 @@ if( ! class_exists( 'avia_slideshow_video_helper', false ) )
 
 		/**
 		 * Checks, if the video is an external service
-		 *
 		 * @since 4.4
 		 * @param string $video_url
 		 * @return boolean

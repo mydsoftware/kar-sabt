@@ -1,7 +1,6 @@
 <?php
 /**
  * Helper for masonry
- *
  * @since ???
  * @since 4.8.4		extended to support post css files
  * @since 4.8.9		modified to inherit \aviaBuilder\base\aviaSubItemQueryBase
@@ -14,26 +13,22 @@ if( ! class_exists( 'avia_masonry', false ) )
 	class avia_masonry extends \aviaBuilder\base\aviaSubItemQueryBase
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $element = 0;
 
 		/**
-		 *
 		 * @var WP_Query
 		 */
 		protected $entries;
 
 		/**
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
 		protected $loop;
 
 		/**
-		 *
 		 * @since 4.7.6.4
 		 * @var int
 		 */
@@ -86,7 +81,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.4
 		 */
 		public function __destruct()
@@ -102,7 +96,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		 * Returns the defaults array. Backwards compatibilty reason.
 		 * Allows shortcodes using this class to get the default values used before,
 		 * merge them into shortcode generated defaults and support locking.
-		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -168,7 +161,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 		/**
 		 * Return default array for a single loop entry
-		 *
 		 * @since 4.8.4
 		 * @return array
 		 */
@@ -197,10 +189,8 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * Attention: Due to paging we cannot add any backgrouund images to selectors !!!!
 		 * =========
-		 *
 		 * @since 4.8.4
 		 * @param array $result
 		 * @return array
@@ -209,7 +199,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		{
 			/**
 			 * Fallback when this class is used directly - we have to simulate a shortcode
-			 *
 			 * @since 4.9.1
 			 */
 			if( empty( $result ) )
@@ -347,7 +336,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		/**
 		 * Ajax callback function to load additional items
 		 * Placed here to support the same callback handler.
-		 *
 		 * @since < 4.0
 		 */
 		static public function handler_ajax_load_more()
@@ -373,7 +361,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 		/**
 		 * Splits linkpicker string
-		 *
 		 * @since < 4.0
 		 */
 		public function extract_terms()
@@ -413,9 +400,7 @@ if( ! class_exists( 'avia_masonry', false ) )
 			/**
 			 * To display private posts you need to set 'hide_empty' to false,
 			 * otherwise a category with ONLY private posts will not be returned !!
-			 *
 			 * You also need to add post_status 'private' to the query params with filter avia_masonry_entries_query.
-			 *
 			 * @since 4.4.2
 			 * @added_by Günter
 			 * @param array $term_args
@@ -518,7 +503,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 		/**
 		 * get the categories for each post and create a string that serves as classes so the javascript can sort by those classes
-		 *
 		 * @since < 4.0
 		 * @param int|WP_Post $the_id
 		 * @return array
@@ -543,7 +527,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		/**
 		 * Creates the HTML for the masonry.
 		 * Provides a fallback in case $element_styling is not rendered
-		 *
 		 * @since < 4.0
 		 * @since 4.8.4						support for post css files
 		 * @since 4.8.9						modified for \aviaBuilder\base\aviaSubItemQueryBase
@@ -647,7 +630,7 @@ if( ! class_exists( 'avia_masonry', false ) )
 					{
 						if( $size == 'flex' )
 						{
-							//	use lightbox title  https://kriesi.at/support/topic/setting-to-hide-caption-below-lightbox-doesnt-work/
+							//	use lightbox title  
 							$img_title = ( 'active' == $this->config['container_links'] ) ? $lightbox_title : $title;
 
 							$img_html = '<img src="'. $attachment[0] . '" title="' . $img_title . '" alt="' . $alt . '" />';
@@ -655,7 +638,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 							/**
 							 * Allows to add width and height attribute to supress WP filters for responsive images
 							 * (can be used to server optimized images from an image proxy service like Imgix
-							 *
 							 * @since 4.8.9
 							 * @param string $img_html
 							 * @param array $attachment
@@ -700,7 +682,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 						/**
 						 * Allows to add or modify HTML tags (e.g. to avoid nested anchor tags)
-						 *
 						 * @since 5.6
 						 * @param string $copyright_text_escaped
 						 * @param string $copyright_text
@@ -825,7 +806,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 						/**
 						 * Allows to run shortcodes
-						 *
 						 * @since 4.8.3
 						 * @param string $the_title
 						 * @param array $entry
@@ -839,7 +819,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 					/**
 					 * Allows to run shortcodes
-					 *
 					 * @since 4.8.3
 					 * @param string $content
 					 * @param array $entry
@@ -891,7 +870,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @return string
 		 */
@@ -907,7 +885,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param array $attachment
 		 * @return string
@@ -939,7 +916,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param mixed $tags
 		 * @return string
@@ -952,9 +928,8 @@ if( ! class_exists( 'avia_masonry', false ) )
 			{
 				/**
 				 * Gets translated values for given tags
-				 *
 				 * @since < 4.0
-				 * @used_by			enfold\config-wpml\config.php	avia_translate_check_by_tag_values()
+				 * @used_by			Kar-Sabt\config-wpml\config.php	avia_translate_check_by_tag_values()
 				 * @return array
 				 */
 				$tag_values = apply_filters( 'avf_ratio_check_by_tag_values', array( 'portrait' => 'portrait', 'landscape' => 'landscape' ) );
@@ -1070,8 +1045,7 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 						/**
 						 * allows to filter content
-						 *
-						 * @used_by					enfold\includes\helpers\helper-post-format.php
+						 * @used_by					Kar-Sabt\includes\helpers\helper-post-format.php
 						 * @since ????
 						 * @param array $this->loop[ $key ]
 						 * @return array
@@ -1138,7 +1112,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 						/**
 						 * Added to avoid ARIA Empty link warnings (Masonry Grid with "Perfect Grid" - "No Title Excerpt"
-						 *
 						 * @since 4.7.5.1
 						 */
 						if( ! empty( $this->loop[ $key ]['the_title'] ) )
@@ -1162,7 +1135,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 						 * @param array $this->loop
 						 * @param string $key
 						 * @return string
-						 *
 						 */
 						$aria_text = apply_filters( 'avf_masonry_aria_image_link_text', $aria_text, $this->loop, $key );
 
@@ -1177,7 +1149,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 						/**
 						 * Kept for backwards comp.
-						 *
 						 * @since ???
 						 * @param string $image_size
 						 * @return string
@@ -1199,7 +1170,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 						/**
 						 * Allow a fallback to behaviour up to 4.7.6.3 where a set $custom_url was used regardess of option selection.
 						 * This changed in 4.7.6.4 where it is possible to use a custom_url for an image and select lightbox.
-						 *
 						 * @since 4.8
 						 * @param boolean
 						 * @param array $this->loop
@@ -1331,7 +1301,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 		/**
 		 * Fetch new entries
-		 *
 		 * @since < 4.0
 		 * @param array $params
 		 * @param boolean $ajax
@@ -1359,7 +1328,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 					/**
 					 * Allows to translate id's to filter sort buttons correctly
-					 *
 					 * @used_by    config-wpml\config.php	avia_wpml_translate_object_ids()			10
 					 * @since 4.6.4
 					 * @param array $terms
@@ -1378,9 +1346,7 @@ if( ! class_exists( 'avia_masonry', false ) )
 				/**
 				 * To display private posts you need to set 'hide_empty' to false,
 				 * otherwise a category with ONLY private posts will not be returned !!
-				 *
 				 * You also need to add post_status 'private' to the query params with filter avia_masonry_entries_query.
-				 *
 				 * @since 4.4.2
 				 * @added_by Günter
 				 * @param array $term_args
@@ -1441,8 +1407,7 @@ if( ! class_exists( 'avia_masonry', false ) )
 					{
 						/**
 						 * Empty category could have been removed from $avialable_terms by default behaviour - readd again to include in query
-						 *
-						 * @link https://kriesi.at/support/topic/masonry-no-entries-fallback/
+						 * @link 
 						 * @since 5.7
 						 */
 						$valid_terms[] = $term;
@@ -1451,10 +1416,8 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 				/**
 				 * Allow to return empty content and not default behaviour fallback to other terms if no entries exist for selected terms
-				 *
 				 * LIMITATION: relation "AND" does not provide a fallback if empty categories are selected !!!
 				 * ===========
-				 *
 				 * @since 4.8.3
 				 * @param boolean $term_fallback
 				 * @param array $terms
@@ -1592,7 +1555,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 			/**
 			 * @used_by			avia_events_modify_recurring_event_query		10		(Tribe Events Pro)
-			 *
 			 * @added_by Günter
 			 * @since 4.2.4
 			 */
@@ -1609,7 +1571,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param array $params
 		 * @param boolean $ajax
@@ -1661,7 +1622,6 @@ if( ! class_exists( 'avia_masonry', false ) )
 
 			/**
 			 * @used_by			avia_events_modify_recurring_event_query		10		(Tribe Events Pro)
-			 *
 			 * @added_by Günter
 			 * @since 4.2.4
 			 */

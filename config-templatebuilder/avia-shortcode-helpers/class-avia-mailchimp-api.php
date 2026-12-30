@@ -1,7 +1,6 @@
 <?php
 /**
  * a very small and basic toolset for the for mailchimp 3.0 API, inspired by the mailchimp-for-wp-plugins 2.0 API
- *
  * https://rudrastyh.com/wordpress/using-mailchimp-api.html
  * https://rudrastyh.com/mailchimp-api/subscription.html
  */
@@ -29,7 +28,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 
 		/**
 		 * Stores the actual saved key value
-		 *
 		 * @since 4.5.7.1
 		 * @var string
 		 */
@@ -37,7 +35,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 
 		/**
 		 * Stores the last verified key to check
-		 *
 		 * @since 4.5.7.1
 		 * @var string
 		 */
@@ -65,7 +62,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		protected $last_response;
 
 		/**
-		 *
 		 * @param string $api_key
 		 */
 		public function __construct( $api_key = '' )
@@ -98,7 +94,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.5.7.2
 		 */
 		public function __destruct()
@@ -111,7 +106,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 
 		/**
 		 * Returns the last entered key in theme options
-		 *
 		 * @since 4.5.7.2
 		 * @return string
 		 */
@@ -127,7 +121,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 
 		/**
 		 * Returns the last verified key - allows to check for a changed key without validation
-		 *
 		 * @since 4.5.7.2
 		 * @return string
 		 */
@@ -142,7 +135,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $url
 		 * @param array $data
 		 * @return false|???
@@ -156,7 +148,7 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 					'timeout' 	=> 20,
 					'headers' 	=> $this->get_headers(),
 					'sslverify'	=> false
-					// disable ssl verify: https://kriesi.at/support/topic/mailchimp-api-not-connecting/page/2/#post-596342
+					// disable ssl verify: 
 				)
 			);
 
@@ -166,7 +158,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @since ???
 		 * @since 5.6.3				deprecated $file_extension with 3.0
 		 * @param string $url
@@ -199,7 +190,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 
 		/**
 		 * Returns the body content as stdClass object on success
-		 *
 		 * @param array $http_response
 		 * @return false|stdClass
 		 */
@@ -230,7 +220,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @return string|false
 		 */
 		public function api_owner()
@@ -252,7 +241,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @param boolean $force_refresh
 		 * @return array|string
 		 */
@@ -290,7 +278,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 
 		/**
 		 * Get fields using 3.0 API
-		 *
 		 * @since 5.6.3					function was activated
 		 * @param string $list_id
 		 * @return type
@@ -336,7 +323,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		/**
 		 * Function used before Mailchimp API 3.0.
 		 * https://mailchi.mp/7a37f04b6eb2/api-export-10-and-api-20-retirement
-		 *
 		 * @deprecated 5.6.3
 		 * @param string $list_id
 		 * @return array
@@ -381,7 +367,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @return array
 		 */
 		private function get_headers()
@@ -406,7 +391,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $message
 		 * @return boolean
 		 */
@@ -428,7 +412,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @param boolean $update_owner
 		 */
 		public function store_lists( $update_owner = false )
@@ -456,7 +439,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $key
 		 * @return string
 		 */
@@ -469,7 +451,6 @@ if( ! class_exists( 'av_mailchimp_api', false ) )
 		}
 
 		/**
-		 *
 		 * @param string $value
 		 * @param boolean $ajax
 		 * @return array
