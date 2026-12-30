@@ -36,6 +36,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 	{
 		/**
 		 * Filters the menu entry in the backend and displays the language in addition to the theme name
+		 *
 		 * @param string $title
 		 * @return string
 		 */
@@ -68,6 +69,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 	{
 		/**
 		 * Creates an additional dynamic slug rewrite rule for custom categories
+		 *
 		 * @return boolean
 		 */
 		function avia_wpml_register_post_type_permalink()
@@ -101,6 +103,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 		}
 	}
 
+	/*
 	* Filters the links generated for the language switcher in case a user is viewing a single portfolio entry and changes the portfolio slug if necessary
 	*/
 	if( ! function_exists( 'avia_wpml_url_filter' ) )
@@ -147,6 +150,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 		/**
 		* Changes the domain for a URL so it has the correct domain for the current language
 		* Designed to be used by various filters
+		*
 		* @param string $url
 		* @return string
 		*/
@@ -304,6 +308,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 
 		/**
 		 * Change key of post array back to untranslated ID to be able to recognise selected image
+		 *
 		 * @param array $slideshow_data
 		 * @param mixed $context_object
 		 * @return array
@@ -397,6 +402,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 	{
 		/**
 		 * Translate linkpicker id's
+		 *
 		 * @param array $query
 		 * @param array $params
 		 * @return array
@@ -428,6 +434,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 		 * In case translation returns null we keep the original value as fallback.
 		 * Some elements like masonry use filters above to translate.
 		 * Set eg. $this->config['linkpickers']	= array( 'link' ); to activate this hook.
+		 *
 		 * @since 4.6.4
 		 * @added_by Günter
 		 * @param string $link_string
@@ -482,6 +489,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 	{
 		/**
 		 * Get current language attachment id. Returns original if no translation exists.
+		 *
 		 * @since 4.8
 		 * @param int $attachment_id
 		 * @return int
@@ -499,6 +507,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 		/**
 		 * Wrapper to allow WPML to translate the id's for objects in ALB elements
 		 * In case translation returns null we keep the original value as fallback
+		 *
 		 * @since 4.6.4
 		 * @added_by Günter
 		 * @param string|array $element_ids
@@ -546,6 +555,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 		 * Returns page id's that do not belong to normal page lists
 		 * like custom 404, custom maintainence mode page, custom footer page
 		 * Returns an array of all languages
+		 *
 		 * @since 4.5.1
 		 * @param array $post_ids
 		 * @param string $context
@@ -557,6 +567,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 
 			/**
 			 * Return anything except true to hide inactive special pages
+			 *
 			 * @since 4.5.5
 			 * @return boolean
 			 */
@@ -613,6 +624,7 @@ if( defined( 'ICL_SITEPRESS_VERSION' ) && defined( 'ICL_LANGUAGE_CODE' ) )
 	{
 		/**
 		 * Fixes problem with links to posts/pages in ALB elements in modal popup in backend (reported and provided by WPML comp. team)
+		 *
 		 * @since 4.5.7.2
 		 * @param int $selected_id
 		 * @param string $object_type			'page' | 'post' | 'category' | ......
@@ -638,6 +650,7 @@ if( ! function_exists( 'avia_wpml_sync_avia_layout_builder_meta' ) )
 	 * This filter is called when translation management is active and a post is translated with the WPML translation screen (not directly).
 	 * In this case the save_post filter is not called and we have to update our meta fields here (esp. the shortcode tree)
 	 * Post has been updated in DB already.
+	 *
 	 * @since 4.2.6
 	 * @since 4.9.2.2             changed filter priority to 1000 - fixes broken shortcode tree and post meta data
 	 * @added_by Günter
@@ -722,6 +735,7 @@ if( ! function_exists( 'av_wpml_get_fb_language_code' ) )
 {
 	/**
 	 * Return the current WPML facebook language code
+	 *
 	 * @since 4.3.2
 	 * @author Günter
 	 * @param string $langcode
@@ -759,6 +773,9 @@ if( ! function_exists( 'av_wpml_breadcrumbs_get_parents' ) )
 
 	/**
 	 * Allow to translate breadcrumb trail - fixes a problem with parent page for portfolio not being translated correctly
+	 * 
+	 * 
+	 *
 	 * @since 4.5.1
 	 * @param int $post_id
 	 * @return int
