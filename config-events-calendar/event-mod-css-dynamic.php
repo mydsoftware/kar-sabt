@@ -6,7 +6,7 @@ if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
  * IMPORTANT:
  * ==========
  *
- * class vevent hentry has been removed with 4.5.5.  https://github.com/KriesiMedia/wp-themes/issues/2157
+ * Legacy Events Calendar markup compatibility note for removed vevent/hentry classes.
  * If we do not encounter any problems related CSS can also be removed later.
  *
  * @added_by guenter
@@ -87,12 +87,12 @@ $key .tribe-mini-calendar th{
 $key .tribe-events-list-separator-month,
 $key .tribe-grid-allday .hentry.vevent>div,
 $key .tribe-grid-body div[id*='tribe-events-event-'] .hentry.vevent,
-#top.tribe-theme-kar-sabt.single-tribe_events .tribe-events-single-event-title,
+#top:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt).single-tribe_events .tribe-events-single-event-title,
 .tribe-events-related-events-title,
 .tribe-events-single ul.tribe-related-events li .tribe-related-events-title,
 .tribe-common--breakpoint-medium.tribe-common .tribe-common-h4--min-medium, .tribe-events-single ul.tribe-related-events li,
 .tribe-events-meta-group .tribe-events-single-section-title,
-#top.tribe-theme-kar-sabt.single-tribe_events .tribe-events-schedule h3{
+#top:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt).single-tribe_events .tribe-events-schedule h3{
 	color:$heading;
 }
 
@@ -117,18 +117,18 @@ $key .tribe-events .tribe-events-c-subscribe-dropdown .tribe-events-c-subscribe-
 $key .tribe-events .tribe-events-c-subscribe-dropdown .tribe-events-c-subscribe-dropdown__button:focus,
 $key .tribe-events .tribe-events-c-subscribe-dropdown .tribe-events-c-subscribe-dropdown__button:focus-within,
 $key .tribe-events .tribe-events-c-subscribe-dropdown .tribe-events-c-subscribe-dropdown__button:hover,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .day.active,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .day.active.focused,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .day.active:focus,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .day.active:hover,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .month.active,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .month.active.focused,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .month.active:focus,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .month.active:hover,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .year.active,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .year.active.focused,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .year.active:focus,
-.tribe-theme-kar-sabt $key .tribe-events .datepicker .year.active:hover{
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .day.active,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .day.active.focused,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .day.active:focus,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .day.active:hover,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .month.active,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .month.active.focused,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .month.active:focus,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .month.active:hover,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .year.active,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .year.active.focused,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .year.active:focus,
+:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt) $key .tribe-events .datepicker .year.active:hover{
 	background: $primary;
 	color: $constant_font;
 	border-color: $primary;
@@ -365,7 +365,7 @@ $key .tribe-mini-calendar .tribe-events-has-events div[id*='daynum-']:hover a:be
 
 		$output .= "
 
-#top.tribe-theme-kar-sabt.single-tribe_events .tribe-events-single-event-title,
+#top:is(.tribe-theme-kar-sabt, .tribe-theme-parent-kar-sabt).single-tribe_events .tribe-events-single-event-title,
 .tribe-events-related-events-title,
 .tribe-events-single ul.tribe-related-events li .tribe-related-events-title,
 .tribe-common--breakpoint-medium.tribe-common .tribe-common-h4--min-medium {
