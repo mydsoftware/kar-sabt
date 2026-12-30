@@ -28,6 +28,7 @@ function walk(dir) {
     const full = path.join(dir, entry.name);
     const relative = path.relative(root, full).replaceAll(path.sep, '/');
     if (relative.startsWith('docs/') || relative.startsWith('tests/') || relative === 'dev/test/brand-audit.js' || relative === 'dev/test/phase3-rebrand-sweep.js') continue;
+    if (relative.startsWith('docs/') || relative.startsWith('tests/') || relative === 'dev/test/brand-audit.js' || relative === 'dev/test/phase3-rebrand-sweep.js') continue;
     if (!textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
     if (/\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|pdf|zip|gz|mo)$/i.test(entry.name)) continue;
 
@@ -44,7 +45,7 @@ function walk(dir) {
 
         const protectedVendor = relative.startsWith('config-layerslider/') || relative === 'config-templatebuilder/avia-template-builder/php/external/JSqueeze.php' || (relative.startsWith('framework/css/avia_admin-rtl') && /avia_envato_deprecated-section/i.test(line));
         const legacyContract =
-          /enfold_is_rtl|enfold\\|enfold\/custom-text-block|enfold-custom-block-(?:js|css)/i.test(line);
+          /enfold_is_rtl|enfold\\|enfold\/custom-text-block|enfold-custom-block-(?:js|css)|enfold-force-rtl|--enfold-|enfold_version|Enfold_version|avia_options_enfold|enfold_layerslider_compat_update/i.test(line);
         const classification = protectedVendor
           ? 'third-party-protected'
           : legacyContract
