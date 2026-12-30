@@ -47,7 +47,6 @@ if( ! function_exists( 'avia_events_template_paths' ) )
 			$file = AVIA_EVENT_PATH . 'views/' . $template;
 
 			/**
-			 * https://github.com/KriesiMedia/wp-themes/issues/1676
 			 *
 			 * with 4.2.5 we added a better support for mobile view, which broke output of this plugin. We revert to old style.
 			 *
@@ -99,7 +98,6 @@ if( ! function_exists( 'avia_events_template_paths_v2' ) )
 
 	/**
 	 * Register default v2 templates
-	 * https://github.com/KriesiMedia/wp-themes/issues/3088
 	 *
 	 * @since 4.8.2
 	 * @param string $found_file
