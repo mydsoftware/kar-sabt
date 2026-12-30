@@ -240,7 +240,7 @@ if ( !class_exists( 'avia_elegant_title' ) )
 						
 					array(
 							"name" 	=> __("<span style='color:#0074a2;'>CHANGING FONTS?</span>",'avia_framework' ),
-							"desc" 	=> __("This element uses Google Fonts to achieve that elegant look. Would you like to use different fonts? Follow the instructions below and you can easily switch things up.<br />&nbsp;<br />In the Enfold Theme Options, head to the Google Services tab and paste the import code for the font you like into the text area. It will look like:<br /><pre>&lt;link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Great+Vibes' /&gt;</pre><br />The next step is to declare the CSS font family. Google Fonts will give you this code as well. Enter it into the field below. It will look like:<br /><pre>font-family: 'Great Vibes', cursive;</pre>", 'avia_framework' ),
+							"desc" 	=> __("This element uses Google Fonts to achieve that elegant look. Would you like to use different fonts? Follow the instructions below and you can easily switch things up.<br />&nbsp;<br />In the Kar-Sabt Theme Options, head to the Google Services tab and paste the import code for the font you like into the text area. It will look like:<br /><pre>&lt;link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Great+Vibes' /&gt;</pre><br />The next step is to declare the CSS font family. Google Fonts will give you this code as well. Enter it into the field below. It will look like:<br /><pre>font-family: 'Great Vibes', cursive;</pre>", 'avia_framework' ),
 							"type" 	=> "heading",
 							"description_class" => "av-builder-note av-neutral",
 						),
