@@ -1,9 +1,7 @@
 <?php
 /**
  * Lottie Files
- *
  * https://lottiefiles.com/
- *
  * @since 5.5
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -23,7 +21,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 	{
 		/**
 		 * Counter to create unique container id
-		 *
 		 * @since 5.5
 		 * @var int
 		 */
@@ -44,7 +41,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 
 		/**
 		 * Create the config array for the shortcode button
-		 *
 		 * @since 5.5
 		 */
 		protected function shortcode_insert_button()
@@ -97,7 +93,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 
 		/**
 		 * Allow loading of general frontend script when element is enabled
-		 *
 		 * @since 5.5
 		 * @param boolean $enable
 		 * @return boolean
@@ -115,10 +110,8 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @since 5.5
 		 * @return void
 		 */
@@ -264,7 +257,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 5.5
 		 */
 		protected function register_dynamic_templates()
@@ -281,7 +273,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 							'name'		=> __( 'Choose A Lottie Animation', 'avia_framework' ),
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/lottie-animation/#lottie-animation-files'
 											],
 							'id'		=> 'src',
 							'type'		=> 'lottie_animation',
@@ -648,7 +639,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @since 5.5
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
@@ -680,7 +670,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 5.5
 		 * @param array $args
 		 * @return array
@@ -866,7 +855,6 @@ if( ! class_exists( 'avia_sc_lottie_animation', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @since 5.5
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element

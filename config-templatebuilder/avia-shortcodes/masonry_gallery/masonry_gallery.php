@@ -1,7 +1,6 @@
 <?php
 /**
  * Masonry Gallery
- *
  * Shortcode that allows to display a fullwidth masonry of any post type
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -20,9 +19,7 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 		/**
 		 * Save avia_masonry objects for reuse. As we need to access the same object when creating the post css file in header,
 		 * create the styles and HTML creation. Makes sure to get the same id.
-		 *
 		 *			$element_id	=> avia_masonry
-		 *
 		 * @since 4.8.4
 		 * @var array
 		 */
@@ -105,10 +102,8 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -231,7 +226,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -320,7 +314,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 							'name'		=> __( 'Size Settings', 'avia_framework' ),
 							'desc'		=> __( 'How the images are sized.', 'avia_framework' ),
 							'docu'		=> [
-										'url'	=> 'https://kriesi.at/documentation/enfold/masonry/#masonry-size-settings'
 										],
 							'id'		=> 'size',
 							'type'		=> 'radio',
@@ -598,7 +591,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -613,7 +605,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -626,10 +617,7 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 //			$img_template 		= $this->update_template( 'img_fakeArg', '{{img_fakeArg}}' );
 //			$template 			= $this->update_template( 'title', '{{title}}' );
 //			$content 			= $this->update_template( 'content', '{{content}}' );
-//
 //			$thumbnail = isset( $params['args']['id'] ) ? wp_get_attachment_image( $params['args']['id'] ) : '';
-//
-//
 //			$params['innerHtml']  = '';
 //			$params['innerHtml'] .= "<div class='avia_title_container' data-update_element_template='yes'>";
 //			$params['innerHtml'] .=		"<span class='avia_slideshow_image' {$img_template} >{$thumbnail}</span>";
@@ -644,7 +632,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @since 4.8.9.1					added $ajax
 		 * @param array $args
@@ -704,7 +691,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 		/**
 		 * Returns output for ajax callback "Load More" button.
 		 * Called as callback from class avia_masonry
-		 *
 		 * @since 4.8.5.1
 		 * @param array $atts
 		 * @return string
@@ -738,7 +724,6 @@ if( ! class_exists( 'avia_sc_masonry_gallery', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
