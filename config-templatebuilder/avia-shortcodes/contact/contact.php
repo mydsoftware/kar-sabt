@@ -338,7 +338,7 @@ if ( ! class_exists( 'avia_sc_contact', false ) )
 							'lockable'	=> true,
 							'subtype'	=> array(
 												__( 'Don\'t display Captcha', 'avia_framework' )								=> '',
-												__( 'Use Enfold Numeric Captcha', 'avia_framework' )							=> 'active',
+												__( 'Use Kar-Sabt Numeric Captcha', 'avia_framework' )							=> 'active',
 												__( 'Use Google reCAPTCHA V2 if activated', 'avia_framework' )					=> 'recaptcha_v2',
 												__( 'Use Google reCAPTCHA V3 if activated (fallback is V2)', 'avia_framework' )	=> 'recaptcha_v3',
 												__( 'Use Cloudflare Turnstile if activated', 'avia_framework' )					=> 'turnstile'
