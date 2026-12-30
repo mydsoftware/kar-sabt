@@ -16,7 +16,7 @@ const foldersJS = {
 			'config-rank_math':			'../config-rank-math/',
 			'config-woocommerce':		'../config-woocommerce/',
 			'config-yoast_seo':			'../config-wordpress-seo/',
-//			'config-lottie':			'../config-lottie-animations/assets/lottie-player/',
+			'config-lottie':			'../config-lottie-animations/assets/lottie-player/',
 			'config-wpml':				'../config-wpml/',
 			'config-alb-assets':		'../config-templatebuilder/avia-template-builder/assets/js/'
 		};
