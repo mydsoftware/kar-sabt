@@ -94,3 +94,6 @@ jobs:
       - name: Test build configuration
         working-directory: dev
         run: npm test
+
+      - name: Scan repository for legacy brand traces
+        run: node dev/test/brand-audit.js
