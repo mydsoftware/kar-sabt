@@ -394,7 +394,7 @@ body.avia-noscroll-box{
 	visibility: hidden;
 }
 
-.avia-expanded:not(.rtl):not(.:is(.karsabt-force-rtl, .enfold-force-rtl)) .avia-fixed-controls,
+.avia-expanded:not(.rtl):not(:is(.karsabt-force-rtl, .enfold-force-rtl)) .avia-fixed-controls,
 html:not([dir="rtl"]) .avia-expanded .avia-fixed-controls {
 	position: fixed;
 	top: 0px;
@@ -409,7 +409,7 @@ html:not([dir="rtl"]) .avia-expanded .avia-fixed-controls {
 
 html[dir="rtl"] .avia-expanded .avia-fixed-controls,
 body.rtl .avia-expanded .avia-fixed-controls,
-body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-expanded .avia-fixed-controls {
+body:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-expanded .avia-fixed-controls {
 	position: fixed;
 	top: 0px;
 	left: 16px;
@@ -445,7 +445,7 @@ body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-expanded .avia-fixed-contr
 
 html[dir="rtl"] .avia-fixed-controls #publish,
 body.rtl .avia-fixed-controls #publish,
-body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #publish {
+body:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #publish {
 	float: right;
 	margin-right: 0;
 	margin-left: 4px;
@@ -461,7 +461,7 @@ body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #publish {
 
 html[dir="rtl"] .avia-fixed-controls #post-preview,
 body.rtl .avia-fixed-controls #post-preview,
-body.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #post-preview {
+body:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-fixed-controls #post-preview {
 	float: right;
 	margin-right: 0;
 	margin-left: 4px;
