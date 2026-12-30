@@ -48,13 +48,6 @@ function transform(relative, input) {
     source = source.split(token).join(placeholder);
   }
 
-  source = source.replace(/\.enfold-force-rtl/ig, '__KARSABT_FORCE_RTL__');
-  source = source.replace(/EnfoldSans/g, 'KarSabtSans');
-  source = source.replace(/\\enfold\\styling/ig, '\\karsabt\\styling');
-  source = source.replace(/enfold\\styling/ig, 'karsabt\\styling');
-  source = source.replace(/functions-enfold\.php/ig, 'functions-karsabt.php');
-  source = source.replace(/ENFOLD_MINIFY_TASK/g, 'KARSABT_MINIFY_TASK');
-  source = source.replace(/minifyEnfold\.js/g, 'minifyKarSabt.js');
 
   const lines = source.split(/\r?\n/);
   const output = [];
