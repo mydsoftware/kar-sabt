@@ -1,4 +1,5 @@
 <?php
+/*
 Plugin Name: Avia Template Builder
 Description: The Template Builder helps you create modern and unique page layouts with the help of a drag and drop interface
 Version: 4.8
