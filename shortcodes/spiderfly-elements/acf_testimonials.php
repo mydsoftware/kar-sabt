@@ -235,7 +235,7 @@ if ( !class_exists( 'avia_sc_acf_testimonials' ) )
 						
 					array(
 							"name" 	=> __("<span style='color:#0074a2;'>PREVIEW DISPLAY</span>",'avia_framework' ),
-							"desc" 	=> __("If the preview to the right isn't displaying correctly, you will need to do a slight mod to a core file of the Kar-Sabt theme. Once the Kar-Sabt devs provide a way to load additional CSS files dynamically this fix will no longer be required.<br />&nbsp;<br /><strong>Go to:</strong> themes > enfold > config-templatebuilder > avia-template-builder > php > template-builder.class.php<br />&nbsp;<br />Look for the following commented out line:<pre>//if no user defined css is available load all the default frontend css</pre>Add a new line at the bottom of the CSS array and add the following:<pre>get_stylesheet_directory_uri() . '/shortcodes/css/spiderfly.css' => 1,</pre>", 'avia_framework' ),
+							"desc" 	=> __("If the preview to the right isn't displaying correctly, you will need to do a slight mod to a core file of the Kar-Sabt theme. Once the Kar-Sabt devs provide a way to load additional CSS files dynamically this fix will no longer be required.<br />&nbsp;<br /><strong>Go to:</strong> themes > kar-sabt > config-templatebuilder > avia-template-builder > php > class-template-builder.php<br />&nbsp;<br />Look for the following commented out line:<pre>//if no user defined css is available load all the default frontend css</pre>Add a new line at the bottom of the CSS array and add the following:<pre>get_stylesheet_directory_uri() . '/shortcodes/css/spiderfly.css' => 1,</pre>", 'avia_framework' ),
 							"type" 	=> "heading",
 							"description_class" => "av-builder-note av-neutral",
 						),
