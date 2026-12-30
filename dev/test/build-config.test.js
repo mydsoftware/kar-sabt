@@ -12,7 +12,7 @@ test('Kar-Sabt build metadata is rebranded and testable', () => {
   assert.equal(packageJson.name, 'kar-sabt-build-tools');
   assert.equal(packageJson.author, 'MYD Software');
   assert.equal(packageJson.scripts.test, 'node --test');
-  assert.ok(Number.parseInt(packageJson.engines.node.replace(/\\D/g, ''), 10) >= 18);
+  assert.equal(packageJson.engines.node, '>=18');
 });
 
 test('CSS build configuration exports non-empty groups', () => {
