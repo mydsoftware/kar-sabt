@@ -5,9 +5,7 @@ use aviaBuilder\base\aviaCSSMediaQueries;
  * This class provides methods for creation and managing CSS files that can be added to header of a page/post/... and contain CSS styling rules
  * for ALB shortcodes on this page. This avoids using inline style attributes.
  * Shortcodes have a unique id to identify the preporcessed.
- *
  * Files are created in wp_enqueue once on first page load with a low priority
- *
  * @author		Günter
  * @since 4.8.4
  */
@@ -21,7 +19,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 	{
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.8.4
 		 * @var aviaPostCssManagement
 		 */
@@ -29,7 +26,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Contains the subfolder where we put our css files. Is located in uploads folder.
-		 *
 		 * @since 4.8.4
 		 * @var string
 		 */
@@ -37,7 +33,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Stores post ID
-		 *
 		 * @since 4.8.4
 		 * @var int
 		 */
@@ -45,9 +40,7 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Array of styling rules for a post - is reused in recursive function calls !!
-		 *
 		 *		'element_id' => (string) selector-rules
-		 *
 		 * @since 4.8.4
 		 * @var array
 		 */
@@ -55,7 +48,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Summarize and group media queries
-		 *
 		 * @since 4.8.8
 		 * @var aviaCSSMediaQueries
 		 */
@@ -63,7 +55,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Element id's already written/used in CSS file or already added to content - is reused in recursive function calls !!
-		 *
 		 * @since 4.8.4
 		 * @var array
 		 */
@@ -76,7 +67,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 		protected $new_ln;
 
 		/**
-		 *
 		 * @since 4.3.1
 		 * @var boolean
 		 */
@@ -84,7 +74,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.8.4
 		 * @return aviaPostCssManagement
 		 */
@@ -114,7 +103,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 			/**
 			 * Activate/Deactivate cron job to delete CSS files
-			 *
 			 * @since 4.8.4
 			 * @param boolean $this->activate_cron
 			 * @return boolean
@@ -157,7 +145,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Check if we need to enqueue a stylesheet
-		 *
 		 * @since 4.8.4
 		 */
 		public function handler_enqueue_post_styles()
@@ -179,8 +166,7 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 			/**
 			 * some cache plugin render different CSS for logged in and not logged in users
-			 * (e.g. https://wordpress.org/plugins/sg-cachepress/ reported https://kriesi.at/support/topic/color-section-disappeared-after-update/)
-			 *
+			 * (e.g. https://wordpress.org/plugins/sg-cachepress/ reported 
 			 * @since 4.8.6.1
 			 */
 			if( avia_get_option( 'post_css_file_handling' ) == 'html_style_tag' )
@@ -191,7 +177,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 			/**
 			 * Filter to allow skipping of creating post css file for specific pages only.
 			 * Return anything != true to skip.
-			 *
 			 * @since 4.8.6.1
 			 * @param boolean $check_create
 			 * @return boolean
@@ -212,7 +197,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Checks if we need to create the file
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 */
@@ -232,7 +216,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 			/**
 			 * A file marked as created can be missing (e.g. after a migration, a staging push or a backup restore) - recreate it
-			 *
 			 * @since 8.3.1
 			 */
 			$file_ok = 'no_css' == $meta['status'] || ( 'success' == $meta['status'] && file_exists( $this->css_file_path() . $meta['css_file'] ) );
@@ -289,7 +272,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Recursive function - enqueue css file and all dynamic added posts css files
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 */
@@ -328,7 +310,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Called when ALB modal popup preview window is updated. Returns the styles wrapped in <style> tag to be used inline.
-		 *
 		 * @since 4.8.4
 		 * @param string $shortcode
 		 * @param int $post_id
@@ -354,7 +335,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 		 * Called when ALB modal popup preview windows for svg dividers are updated.
 		 * Returns a list for each divider window with the styles wrapped in <style> tag to be used inline and HTML content to display the preview
 		 * depending on shortcode element.
-		 *
 		 * @since 4.8.4
 		 * @param string $text
 		 * @param int $post_id
@@ -405,7 +385,7 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 		/**
 		 * Post has been saved - remove css files and reset meta data
 		 * @since 4.8.4
-   		 * @since 5.6.10		removed WP_Post parameter type - https://kriesi.at/support/topic/deprecated-error-class-avia_style_generator-nach-umzug/
+   		 * @since 5.6.10		removed WP_Post parameter type - 
 		 * @param int $post_id
 		 * @param WP_Post|null $post_saved
 		 * @param boolean $update
@@ -435,7 +415,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Post has been trashed - remove css files and reset meta data
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 */
@@ -459,7 +438,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Clears all post meta and all css files in folder
-		 *
 		 * @since 4.8.4
 		 * @param array|false $options
 		 */
@@ -471,7 +449,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Returns the filtered subdirectories below WP uploads directory that holds the css files for a post
-		 *
 		 * @since 4.8.4
 		 * @since 5.3			moved to dynamic_avia/
 		 * @return string
@@ -492,7 +469,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Return path to folder where uploaded files are stored - including /
-		 *
 		 * @since 4.8.4
 		 * @return string
 		 */
@@ -508,7 +484,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Return URL to folder where uploaded files are stored - including /
-		 *
 		 * @since 4.8.4
 		 * @return string
 		 */
@@ -527,7 +502,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Returns an initialized metadata array of the CSS file for the post
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 * @return array
@@ -554,7 +528,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Update the metadata for the CSS file for the post
-		 *
 		 * @since 4.8.4
 		 * @param array $meta
 		 * @param int $post_id
@@ -566,7 +539,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Removes all meta data by updateing with an empty array
-		 *
 		 * @since 4.8.4
 		 * @return int|false
 		 */
@@ -583,7 +555,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 		/**
 		 * Deletes all CSS files. Make sure to call reset_all_meta() before to invalidate and force a rebuild.
 		 * For large sites a filter can be used to disable delete
-		 *
 		 * @since 4.8.4
 		 * @param int $meta_modified
 		 * @return boolean
@@ -617,7 +588,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Try to init a cron job for deleting files
-		 *
 		 * @since 4.8.4
 		 * @return boolean
 		 */
@@ -635,7 +605,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Remove all CSS files where meta has no valid timestamp
-		 *
 		 * @since 4.8.4
 		 */
 		public function handler_cron_post_css_delete_files()
@@ -712,7 +681,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Remove CSS files and info for post
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 */
@@ -744,7 +712,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Gets the post content
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 * @return string
@@ -771,7 +738,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Checks post content for shortcodes that dynamically add post content
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 * @return array
@@ -847,7 +813,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 		/**
 		 * Get post content and generate CSS rules.
 		 * As our shortcodes are also used in posts of all post types we have to take care of all post content
-		 *
 		 * @since 4.8.4
 		 * @param int $post_id
 		 * @return string
@@ -881,7 +846,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Checks if styles for a shortcode element has been processed (either in CSS or direct output in header)
-		 *
 		 * @since 4.8.4
 		 * @param string $element_id
 		 * @return boolean
@@ -893,7 +857,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Generate CSS rules for a content
-		 *
 		 * @since 4.8.4
 		 * @param string $content
 		 * @param int $post_id
@@ -920,7 +883,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Returns the style for the parsed content
-		 *
 		 * @since 4.8.4
 		 * @param string $destination
 		 * @return string
@@ -949,7 +911,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Recursive function that loops over all shortcodes of content
-		 *
 		 * @since 4.8.4
 		 * @param array $shortcodes
 		 * @param string $destination			'file' | 'modal_preview'
@@ -1018,7 +979,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 		/**
 		 * Creates the CSS file
-		 *
 		 * @since 4.8.4
 		 * @param string $css_rules
 		 * @param array $meta
@@ -1051,7 +1011,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 			/**
 			 * Allows to supress in production environments
-			 *
 			 * @since 5.3
 			 * @param boolean $css_strip_whitespace
 			 * @param string $context
@@ -1084,7 +1043,6 @@ if( ! class_exists( 'aviaPostCssManagement', false ) )
 
 	/**
 	 * Returns the main instance of aviaPostCssManagement to prevent the need to use globals
-	 *
 	 * @since 4.8.4
 	 * @return aviaPostCssManagement
 	 */

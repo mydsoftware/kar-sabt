@@ -2,7 +2,6 @@
 /**
  * Handles parsing of shortcode structure and provides ability to repair invalid structure.
  * Also provides logging of errors and repair actions.
- *
  * @since 4.2.1
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -15,7 +14,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Holds shortcodes that need to be closed - needed when checking and repairing shortcodes
-		 *
 		 * @since 4.2.1
 		 * @var array
 		 */
@@ -23,7 +21,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * State of the select box in dashboard
-		 *
 		 * @since 4.2.1
 		 * @var string		'disabled' | 'check_only' | 'auto_repair'
 		 */
@@ -32,7 +29,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 *  Location to update the correct post meta holding the shortcode parser information
-		 *
 		 * @since 4.2.1
 		 * @var string			//	'content' | 'clean_data' | 'preview' / 'none'
 		 */
@@ -41,7 +37,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Error counter - found errors when parsing a text
-		 *
 		 * @since 4.2.1
 		 * @var array
 		 */
@@ -49,7 +44,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Holds state, if shortcodes could be fixed after parsing
-		 *
 		 * @since 4.2.1
 		 * @var string				'valid' | 'invalid' | 'undefined'
 		 */
@@ -58,20 +52,16 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Contains a list (= array) of messages:
-		 *
 		 *			'type'		=>		'error' | 'warning' | 'update' | 'fatal_error' | 'success'
 		 *			'dashboard'	=>		'yes' | 'no'
 		 *			'format'	=>		'text' | 'html'
 		 *			'message'	=>		message text that describes problem or action
-		 *
-		 *
 		 * @since 4.2.1
 		 * @var array
 		 */
 		protected $parser_messages;
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @param string $parser_state
 		 */
@@ -94,7 +84,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @param string $new_state
 		 */
@@ -109,7 +98,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @return string
 		 */
@@ -119,7 +107,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @param string $new_location			'content' | 'clean_data' | 'preview' / 'none'
 		 */
@@ -134,7 +121,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @return string
 		 */
@@ -145,7 +131,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Clears all internal parser messages and counters
-		 *
 		 * @since 4.2.1
 		 */
 		protected function reset_parser_message()
@@ -162,7 +147,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Adds a message to the message array and increments error counter when message is not for dashboard
-		 *
 		 * @since 4.2.1
 		 * @param array $message
 		 */
@@ -194,7 +178,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Saves the created parser message into post meta field
-		 *
 		 * @since 4.2.1
 		 */
 		protected function save_parser_message()
@@ -260,7 +243,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 			/**
 			 * Allow to filter number of saved parser messages for a location
-			 *
 			 * @used_by				currently unused
 			 * @since 4.2.1
 			 */
@@ -282,7 +264,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 * @param string $location		'content' | 'clean_data' | 'preview' | '_alb_shortcode_status_content' | '_alb_shortcode_status_clean_data' | '_alb_shortcode_status_preview'
 		 * @return array
@@ -376,7 +357,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * Returns the state of the shortcodes. As user might use "check_only" we can have an unfixed invalid shortcode.
 		 * As fallback for old unsafed posts we return 'undefined'.
 		 * Reads the info from post meta field
-		 *
 		 * @since 4.2.1
 		 * @return string				'valid' | 'invalid' | 'undefined'
 		 */
@@ -407,7 +387,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Perform calls to a shortcode parser with check and repair functions depending on shortcode parser flag setting.
 		 * The check only flag returns the unmodified text.
-		 *
 		 * @since 4.2.1
 		 * @param string $text
 		 * @return string
@@ -575,7 +554,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * Scans a given text for shortcodes (defaults to all registered shortcodes) and makes sure, that closing shortcodes are paired to avoid
 		 * breaking of layout. Only checks for [/....] and adds missing shortcode tags in text creating empty content (-> [xxx][/xxx]).
 		 * Also ignores escaped shortcode and shortcodes inside escaped content.
-		 *
 		 * @since 4.2.1
 		 * @param string $text
 		 * @param array $shortcodes
@@ -602,8 +580,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 			/**
 			 * 3-rd party shortcode with \ breaks regex
-			 * https://github.com/KriesiMedia/wp-themes/issues/4182
-			 *
 			 * @since 5.6.4
 			 */
 			foreach( $shortcodes as $key => $shortcode )
@@ -616,7 +592,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 			/**
 			 * Now find all shortcode tags [foo  [/foo]
-			 *
 			 */
 			preg_match_all( "/" . ShortcodeHelper::get_fake_pattern( false, $shortcodes ) . "/s", $text, $sc_found, PREG_OFFSET_CAPTURE );
 
@@ -659,7 +634,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 			/**
 			 * If user entered all shortcodes correctly ( [foo ... ] ), the second regex should have found all and
 			 * each entry of the first result must have a "tag" entry.
-			 *
 			 * If not, this will fix it by adding the missing "]" right after the shortcode.
 			 */
 			$this->fix_invalid_shortcodes_in_array( $sc_found[0], $all );
@@ -671,10 +645,8 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Fixes invalid shortcode entries so the WP shortcode parser and our internal created structure can be synchronised
-		 *
 		 * e.g. User entered a registered shortcode without a closing square bracket ( something like [foo .... ).
 		 * We fix this by adding the closing square bracket right after the code
-		 *
 		 * @since 4.2.1
 		 * @param array &$shortcodes
 		 * @param array &$errors
@@ -798,7 +770,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 				/**
 				 * Error situation:
-				 *
 				 * User entered a registered shortcode without ]. If tag is set, then we found [, else tag is not set.
 				 */
 				$code = trim( $shortcode[0] );
@@ -830,18 +801,11 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * Scans the result array from preg_match_all( ShortcodeHelper::get_fake_pattern ) and inserts missing shortcode tags in the array.
 		 * Inserts missing tags for a valid shortcode structure that can be merged to text later. Nested elements are supported.
 		 * Opening and closing tags are inserted, whatever is necessary.
-		 *
 		 * Only when no tags had been added, internal flags can be set properly that allow an easy comparison with WP result array later.
-		 *
 		 * Shortcodes inside escaped shortcode areas are not changed and escaped shortcodes are marked.
-		 *
 		 * Depending on $add_missing:
-		 *
 		 *		'default':		Checks that all closing tags are paired
 		 *		'forced':		Additionally all non closing tags are closed to get a valid XML structure (only works when a correct structured array is rendered)
-		 *
-		 *
-		 *
 		 * @since 4.2.1
 		 * @param array $shortcodes			result from preg_match_all( ... , PREG_OFFSET_CAPTURE )
 		 * @param string $add_missing		'default' | 'forced'
@@ -1068,7 +1032,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 			 * But we have to pay attention to nested elements - in that case
 			 * we have to include the adjacent parent/children tags or we have to insert empty child tags also.
 			 * Otherwise we might break the backend when editing.
-			 *
 			 * Nested shortcodes can be skipped, but layout_children have to be added.
 			 */
 			$this->check_nested_element_structures( $shortcodes );
@@ -1224,9 +1187,7 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 			/**
 			 * Now we got all missing tags in the array structure but we are not always able to set closing state -
 			 * Problem is we might have to add nested structures like [foo][foo][/bar].
-			 *
 			 * The result is only reliable when no shortcodes were added.
-			 *
 			 * Subsequent call to this function after modifying the text are necessary.
 			 */
 			$this->init_internal_sc_array_values( $new_shortcodes );
@@ -1239,7 +1200,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 			/**
 			 * Close all elements that are not self closing to generate a valid xml string
-			 *
 			 * ------>>>>	I M P O R T A N T: Nesting of same named shortcodes is not possible (and not supported by WP).
 			 *				If this changes in future versions of WP, the following code has to be adjusted.
 			 */
@@ -1323,16 +1283,11 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Gets an array of opening and closing shortcode tags extracted from a page content or _aviaLayoutBuilderCleanData.
 		 * As WP ignores escaped shortcodes and all shortcodes inside escaped shortcode we mark any found tags as not needed.
-		 *
 		 * see https://codex.wordpress.org/Shortcode_API#Escaping for correct syntax:
-		 *
 		 *		- [[caption param="test"]]
 		 *		- [[caption]My Caption[/caption]]
-		 *
 		 * This might change (??) in future versions of WP, so keep an eye on that behaviour
-		 *
 		 * Make sure to call ShortcodeParser::fix_invalid_shortcodes_in_array before calling this function
-		 *
 		 * @since 4.2.1
 		 * @param array $shortcodes
 		 */
@@ -1423,7 +1378,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Removes all escaped entries from array
-		 *
 		 * @since 4.2.1
 		 * @param array $shortcodes
 		 */
@@ -1442,7 +1396,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * Removes shortcodes from array that are NOT in $sc_tags_to_keep.
 		 * Make sure to remove all escaped entries and that the shortcode structure
 		 * is balanced.
-		 *
 		 * @since 4.2.1
 		 * @param array $shortcodes
 		 * @param array $sc_tags_to_keep
@@ -1464,7 +1417,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Returns the surrounding parent class, if $shortcodes[ $key ] is a nested ALB shortcode
 		 * In case we have an invalid structure (opening and closing missing) we return the first parent in list
-		 *
 		 * @since 4.2.1
 		 * @param array $shortcodes
 		 * @param string $key
@@ -1554,7 +1506,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Scan the shortcode array, create an array of required closing tags and return an array
 		 * with currently existing closing tags
-		 *
 		 * @since 4.2.1
 		 * @param array $shortcodes
 		 * @return array
@@ -1627,7 +1578,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Apply or update internal array values to make it easier for comparison and checking
 		 * $this->needed_close_tags must be properly initialised with all needed close tags for this array
-		 *
 		 * @since 4.2.1
 		 * @param array $sc_array
 		 */
@@ -1659,11 +1609,8 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * Recursivly scan the shortcodes and checks, that the layout elements have the first element attribute correctly set if necessary.
 		 * Nesting of same named shortcodes is not supported !
 		 * Escaped shortcodes must be removed before calling this function.
-		 *
 		 * At this point we have to rely on a valid structure of the shortcodes and of the elements, because we only scan $sc_array
-		 *
 		 * Width of elements must be given in float ( <= 1.0 ).
-		 *
 		 * @since 4.2.1
 		 * @param array $sc_array
 		 * @param int $start_index
@@ -1845,14 +1792,10 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * But we have to pay attention to nested elements - in that case
 		 * we have to include the adjacent parent/children tags or we have to insert empty tags also.
 		 * Otherwise we might break the backend when editing.
-		 *
 		 * Nested shortcodes can be skipped, but layout_children have to be added.
-		 *
 		 * Here we move the opening tags/closing tags to the right entry and adjust the output string in the tag element
 		 * so we have a valid element structure and can simply insert the tags later
-		 *
 		 * Limitation: Nested shortcodes allow only one level ( means subelements may not have layout_children again ) !!
-		 *
 		 * @since 4.2.1
 		 * @param array $sc_array
 		 */
@@ -1958,7 +1901,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * We have a parent element and check for subelements that we have to include
-		 *
 		 * @since 4.2.1
 		 * @param array $sc_array
 		 * @param array $parent_sc
@@ -2057,7 +1999,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 				/**
 				 * At the moment our parent elements do not support other elements beside child elements
 				 * In case we will have this in future we add a _deprecated_function note.
-				 *
 				 * For the moment we break.
 				 */
 				_deprecated_function( 'add_nested_parent_element', '4.2.1', 'We do not support elements other than subelements in parent-children shortcodes' );
@@ -2133,7 +2074,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * We have to close a subelement. Currently we assume that we can include all elements till nest subelement or surrounding parent element
 		 * If we do not find a parent element we do not add a parent element shortcode. This must be done before.
-		 *
 		 * @since 4.2.1
 		 * @param array $sc_array
 		 * @param array $parent_sc
@@ -2264,7 +2204,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Scans the text and wraps all plain textblocks in [av_textblock] for elements that do not support plain text
-		 *
 		 * @since 4.2.1
 		 * @param string $text
 		 * @return string
@@ -2316,7 +2255,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Callback function that recursivly calls wrap_plain_textblocks for nested shortcodes
-		 *
 		 * @since 4.2.1
 		 * @param array $m
 		 * @return string
@@ -2371,7 +2309,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Insert or update the shortcodes in text. $sc_array must have been built previously by a call to balance_shortcode
-		 *
 		 * @since 4.2.1
 		 * @param array $sc_array
 		 * @param string $text
@@ -2510,7 +2447,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Parses the text using standard WP regex for shortcodes. This returns an array of shortcodes as processed by WP.
 		 * Nested shortcodes are supported.
-		 *
 		 * @since 4.2.1
 		 * @param string $text
 		 * @return array
@@ -2540,7 +2476,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		 * Recursive function that builds a "fake pattern" result array out of the WP preg_reg match of a given text.
 		 * This allows us to compare that our modified shortcode structure returns the intended result and we can safely
 		 * create our shortcode tree.
-		 *
 		 * @param array $matches
 		 * @param int $text_offset
 		 * @return array
@@ -2614,9 +2549,7 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 		/**
 		 * Compares the extracted shortcode arrays. $wp_array uses the WP shortcode regex ( recursivly to support nested shortcodes )
 		 * This ensures that we can build a synchronous shortcode tree.
-		 *
 		 * As the original text might have been changed because we added shortcodes we cannot compare the index.
-		 *
 		 * @since 4.2.1
 		 * @param array $wp_array
 		 * @param array $sc_array
@@ -2699,7 +2632,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Display parser info in dshboard below select box
-		 *
 		 * @since 4.2.1
 		 * @return string
 		 */
@@ -2806,7 +2738,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Returns shortcode tree and parser info wrapped in a tab shortcode ready for output in content area of a page
-		 *
 		 * @since 4.2.1
 		 * @return string
 		 */
@@ -2904,7 +2835,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Display a single tab content
-		 *
 		 * @since 4.2.1
 		 * @param string $key
 		 * @return string
@@ -3023,7 +2953,6 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 		/**
 		 * Enable elements needed for parser info window
-		 *
 		 * @since 4.4.1
 		 * @param array $disabled
 		 * @return array
@@ -3060,7 +2989,6 @@ if( ! class_exists( 'ShortcodeParser_FatalError', false ) )
 	class ShortcodeParser_FatalError extends Exception
 	{
 		/**
-		 *
 		 * @since 4.2.1
 		 * @param string $message
 		 * @param int $code

@@ -1,13 +1,11 @@
 <?php
 /**
- * The plain rules behind Enfold's handling of markup from writers WordPress does not trust with raw
+ * The plain rules behind Kar-Sabt's handling of markup from writers WordPress does not trust with raw
  * HTML (see Avia_Content_Trust): which wrapper tags are refused, which attributes carry script, what
  * a saved template may be called, and how a value is made safe inside an HTML attribute.
- *
  * Only decisions live here - strings in, strings or booleans out - so the rules are tested without
  * WordPress. Everything that needs WordPress (its HTML filter, capabilities, posts) is in
  * Avia_Content_Trust.
- *
  * @since 8.3.1
  */
 if( ! defined( 'ABSPATH' ) )	{	exit;	}		// Don't load directly
@@ -21,7 +19,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		 * nothing (they are void elements), so no legitimate Code Block uses them, and each one can
 		 * take over the page: <base> redirects every relative link and script, <meta> can redirect
 		 * the visitor, <link> pulls in foreign resources.
-		 *
 		 * @since 8.3.1
 		 * @var string[]
 		 */
@@ -30,7 +27,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		/**
 		 * The rule the "Save Entry As Template" dialog has always applied in the browser
 		 * (avia-template-saving.js): letters, digits, space, dash and underscore, 3 to 40 characters.
-		 *
 		 * @since 8.3.1
 		 * @var string
 		 */
@@ -38,7 +34,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 
 		/**
 		 * A syntactically valid HTML or custom element name: "div", "h2", "my-widget".
-		 *
 		 * @since 8.3.1
 		 * @param string $tag
 		 * @return boolean
@@ -50,7 +45,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 
 		/**
 		 * A custom element (web component) - its name must contain a hyphen.
-		 *
 		 * @since 8.3.1
 		 * @param string $tag
 		 * @return boolean
@@ -62,7 +56,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 
 		/**
 		 * Wrapper tags refused for untrusted content at display time.
-		 *
 		 * @since 8.3.1
 		 * @param string $tag
 		 * @return boolean
@@ -76,7 +69,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		 * Attributes that run script on their own: every on* event handler, and srcdoc (a whole
 		 * HTML document inside an iframe attribute). Case does not matter to the browser, so it
 		 * does not matter here.
-		 *
 		 * @since 8.3.1
 		 * @param string $name
 		 * @return boolean
@@ -91,7 +83,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		/**
 		 * Inline styles that can run script in old browsers (expression()) or load a script URL.
 		 * The value is expected with entities already decoded.
-		 *
 		 * @since 8.3.1
 		 * @param string $style
 		 * @return boolean
@@ -105,7 +96,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 
 		/**
 		 * Does a new template name follow the save dialog's rule?
-		 *
 		 * @since 8.3.1
 		 * @param string $name
 		 * @return boolean
@@ -119,7 +109,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		 * A template name from an import file, made to follow the rule instead of being dropped:
 		 * every other character becomes a dash. Length is left alone - shortening could make two
 		 * imported templates collide.
-		 *
 		 * @since 8.3.1
 		 * @param string $name
 		 * @return string
@@ -132,7 +121,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		/**
 		 * Could this value carry markup? Values without "<" or "&" are plain text and are left
 		 * alone, so addresses with "&t=30" or "5 & up" are not touched by an HTML filter.
-		 *
 		 * @since 8.3.1
 		 * @param string $value
 		 * @return boolean
@@ -146,7 +134,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		 * Make text safe inside any HTML attribute without changing what a reader sees: the four
 		 * characters that can end an attribute or open a tag become entities, which the browser
 		 * turns back into the same characters on screen.
-		 *
 		 * @since 8.3.1
 		 * @param string $value
 		 * @return string
@@ -159,7 +146,6 @@ if( ! class_exists( 'Avia_Html_Policy', false ) )
 		/**
 		 * Make an address safe inside a quoted shortcode or HTML attribute: quotes, angle brackets
 		 * and whitespace become their percent encoding, which is what a browser sends anyway.
-		 *
 		 * @since 8.3.1
 		 * @param string $url
 		 * @return string

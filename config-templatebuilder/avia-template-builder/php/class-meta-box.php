@@ -12,33 +12,28 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 	class MetaBoxBuilder extends aviaBuilder\base\object_properties
 	{
 		/**
-		 *
 		 * @var string
 		 */
 		protected $configPath;
 
 		/**
-		 *
 		 * @var array
 		 */
 		protected $default_boxes;
 
 		/**
-		 *
 		 * @var array
 		 */
 		protected $box_elements;
 
 		/**
 		 * Allows to customize colorpicker default color boxes
-		 *
 		 * @since 4.5.7.2
 		 * @var array
 		 */
 		protected $colorpicker_palettes;
 
 		/**
-		 *
 		 * @param string $configPath
 		 */
 		public function __construct( $configPath )
@@ -54,7 +49,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.1
 		 */
 		public function __destruct()
@@ -65,7 +59,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 		}
 
 		/**
-		 *
 		 */
 	 	public function setUp()
 	 	{
@@ -75,7 +68,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 	 	}
 
 		/**
-		 *
 		 */
 	 	protected function add_actions()
 	 	{
@@ -87,7 +79,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 	 	}
 
 		/**
-		 *
 		 */
 	 	protected function get_params()
 	 	{
@@ -98,7 +89,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 			{
 				/**
 				 * @used_by:			AviaBuilder				10
-				 *
 				 * @param array $boxes
 				 * @return array
 				 */
@@ -109,7 +99,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 			{
 				/**
 				 * @used_by:			currently unused
-				 *
 				 * @param array $elements
 				 * @return array
 				 */
@@ -198,7 +187,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 		}
 
 		/**
-		 *
 		 * @param WP_Post $currentPost
 		 * @param array $metabox
 		 * @return void
@@ -261,7 +249,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 		/**
 		 * Filter post data right before saving to database.
 		 * Checks if it is a page/post with ALB metaboxes added and then calls a filter (e.g. used to balance the shortcodes in content)
-		 *
 		 * @since 4.2.1
 		 * @param array $data			An array of slashed post data
 		 * @param array $postarr		An array of sanitized, but otherwise unmodified post data
@@ -293,7 +280,7 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 			foreach( $this->default_boxes as $default_box )
 			{
 				/**
-				 * @iink  https://kriesi.at/support/topic/compatibility-issues-with-enfold-builder-on-php-8-2-and-wordpress-6-7/#post-1477120
+				 * @iink  
 				 * @since 7.0
 				 */
 				if( isset( $default_box['page'] ) && is_array( $default_box['page'] ) )
@@ -328,10 +315,8 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 
 			/**
 			 * Provide a hook for some additional data manipulation where users can modify the $data array or save additional information
-			 *
 			 * @used_by						Avia_Gutenberg			 5
 			 * @used_by						AviaBuilder				10
-			 *
 			 * @since 4.2.1
 			 * @param array $data
 			 * @param array $postarr
@@ -397,10 +382,8 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 			/**
 			 * Provide a hook for some additional data manipulation where users
 			 * can modify the $_POST array or save additional information
-			 *
 			 * @used_by					AviaBuilder::meta_box_save							10
 			 * @used_by					aviaCustomLayout::handler_save_post_meta_box		10
-			 *
 			 * @since ????
 			 * @since 6.0			added $post_object
 			 * @param WP_Post $post_object
@@ -428,7 +411,6 @@ if ( ! class_exists( 'MetaBoxBuilder', false ) )
 		// end save
 
 		/**
-		 *
 		 * @param array $class
 		 * @return array
 		 */

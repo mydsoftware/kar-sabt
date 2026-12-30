@@ -3,9 +3,7 @@
  * Class defines option templates for ALB elements
  * These templates replace an element in the options array.
  * Nested templates are supported.
- *
  * Basic structure, not all arguments are supported by every template element (example):
- *
  *			array(
  *						'type'					=> 'template',
  *						'template_id'			=> 'date_query',
@@ -17,11 +15,8 @@
  *						'templates_include'		=> ! isset() | array( list of needed subtemplates ),
  *						'subtype'				=> mixed					//	allows to change subtype e.g. for select boxes
  *						'args'					=> mixed					//	e.g. shortcode class
- *
  *					),
- *
  * Also allows to store HTML code snippets (can be used in editor elements like e.g. 'element stretches/fullwidth').
- *
  * @added_by Günter
  * @since 4.5.7.1
  * @since 4.6.4			supports dynamic added templates
@@ -37,7 +32,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 	{
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.5.7.1
 		 * @var Avia_Popup_Templates
 		 */
@@ -45,7 +39,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.5.7.1
 		 * @return Avia_Popup_Templates
 		 */
@@ -70,7 +63,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 			/**
 			 * Allow 3-rd party to register own templates
-			 *
 			 * @since 4.6.4
 			 * @param Avia_Popup_Templates $this
 			 */
@@ -92,7 +84,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		 * Content is filled from
 		 *		- 'content'
 		 *		- 'templates_include'
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array|false
@@ -134,7 +125,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		 * Content is filled from
 		 *		- 'content'
 		 *		- 'templates_include'
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array|false
@@ -180,7 +170,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Returns a screen options toggle section.
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -205,7 +194,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Returns a screen options toggle for columns.
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -274,7 +262,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Returns a developer options toggle section.
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -311,7 +298,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Element Disabled In Performance Tab Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -339,7 +325,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Video Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -374,7 +359,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Linkpicker Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -464,7 +448,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 							'name'				=> __( 'Custom Field Link', 'avia_framework' ),
 							'desc'				=> $desc,
 							'docu'				=> [
-														'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#custom-field-link-formats'
 													],
 							'id'				=> $dynamic_id,
 							'type'				=> 'input',
@@ -527,7 +510,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * File Download Template
-		 *
 		 * @since 5.7
 		 * @param array $element
 		 * @return array
@@ -559,7 +541,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Custom field image template to replace content of image element
-		 *
 		 * @since 6.0
 		 * @param array $element
 		 * @return array
@@ -589,7 +570,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 								'name'				=> __( 'Custom Field Image', 'avia_framework' ),
 								'desc'				=> $desc,
 								'docu'				=> [
-															'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#replace-images-using-custom-fields'
 														],
 								'id'				=> $id,
 								'type'				=> 'input',
@@ -610,7 +590,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Custom field gallery template to replace content of image element
-		 *
 		 * @since 6.0
 		 * @param array $element
 		 * @return array
@@ -637,7 +616,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 								'name'				=> __( 'Custom Field Gallery Images', 'avia_framework' ),
 								'desc'				=> __( 'A custom field with image IDs separated by commas, for example 1025,2550. Leave empty to use the images above.', 'avia_framework' ),
 								'docu'				=> [
-															'url'	=> 'https://kriesi.at/documentation/enfold/custom-layout-and-dynamic-content/#replace-gallery-images-using-custom-fields'
 														],
 								'id'				=> $id,
 								'type'				=> 'input',
@@ -658,7 +636,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Video Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -696,7 +673,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 								'name'		=> __( 'Choose Video', 'avia_framework' ),
 								'desc'		=> $text,
 								'docu'		=> [
-													'url'	=> 'https://kriesi.at/documentation/enfold/video/#video-sources-and-formats'
 												],
 								'id'		=> $id,
 								'type'		=> 'video',
@@ -728,7 +704,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Video Player Settings Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -785,7 +760,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Fallback Image Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -825,7 +799,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Overlay Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -917,7 +890,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Buttons Link Template
-		 *
 		 * @since 4.6.4
 		 * @param array $element
 		 * @return array
@@ -1065,7 +1037,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Button Color Template
-		 *
 		 * @since 4.7.5.1
 		 * @param array $element
 		 * @return array
@@ -1298,7 +1269,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Named Color Template
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @return array
@@ -1404,7 +1374,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Hover Opacity Template
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @return array
@@ -1426,7 +1395,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Opacity on Hover Template
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @return array
@@ -1464,7 +1432,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Transition Options
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -1559,7 +1526,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		 * Autorotation Options
 		 * Older implementation in various elements - added for backwards compatibility.
 		 * Recomended is to use autorotation() for newer elements or later implementation of this feature.
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -1673,7 +1639,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Controls Options
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -1765,7 +1730,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		/**
 		 * Slideshow Controls Options for small nav elements.
 		 * A fallback to support old elements Content Slider and Logoslider
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -1827,7 +1791,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Slideshow Controls Options
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -1896,7 +1859,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Masonry Captions Template
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @return array
@@ -1955,7 +1917,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Background Image Position Template
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @return array
@@ -2024,7 +1985,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Exclude when element is queried in page/post/custom post type post Template
-		 *
 		 * @since 5.3
 		 * @param array $element
 		 * @return array
@@ -2056,7 +2016,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Date Query Template
-		 *
 		 * @since 4.5.6.1
 		 * @param array $element
 		 * @return array
@@ -2175,7 +2134,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		/**
 		 * Returns a complete tab for element template selection
 		 * (Supports element and item elements)
-		 *
 		 * @since 4.8
 		 * @param array $element
 		 * @return array
@@ -2250,7 +2208,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 								'desc'				=> $desc,
 								'attention'			=> __( 'Clear your cache after you change a custom element.', 'avia_framework' ),
 								'docu'				=> [
-															'url'	=> 'https://kriesi.at/documentation/enfold/custom-element-templates/#the-customize-tab'
 														],
 								'id'				=> 'element_template',
 								'type'				=> 'select',
@@ -2316,7 +2273,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Complete Screen Options Tab with several content options
-		 *
 		 * @since 4.5.7.1
 		 * @param array $element
 		 * @param boolean $all				for backwards comp prior 4.6.4
@@ -2379,7 +2335,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Title Font Sizes
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2443,7 +2398,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Content Font Sizes
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2506,7 +2460,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Heading Font Size
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2533,7 +2486,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Content Font Size
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2560,7 +2512,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Subheading Font Size
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2590,7 +2541,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Number Font Size (countdown)
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2617,7 +2567,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Text Font Size (countdown)
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with font_sizes_icon_switcher
 		 * @param array $element
@@ -2644,7 +2593,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select boxes for Columns ( 1 - 4 )
-		 *
 		 * @since 4.5.7.1
 		 * @deprecated 5.1				replace with columns_count_icon_switcher
 		 * @param array $element
@@ -2694,7 +2642,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Select box for <h. > tag and inputfield for custom class
-		 *
 		 * @since 4.5.7.2
 		 * @param array $element
 		 * @return array
@@ -2733,7 +2680,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 			/**
 			 * Filter possible tags for element
-			 *
 			 * @since 4.5.7.2
 			 * @param array $rendered_subtype
 			 * @param array $element
@@ -2757,7 +2703,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 							'name'				=> sprintf( $name, $default ),
 							'desc'				=> trim( $desc . ' ' . $desc_css ),
 							'docu'				=> [
-														'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#custom-heading-tags-for-alb-elements'
 													],
 							'id'				=> 'heading_tag',
 							'type'				=> 'select',
@@ -2796,7 +2741,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Returns a text alignment selectbox
-		 *
 		 * @since 4.8.8
 		 * @param array $element
 		 * @return array
@@ -2832,7 +2776,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Lazy Load Template
-		 *
 		 * @since 4.7.6.3
 		 * @deprecated 4.7.6.4
 		 * @param array $element
@@ -2849,7 +2792,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Lazy Load and Responsive Image Template
-		 *
 		 * @since 4.7.6.4
 		 * @since 4.8.6.3				added support for responsive image handling
 		 * @param array $element
@@ -2872,7 +2814,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 							'name'		=> __( 'Responsive Images', 'avia_framework' ),
 							'desc'		=> __( 'Turn off responsive images for this element only.', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/image/#responsive-images'
 											],
 							'id'		=> 'img_scrset',
 							'type'		=> 'select',
@@ -2891,7 +2832,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 							'desc'		=> $desc,
 							'attention'	=> $att1,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/image/#lazy-loading-of-images'
 											],
 							'id'		=> $id,
 							'type'		=> 'select',
@@ -2926,7 +2866,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Returns the selectbox for image sizes
-		 *
 		 * @since 4.8.6.3
 		 * @param array $element
 		 * @return array
@@ -3008,7 +2947,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Returns an image hover effect selectbox
-		 *
 		 * @since 5.0
 		 * @param array $element
 		 * @return array
@@ -3044,7 +2982,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Adds theme defined html templates for ALB
-		 *
 		 * @since 4.6.4
 		 */
 		protected function set_predefined_html_templates()
@@ -3065,7 +3002,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Image Copyright Content Template
-		 *
 		 * @since 5.3
 		 * @since 5.4					split into content and styling toggle
 		 * @param array $element
@@ -3123,7 +3059,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Image Copyright Styling Template
-		 *
 		 * @since 5.4
 		 * @param array $element
 		 * @return array
@@ -3204,7 +3139,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 		/**
 		 * Fold / Unfold Behaviour
-		 *
 		 * @since 5.6
 		 * @param array $element
 		 * @return array
@@ -3226,7 +3160,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 							'desc'		=> $desc . $add_desc,
 							'attention'	=> $att1,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/intro-to-layout-builder/#fold-and-unfold-content'
 											],
 							'id'		=> 'fold_type',
 							'type'		=> 'select',
@@ -3316,7 +3249,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		/**
 		 * Fold / Unfold Stylings
 		 * Based on fold_unfold_container_toggle()
-		 *
 		 * @since 5.6
 		 * @param array $element
 		 * @return array
@@ -3424,7 +3356,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 		/**
 		 * Fold / Unfold Colors
 		 * Based on fold_unfold_container_toggle()
-		 *
 		 * @since 5.6
 		 * @param array $element
 		 * @return array
@@ -3478,7 +3409,6 @@ if( ! class_exists( 'Avia_Popup_Templates', false ) )
 
 	/**
 	 * Returns the main instance of Avia_Popup_Templates to prevent the need to use globals
-	 *
 	 * @since 4.3.2
 	 * @return Avia_Popup_Templates
 	 */
