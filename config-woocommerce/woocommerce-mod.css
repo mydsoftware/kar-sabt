@@ -1939,6 +1939,7 @@ div .products .product a:hover{
 	-webkit-backface-visibility: hidden;
 }
 
+/*
 .avia_cart_buttons{
 	width:100%;
 	z-index: 9;
@@ -4176,6 +4177,7 @@ p.order-again {
     background-size: cover;
 }
 
+/*
 	Modifications for WooCommerce 3.0 gallery - selectable by option
 	================================================================
 */
@@ -4333,6 +4335,7 @@ p.order-again {
 	border-width: 1px;
 }
 
+/*
 	End Modifications for WooCommerce 3.0 gallery
 	=============================================
 */
@@ -4364,6 +4367,7 @@ p.order-again {
 }
 
 
+/*
 	**************		WC 3.8 Block elements	*****************
 */
 #top .entry-content > div[class*="wc-block-"]{
@@ -4473,6 +4477,7 @@ p.order-again {
 	margin-left: 0;
 }
 
+/*
 	**************		WC 3.8 Block elements end	*****************
 */
 
