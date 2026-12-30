@@ -1,12 +1,9 @@
 <?php
 /**
  * Helper for masonry
- *
  * Original version that does not support post css files.
  * Can be used in addition to class avia_masonry. Kept to allow backwards compatibility.
- *
  * Use action 'ava_builder_core_files_loaded' or 'ava_builder_shortcode_files_loaded' to load if needed.
- *
  * @since ???
  * @since 4.8.9		class avia_masonry renamed to avia_masonry_old (code based on version 4.8.3)
  * @deprecated since 4.8.4
@@ -22,38 +19,32 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 	class avia_masonry_old
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $element = 0;
 
 		/**
-		 *
 		 * @var array
 		 */
 		protected $atts;
 
 		/**
-		 *
 		 * @var WP_Query
 		 */
 		protected $entries;
 
 		/**
-		 *
 		 * @var array
 		 */
 		protected $screen_options;
 
 		/**
-		 *
 		 * @since 4.2.4
 		 * @var array
 		 */
 		protected $loop;
 
 		/**
-		 *
 		 * @since 4.7.6.4
 		 * @var int
 		 */
@@ -87,7 +78,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.2.4
 		 */
 		public function __destruct()
@@ -102,7 +92,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 		 * Returns the defaults array. Backwards compatibilty reason.
 		 * Allows shortcodes using this class to get the default values used before,
 		 * merge them into shortcode generated defaults and support locking.
-		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -165,7 +154,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 		/**
 		 * Ajax callback function to load additional items
-		 *
 		 * @since < 4.0
 		 */
 		static public function load_more()
@@ -196,7 +184,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 		/**
 		 * Splits linkpicker string
-		 *
 		 * @since < 4.0
 		 */
 		public function extract_terms()
@@ -232,9 +219,7 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 			/**
 			 * To display private posts you need to set 'hide_empty' to false,
 			 * otherwise a category with ONLY private posts will not be returned !!
-			 *
 			 * You also need to add post_status 'private' to the query params with filter avia_masonry_entries_query.
-			 *
 			 * @since 4.4.2
 			 * @added_by Günter
 			 * @param array $term_args
@@ -337,7 +322,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 		/**
 		 * get the categories for each post and create a string that serves as classes so the javascript can sort by those classes
-		 *
 		 * @since < 4.0
 		 * @param int|WP_Post $the_id
 		 * @return string
@@ -564,7 +548,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 						/**
 						 * Allows to run shortcodes
-						 *
 						 * @since 4.8.3
 						 * @param string $the_title
 						 * @param array $entry
@@ -578,7 +561,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 					/**
 					 * Allows to run shortcodes
-					 *
 					 * @since 4.8.3
 					 * @param string $content
 					 * @param array $entry
@@ -632,7 +614,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @return string
 		 */
@@ -648,7 +629,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param array $attachment
 		 * @return string
@@ -680,7 +660,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param mixed $tags
 		 * @return string
@@ -693,9 +672,8 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 			{
 				/**
 				 * Gets translated values for given tags
-				 *
 				 * @since < 4.0
-				 * @used_by			enfold\config-wpml\config.php	avia_translate_check_by_tag_values()
+				 * @used_by			Kar-Sabt\config-wpml\config.php	avia_translate_check_by_tag_values()
 				 * @return array
 				 */
 				$tag_values = apply_filters( 'avf_ratio_check_by_tag_values', array( 'portrait' => 'portrait', 'landscape' => 'landscape' ) );
@@ -795,7 +773,7 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 							$this->loop[ $key ]['content'] = $entry->post_content;
 						}
 
-						//	allow enfold\includes\helper-post-format.php to filter content
+						//	allow Kar-Sabt\includes\helper-post-format.php to filter content
 						$this->loop[ $key ]	= apply_filters( 'post-format-' . $post_format, $this->loop[ $key ] );
 
 						$this->loop[ $key ]['text_after'] .= $this->loop[ $key ]['date'];
@@ -858,7 +836,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 						/**
 						 * Added to avoid ARIA Empty link warnings (Masonry Grid with "Perfect Grid" - "No Title Excerpt"
-						 *
 						 * @since 4.7.5.1
 						 */
 						if( ! empty( $this->loop[ $key ]['the_title'] ) )
@@ -882,7 +859,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 						 * @param array $this->loop
 						 * @param string $key
 						 * @return string
-						 *
 						 */
 						$aria_text = apply_filters( 'avf_masonry_aria_image_link_text', $aria_text, $this->loop, $key );
 
@@ -896,7 +872,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 						/**
 						 * Kept for backwards comp.
-						 *
 						 * @since ???
 						 * @param string $image_size
 						 * @return string
@@ -918,7 +893,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 						/**
 						 * Allow a fallback to behaviour up to 4.7.6.3 where a set $custom_url was used regardess of option selection.
 						 * This changed in 4.7.6.4 where it is possible to use a custom_url for an image and select lightbox.
-						 *
 						 * @since 4.8
 						 * @param boolean
 						 * @param array $this->loop
@@ -1038,7 +1012,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 		/**
 		 * Fetch new entries
-		 *
 		 * @since < 4.0
 		 * @param array $params
 		 * @param boolean $ajax
@@ -1066,7 +1039,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 					/**
 					 * Allows to translate id's to filter sort buttons correctly
-					 *
 					 * @used_by    config-wpml\config.php	avia_wpml_translate_object_ids()			10
 					 * @since 4.6.4
 					 * @param array $terms
@@ -1085,9 +1057,7 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 				/**
 				 * To display private posts you need to set 'hide_empty' to false,
 				 * otherwise a category with ONLY private posts will not be returned !!
-				 *
 				 * You also need to add post_status 'private' to the query params with filter avia_masonry_entries_query.
-				 *
 				 * @since 4.4.2
 				 * @added_by Günter
 				 * @param array $term_args
@@ -1138,7 +1108,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 				/**
 				 * Allow to return empty content and not default behaviour fallback to other terms if no entries exist for selected terms
-				 *
 				 * @since 4.8.3
 				 * @param boolean $term_fallback
 				 * @param array $terms
@@ -1262,7 +1231,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 			/**
 			 * @used_by			avia_events_modify_recurring_event_query		10		(Tribe Events Pro)
-			 *
 			 * @added_by Günter
 			 * @since 4.2.4
 			 */
@@ -1279,7 +1247,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param array $params
 		 * @param boolean $ajax
@@ -1330,7 +1297,6 @@ if ( ! class_exists( 'avia_masonry_old', false ) )
 
 			/**
 			 * @used_by			avia_events_modify_recurring_event_query		10		(Tribe Events Pro)
-			 *
 			 * @added_by Günter
 			 * @since 4.2.4
 			 */

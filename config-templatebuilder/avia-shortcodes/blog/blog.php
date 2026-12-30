@@ -1,9 +1,7 @@
 <?php
 /**
  * Blog Posts
- *
  * Displays Posts from your Blog
- *
  * This class does not support post css files
  * ==========================================
  */
@@ -56,10 +54,8 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -189,7 +185,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -277,7 +272,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 							'desc' 	=> $desc,
 							'attention'	=> $att1,
 							'docu'	=> [
-											'url'	=> 'https://kriesi.at/documentation/enfold/blog-post/#blog-content-length'
 										],
 							'id' 	=> 'content_length',
 							'type' 	=> 'select',
@@ -493,7 +487,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -507,7 +500,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -580,9 +572,7 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 					/**
 					 * To display private posts you need to set 'hide_empty' to false,
 					 * otherwise a category with ONLY private posts will not be returned !!
-					 *
 					 * You also need to add post_status 'private' to the query params of filter avia_post_slide_query.
-					 *
 					 * @since 4.4.2
 					 * @added_by Günter
 					 * @param array $term_args
@@ -762,7 +752,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @param array $params
 		 */
@@ -855,7 +844,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 			}
 
 			/**
-			 *
 			 * @since < 4.0
 			 * @param array $query
 			 * @param array $params
@@ -878,7 +866,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 
 		/**
 		 * Using this element not in a page ( = is_single() ) returns a wrong pagination
-		 *
 		 * @since 4.5.6
 		 * @param string $method
 		 * @param type $pages
@@ -898,7 +885,6 @@ if ( ! class_exists( 'avia_sc_blog', false ) )
 		/**
 		 * Called when this element not in a page ( = is_single() ).
 		 * Add our custom page parameter.
-		 *
 		 * @since 4.5.6
 		 * @param int $page
 		 * @return string

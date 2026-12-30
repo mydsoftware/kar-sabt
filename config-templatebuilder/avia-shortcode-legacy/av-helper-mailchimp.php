@@ -1,13 +1,9 @@
 <?php
 /**
  * a very small and basic toolset for the for mailchimp 3.0 API, inspired by the mailchimp-for-wp-plugins 2.0 API
- *
  * Original version that does not support post css files.
  * Can be used in addition to class av_mailchimp_api. Kept to allow backwards compatibility.
- *
  * Use action 'ava_builder_core_files_loaded' or 'ava_builder_shortcode_files_loaded' to load if needed.
- *
- *
  * @since 4.8.9		class av_mailchimp_api renamed to av_mailchimp_api_old (code based on version 4.8.9)
  * @deprecated since 4.8.9
  */
@@ -47,7 +43,6 @@ if( ! class_exists( 'av_mailchimp_api_old', false ) )
 
 		/**
 		 * Stores the actual saved key value
-		 *
 		 * @since 4.5.7.1
 		 * @var string
 		 */
@@ -55,7 +50,6 @@ if( ! class_exists( 'av_mailchimp_api_old', false ) )
 
 		/**
 		 * Stores the last verified key to check
-		 *
 		 * @since 4.5.7.1
 		 * @var string
 		 */
@@ -110,7 +104,6 @@ if( ! class_exists( 'av_mailchimp_api_old', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.5.7.2
 		 */
 		public function __destruct()
@@ -122,7 +115,6 @@ if( ! class_exists( 'av_mailchimp_api_old', false ) )
 
 		/**
 		 * Returns the last entered key in theme options
-		 *
 		 * @since 4.5.7.2
 		 * @return string
 		 */
@@ -138,7 +130,6 @@ if( ! class_exists( 'av_mailchimp_api_old', false ) )
 
 		/**
 		 * Returns the last verified key - allows to check for a changed key without validation
-		 *
 		 * @since 4.5.7.2
 		 * @return string
 		 */
@@ -162,7 +153,7 @@ if( ! class_exists( 'av_mailchimp_api_old', false ) )
 					'timeout' 	=> 20,
 					'headers' 	=> $this->get_headers(),
 					'sslverify'	=> false
-					// disable ssl verify: https://kriesi.at/support/topic/mailchimp-api-not-connecting/page/2/#post-596342
+					// disable ssl verify: 
 				)
 			);
 
