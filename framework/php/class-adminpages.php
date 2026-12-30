@@ -1,12 +1,23 @@
 <?php
 /**
- * This file holds the avia_adminpages class which is needed to build the avia admin option pages for the wordpress backend
+ * This file contains the Kar-Sabt admin pages class used to build the WordPress backend option pages.
  *
  * @author		MYD Software
  * @copyright	Copyright (c) MYD Software
  * @since		Version 1.0
- * @package 	AviaFramework
+ * @package 	KarSabtFramework
  */
+if( ! defined( 'AVIA_FW' ) ) {	exit( 'No direct script access allowed' );	}
+
+/**
+ * Kar-Sabt Admin Pages
+ *
+ * This class registers the required JavaScript and CSS assets, integrates with WordPress admin hooks,
+ * creates option pages, and renders the associated form elements.
+ *
+ * @package KarSabtFramework
+ *
+ */ */
 if( ! defined( 'AVIA_FW' ) ) {	exit( 'No direct script access allowed' );	}
 
 /**
