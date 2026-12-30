@@ -128,7 +128,7 @@ if( ! class_exists( 'avia_ACF', false ) )
 				$acf_post_type['supports'][] = 'avia_layout_settings';
 			}
 
-			$acf_available_supports['avia_layout_settings'] = __( 'Enfold Layouts', 'avia_framework' );
+			$acf_available_supports['avia_layout_settings'] = __( 'تنظیمات چیدمان کارثبت', 'avia_framework' );
 
 			return $acf_available_supports;
 		}
