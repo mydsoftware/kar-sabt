@@ -193,7 +193,7 @@ if ( !class_exists( 'avia_product_img' ) )
 			
 			global $product;
 			if ( $product->is_on_sale() ) {
-			$sale_badge_bg = "/wp-content/themes/enfold/shortcodes/spiderfly-elements/images/sale-ribbon.png";
+			$sale_badge_bg = get_template_directory_uri() . '/shortcodes/spiderfly-elements/images/sale-ribbon.png';
 			$sale_tagline = $tagline;
 			if ($sale_tagline) {
 			$sale_tag = " - " . $sale_tagline;
