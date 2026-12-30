@@ -1,8 +1,8 @@
 {
-  "name": "Enfold",
-  "slug": "enfold",
-  "author": "Kriesi",
-  "author_profile": "https://kriesi.at",
+  "name": "Kar-Sabt",
+  "slug": "kar-sabt",
+  "author": "MYD Software",
+  "author_profile": "https://github.com/mydsoftware",
   "version": "8.3.2",
   "requires_php": "7.4",
   "sections": {
