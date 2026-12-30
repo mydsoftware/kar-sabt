@@ -460,11 +460,11 @@ if( ! class_exists( 'AviaBuilder', false ) )
 																				'full_path'	=> 'true' //tells the script to not prepend the wp_upload dir path to these urls
 																			),
 
-																	'entypo-fontello-enfold' =>
+																	'entypo-fontello-karsabt' =>
 																			array(
 																				'append'	=> '',
-																				'include' 	=> $this->paths['assetsPath'] . 'fonts/entypo-fontello-enfold',
-																				'folder'  	=> $this->paths['assetsURL'] . 'fonts/entypo-fontello-enfold',
+																				'include' 	=> $this->paths['assetsPath'] . 'fonts/entypo-fontello-karsabt',
+																				'folder'  	=> $this->paths['assetsURL'] . 'fonts/entypo-fontello-karsabt',
 																				'config'	=> 'charmap.php',
 																				'json'		=> 'config.json',
 																				'svg_files'	=> 'charmap-svg.php',
@@ -1429,8 +1429,8 @@ if( ! class_exists( 'AviaBuilder', false ) )
 							"{$template_url}/css/shortcodes{$min_css}.css"					=> 1,
 							"{$template_url}/css/avia-snippet-fold-unfold{$min_css}.css"	=> 1,
 							"{$template_url}/js/aviapopup/magnific-popup{$min_css}.css"		=> 1,
-							"{$template_url}/css/rtl{$min_css}.css"							=> ( function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl() ),
-							"{$template_url}/css/grid-rtl{$min_css}.css"						=> ( function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl() ),
+							"{$template_url}/css/rtl{$min_css}.css"							=> ( function_exists( 'karsabt_is_rtl' ) ? karsabt_is_rtl() : ( function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl() ) ),
+							"{$template_url}/css/grid-rtl{$min_css}.css"						=> ( function_exists( 'karsabt_is_rtl' ) ? karsabt_is_rtl() : ( function_exists( 'enfold_is_rtl' ) ? enfold_is_rtl() : is_rtl() ) ),
 							"{$child_theme_url}/style.css"									=> $template_url != $child_theme_url,
 						);
 
