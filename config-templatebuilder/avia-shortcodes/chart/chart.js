@@ -34,7 +34,7 @@
 			 */
 			if( 'object' != typeof( config ) || null === config )
 			{
-				console.warn( 'Enfold Chart: invalid chart configuration - chart skipped', this );
+				console.warn( 'Kar-Sabt Chart: invalid chart configuration - chart skipped', this );
 				return;
 			}
 
@@ -44,7 +44,7 @@
 			}
 			catch( e )
 			{
-				console.warn( 'Enfold Chart: chart could not be created', this, e );
+				console.warn( 'Kar-Sabt Chart: chart could not be created', this, e );
 			}
 		});
 	};
