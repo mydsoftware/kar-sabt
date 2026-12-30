@@ -1,4 +1,4 @@
-name: Kar-Sabt PHP Syntax
+name: Kar-Sabt Quality Checks
 
 on:
   push:
@@ -7,8 +7,8 @@ on:
   pull_request:
 
 jobs:
-  php-lint:
-    name: PHP ${{ matrix.php-version }} syntax
+  php-quality:
+    name: PHP ${{ matrix.php-version }} syntax and core smoke test
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
@@ -31,3 +31,39 @@ jobs:
           count="$(find . -type f -name '*.php' -not -path './.git/*' | wc -l)"
           find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /tmp/kar-sabt-php-lint.log
           echo "Successfully linted ${count} PHP files."
+
+      - name: Test MYD Site Core bootstrap
+        run: php tests/php/test-core-bootstrap.php
+
+  javascript-quality:
+    name: JavaScript syntax and build configuration tests
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: dev/package-lock.json
+
+      - name: Install build dependencies
+        working-directory: dev
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+            count=$((count + 1))
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './dev/node_modules/*' -print0)
+          echo "Successfully checked ${count} JavaScript files."
+
+      - name: Test build configuration
+        working-directory: dev
+        run: npm test
