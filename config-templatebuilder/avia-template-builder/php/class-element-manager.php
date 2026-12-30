@@ -1,15 +1,12 @@
 <?php
 /**
  * The ALB Element Manager class handles information about usage of elements in posts and other additional info needed about the elements.
- *
  * In a first step it handles shortcodes in ALB and non ALB pages, but will also handle oncoming implementations of ALB elements.
- *
  * To force an update of stored meta data:
  *   - const VERSION   we will only use a.a.a, so you can use a.a.a.y (see also exec_version_update())
- *
  * @author		Günter
  * @since		4.3
- * @since		5.6 and 5.6.1  added a fallback in case db structure 'count' is broken:  https://kriesi.at/support/topic/my-website-not-working-php-8-0-and-8-1-not-support-enfold-theme/
+ * @since		5.6 and 5.6.1  added a fallback in case db structure 'count' is broken:  
  */
 
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -26,7 +23,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Accumulate added id's used as prefix
-		 *
 		 * @since 4.3
 		 * @var int
 		 */
@@ -35,7 +31,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		/**
 		 * Depth in recursive call to set_element_ids_in_content()
 		 * Needed to update non unique av_uid values
-		 *
 		 * @since 4.9.1
 		 * @var int
 		 */
@@ -43,14 +38,12 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Stores all used av_uid as they are found by adding them to this array.
-		 *
 		 * @since 4.9.1
 		 * @var array
 		 */
 		protected $used_av_uid;
 
 		/**
-		 *
 		 * @since 4.3
 		 * @var array
 		 */
@@ -58,7 +51,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Single page info - currently only containing count info
-		 *
 		 *		$shortcode =>  array (  'count'		=>	$count,
 		 *								'version'	=>	$version
 		 *						   )
@@ -70,7 +62,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		/**
 		 * Is filled by default in get_header action with the ALB elements of the current post
 		 * false, if an error occured generating the elements, null if could not be filled (needs function get_the_ID()
-		 *
 		 *		[$shortcode_name] =>  array(
 		 *								'element'	=> $shortcode_name
 		 *								'count		=> $nr_of_occurrence
@@ -81,35 +72,30 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		protected $current_post_elements;
 
 		/**
-		 *
 		 * @since 4.3
 		 * @var array|false					$post_id	=>		array(  $element  =>  true|false  )
 		 */
 		protected $post_elements_state;
 
 		/**
-		 *
 		 * @since 4.3
 		 * @var array|false					$element  =>  true|false
 		 */
 		protected $blog_elements_state;
 
 		/**
-		 *
 		 * @since 4.5.5
 		 * @var null|false|string
 		 */
 		protected $widget_hash;
 
 		/**
-		 *
 		 * @since 4.5.5
 		 * @var array|false					$shortcode => array ( widget_id => count_usage )
 		 */
 		protected $widget_elements_state;
 
 		/**
-		 *
 		 * @since 4.3
 		 * @var array						$element	=>	'checked' | 'new' | 'initialising'
 		 */
@@ -123,14 +109,12 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Flag when true does not merge widgets elements to content
-		 *
 		 * @since 4.5.5
 		 * @var boolean
 		 */
 		private $debug_output;
 
 		/**
-		 *
 		 * @since 4.3
 		 */
 		public function __construct()
@@ -166,7 +150,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.3
 		 */
 		public function __destruct()
@@ -184,7 +167,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Returns all registered ALB element names (currently this is a wrapper for the shortcode names)
-		 *
 		 * @since 4.3
 		 * @return array
 		 */
@@ -201,7 +183,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Returns an array of elements and the check status
-		 *
 		 * @since 4.3
 		 * @return array
 		 */
@@ -217,7 +198,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Update the checked elements array in DB
-		 *
 		 * @since 4.3
 		 * @param array $elements
 		 */
@@ -235,7 +215,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Returns if we need to scan widgets depending on option settings
-		 *
 		 * @since 4.5.5
 		 * @return boolean
 		 */
@@ -246,7 +225,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Returns the saved widget hash
-		 *
 		 * @since 4.5.5
 		 * @return false|string
 		 */
@@ -262,7 +240,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Set internal member and save in options
-		 *
 		 * @since 4.5.5
 		 * @param string $value
 		 */
@@ -273,7 +250,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.5.5
 		 * @return array
 		 */
@@ -289,7 +265,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Save the widget state to option
-		 *
 		 * @since 4.5.5
 		 */
 		protected function save_widget_element_state()
@@ -299,7 +274,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Adds a shortcode for a sidebar to the cache array
-		 *
 		 * @param string $sidebar_id
 		 * @param array $shortcodes
 		 */
@@ -326,14 +300,11 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		 * Compares the registered elements with the already existing checked element list.
 		 * Adds new elements to the list (marked 'new').
 		 * Checks, if all elements have been marked 'checked'
-		 *
 		 * We assume new elements as checked, if we find one post that uses that element. Under normal working conditions we catch the first
 		 * use on the post update and add it to the element usage info.
 		 * As long as user does not manipulate post content outside normal WP workflow or uses the shortcode before registering the element
 		 * this assumption will work.
-		 *
 		 * If we only have new elements (= pageload
-		 *
 		 * @since 4.3
 		 * @param string $initialise			'' | 'initialise'
 		 * @return array						'new' | 'initialising' | 'only_new' | empty array
@@ -406,7 +377,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		/**
 		 * Returns the array with infos about elements used for the current post
 		 * Needs the function get_the_ID() to fill the array
-		 *
 		 * @since 4.3
 		 * @return array|false|null
 		 */
@@ -424,7 +394,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		 * Returns an array with all registered ALB elements as key and info true|false
 		 * To speed up frontend we save infos in options/postmeta once we have the info.
 		 * From backend on update post we force a writing to DB.
-		 *
 		 * @since 4.3
 		 * @param string $source			'post' | 'blog'
 		 * @param int $post_id				defaults to the value of get_the_ID();
@@ -565,8 +534,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		 * Returns an array with all registered ALB elements as key and count info.
 		 * For sake of efficiency this function is not intended to be called from frontend
 		 * but only to provide a help for sorting shortcode buttons in backend editor.
-		 *
-		 *
 		 * @since 4.3
 		 * @param string $source			'post' | 'blog'
 		 * @param int $post_id				defaults to the value of get_the_ID();
@@ -621,7 +588,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.3
 		 * @param string $template
 		 */
@@ -637,7 +603,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Updates the widget element state in backend if necessary
-		 *
 		 * @since 4.5.5
 		 */
 		public function handler_check_for_widget_updates()
@@ -657,7 +622,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Checks if we need to check for widget updates when theme options changed
-		 *
 		 * @param array $options
 		 * @since 4.5.5
 		 */
@@ -674,7 +638,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Perform the actual update
-		 *
 		 * @since 4.5.5
 		 */
 		protected function check_for_widget_updates()
@@ -692,7 +655,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Combines options for widgets into the sidebar definitions and returns a hash value
-		 *
 		 * @since 4.5.5
 		 * @return string
 		 */
@@ -730,7 +692,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Scans all sidebars for shortcodes
-		 *
 		 * @since 4.5.5
 		 */
 		protected function update_widget_element_states()
@@ -768,7 +729,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Merges the given states array (e.g. post or blog) with $this->widget_elements_state - sets true if used and in given array
-		 *
 		 * @since 4.5.5
 		 * @param array $boolean_states
 		 * @return array
@@ -804,7 +764,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Adds a called shortcode to temp array to merge into cache array later
-		 *
 		 * @since 4.5.5
 		 * @param array $args			[0] boolean
 		 *								[1] aviaShortcodeTemplate $this
@@ -832,7 +791,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * After import of demos we need to force an update of elements settings
-		 *
 		 * @since 4.3
 		 */
 		public function handler_after_import_demo()
@@ -850,7 +808,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Basic check if we shall check for updates
-		 *
 		 * @since 4.5.5
 		 * @return boolean
 		 */
@@ -870,9 +827,7 @@ if( ! class_exists( 'aviaElementManager', false ) )
 			/**
 			 * Allow to filter function for a custom login page.
 			 * Return true or false (boolean value) if you used a custom page, else any numeric value for standard WP login page.
-			 *
 			 * @used_by:		currently unused
-			 *
 			 * @since 4.3
 			 */
 			$result = apply_filters( 'avf_is_custom_admin_login_page', -1 );
@@ -892,7 +847,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Check if we need to update our class internal data
-		 *
 		 * @since 4.3
 		 */
 		public function handler_check_for_version_updates()
@@ -915,21 +869,16 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Simple update function.
-		 *
 		 * As most user applications only have a few hundred pages/posts we do the update on the fly.
 		 * For larger databases we add state flags that recognise unfinished post updates and skip already
 		 * finished.
-		 *
 		 * Might be extended to a background process in future releases.
-		 *
 		 * IMPORTANT:
 		 * ==========
-		 *
 		 * It is possible to filter the predefined post types and status.
 		 * If this is done you have to change the version number (by adding .a ) to force a rebuild of the internal index.
 		 * We will always increment the version number using a.a.a only, so setting it to a.a.a.b is a save method to be
 		 * able to follow future updates without any further intervention.
-		 *
 		 * @since 4.3
 		 */
 		protected function exec_version_update()
@@ -1041,7 +990,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Remove all element info for this post from options
-		 *
 		 * @since 4.3
 		 * @param int $post_id
 		 */
@@ -1067,7 +1015,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Restore all element info for this post from options
-		 *
 		 * @since 4.4.1
 		 * @param int $post_id
 		 */
@@ -1093,12 +1040,10 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Returns an array of all used ALB shortcodes in given post:
-		 *
 		 *		[$shortcode_name] =>  array(
 		 *								'element'	=> $shortcode_name
 		 *								'count		=> $nr_of_occurrence
 		 *						)
-		 *
 		 * @since 4.3
 		 * @param int $post_id
 		 * @return array|false			false, if we could not get a valid result for the post( = updateing the options is DB failed / not a valid post object )
@@ -1151,7 +1096,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Called when a new post is added or content is updated. Checks if we have a post we need to deal with.
-		 *
 		 * @since 4.4.1
 		 * @param string $content
 		 * @param int $post_id
@@ -1205,7 +1149,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		/**
 		 * Updates the usage info for ALB elements from the post content.
 		 * Also sets a postmeta that we know we updated the usage info and with wich version it was updated
-		 *
 		 * @since 4.3
 		 * @param string $content
 		 * @param int $post_id
@@ -1253,7 +1196,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Updates the array $this->usage_info
-		 *
 		 * @since 4.3
 		 * @param array $elements
 		 */
@@ -1326,7 +1268,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		/**
 		 * Update the element usage entries in options.
 		 * Tries to update all options (also if an error occurs)
-		 *
 		 * @since 4.3
 		 * @param int $post_id			0 to clear all entries
 		 * @return boolean				false, if the update failed and we have an inconsistent info
@@ -1397,7 +1338,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Scans all ALB shortcodes and checks, if they have a unique id.
-		 *
 		 * @since 4.3
 		 * @param string $content
 		 * @param int $post_id
@@ -1485,7 +1425,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		 * Update non unique av_uid in content
 		 * This is a fallback for shortcodes that use clone element and do not
 		 * remove an exisiting av_uid value (e.g. like tab section or slideshow section)
-		 *
 		 * @since 4.9.1
 		 * @param type $content
 		 * @param string $escspe			'escape' | 'no_escape'
@@ -1543,7 +1482,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Remove all unique id's from content elements
-		 *
 		 * @since 4.8
 		 * @param string|array $content
 		 * @return string
@@ -1561,7 +1499,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Returns an array with info about usage of shortcode
-		 *
 		 * @since 4.8.2
 		 * @param int $post_id
 		 * @return array
@@ -1583,7 +1520,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Add debug info to shortcode parser debug page
-		 *
 		 * @since 4.3
 		 * @return string
 		 */
@@ -1725,7 +1661,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Remove  [ and ]
-		 *
 		 * @since 4.3
 		 * @param string $text
 		 * @return string
@@ -1737,7 +1672,6 @@ if( ! class_exists( 'aviaElementManager', false ) )
 
 		/**
 		 * Replace a boolean value by string
-		 *
 		 * @since 4.3
 		 * @param array $values
 		 * @return array
@@ -1758,10 +1692,7 @@ if( ! class_exists( 'aviaElementManager', false ) )
 		/**
 		 * Bugfix to ensure an array is returned.
 		 * If option is not an array an empty array is returned.
-		 *
-		 * https://kriesi.at/support/topic/my-website-not-working-php-8-0-and-8-1-not-support-enfold-theme/
 		 * GoDaddy Server enviroment
-		 *
 		 * @since 5.6.3
 		 * @param string $key
 		 * @return array

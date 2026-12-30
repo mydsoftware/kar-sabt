@@ -1,7 +1,6 @@
 <?php
 /**
  * Central AviaHelper class which holds unrelated helper functions
- *
  */
 if( ! defined( 'ABSPATH' ) )	{	exit;	}		// Don't load directly
 
@@ -12,31 +11,27 @@ if( ! class_exists( 'AviaHelper', false ) )
 	{
 		/**
 		 * Holds database requests or results of complex functions
-		 *
 		 * @var array
 		 */
 		static protected $cache = array();
 
 		/**
 		 * Holds all the templates that should be created when the print_media_templates hook is called
-		 *
 		 * @var array
 		 */
 		static protected $templates = array();
 
 		/**
 		 * Holds mobile styling rules that are appened to the end of the page
-		 *
 		 * @var array
 		 */
 		static protected $mobile_styles = array();
 
 		/**
 		 * Returns the result of a multi input field that works with 2-4 values eg: margin, padding, border-radius etc
-		 *
 		 * @since 4.3
 		 * @deprecated @since 4.8
-		 * @added_by Kriesi
+		 * @added_by MYD Software
 		 * @return array
 		 */
 		static public function multi_value_result( $value_array , $attr_name , $directions = array('top' , 'right' , 'bottom' , 'left') )
@@ -94,7 +89,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Check for an empty multi input field. 0 is an allowed value.
-		 *
 		 * @since 5.0.1
 		 * @param string $multi_value
 		 * @return boolean
@@ -117,8 +111,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		 * Returns the result of a multi input field that works with 2-4 values eg: margin, padding, border-radius etc.
 		 *  - 1 value: this value is used for all directions
 		 *	- 4 values: return is always minified
-		 *
-		 *
 		 * @since 4.8
 		 * @added_by Günter
 		 * @param string $multi_value				1 value only -> apply to all | comma separated to leave empty
@@ -212,7 +204,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 			/**
 			 * Pad to 4 before the loop below reads it, not after.
-			 *
 			 * $fill_with_0_val is sized by count( $directions ), but the loop is
 			 * hardcoded to 4 and guards on $explode_css — a different array, sized
 			 * by how many comma separated values were saved. Callers that pass a
@@ -314,7 +305,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Checks for _blank and nofollow and returns the html markup.
-		 *
 		 * @since 4.7.5.1
 		 * @since 4.7.6.3					'noopener noreferrer' added for target="_blank"
 		 * @since 4.8.6.3					SEO support for sponsored, ugc
@@ -358,7 +348,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 			/**
 			 * Allows to filter rel attribute (e.g. remove noreferrer which has been removed since WordPress 5.6 to allow cross site analytics)
-			 *
 			 * @since 4.8.6.3
 			 * @param array $rel
 			 * @param string $target
@@ -378,7 +367,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Returns the HTML title attribute for links
-		 *
 		 * @since 5.6.4
 		 * @param string $title_attr
 		 * @param string|null $default
@@ -405,9 +393,7 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Checks for a valid E-Mail address and returns an array
-		 *
 		 *		mailto:your_email@domain.com?subject=your_subject&body=your_body
-		 *
 		 * @since 5.6.9
 		 * @param string $data
 		 * @return array|false				false if not valid
@@ -455,7 +441,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * get_url - Returns a url based on a string that holds either post type and id or taxonomy and id
 		 * If $responsive_lightbox = true it returns an extended array with 0 => url, srcset, sizes
-		 *
 		 * @param string $link
 		 * @param int|false $post_id
 		 * @param boolean $responsive_lightbox				@added 4.8.2
@@ -474,7 +459,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 			{
 				/**
 				 * Code was moved to this function to allow not loading ALB core scripts
-				 *
 				 * @since 7.0
 				 */
 				return avia_responsive_lightbox_image( $post_id, $responsive_lightbox );
@@ -491,14 +475,12 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 				/**
 				 * check for e-mail
-				 *
 				 * @since 5.6.7 added is_email() check and obfuscate filters
 				 */
 				if( is_array( $e_mail ) )
 				{
 					/**
 					 * Filter to enable this feature
-					 *
 					 * @since 5.6.7
 					 * @param boolean $obfuscate_email_link
 					 * @param string $e_mail
@@ -508,7 +490,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 					{
 						/**
 						 * Filter to select hex encoding
-						 *
 						 * @since 5.6.7
 						 * @param int $obfuscate_email_link
 						 * @param string $e_mail
@@ -563,7 +544,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		 * so characters that would end the attribute are always encoded. Content from users who may not
 		 * publish raw HTML additionally loses script links (javascript: and similar); trusted content keeps
 		 * them, so administrators' print buttons and menu triggers keep working.
-		 *
 		 * @since 8.3.1
 		 * @param string $url
 		 * @return string
@@ -582,7 +562,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		 * Returns a human readable info about the link setting.
 		 * Based on same input as to AviaHelper::get_url.
 		 * Can be used to show "locked" link setting and supports multiple selections.
-		 *
 		 * @since 4.8
 		 * @param string $link_string
 		 * @return string|array
@@ -721,7 +700,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Returns a user friendly text that can be rendered to a screen reader output
 		 * Based on same input as to AviaHelper::get_url
-		 *
 		 * @since 4.2.7
 		 * @added_by Günter
 		 * @param string $link
@@ -793,7 +771,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Fetches an entry based on a post type and id
-		 *
 		 * @since ???
 		 * @since 4.8						added $additional_args
 		 * @param string $entry
@@ -836,7 +813,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
     	/**
     	 * Fetch all available sidebars
-		 *
 		 * @param array $sidebars
 		 * @param array $exclude
 		 * @return array
@@ -858,7 +834,6 @@ if( ! class_exists( 'AviaHelper', false ) )
     	}
 
 		/**
-		 *
 		 * @since ????
 		 * @param array|int $exclude
 		 * @param boolean $enforce_both
@@ -921,7 +896,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Wrapper for get_registered_image_sizes - adds an option to use image size selected in media library as a fallback
 		 * (used to have a fallback for elements where this option had been added with and after 4.8.6.3)
-		 *
 		 * @since 4.8.6.3
 		 * @param array|int $exclude
 		 * @param boolean $enforce_both
@@ -941,7 +915,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		}
 
     	/**
-		 *
 		 * @return array
 		 */
     	static public function list_menus()
@@ -983,7 +956,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * function that gets called on backend pages and hooks other functions into wordpress
-		 *
 		 * @return void
 		 */
 		static public function backend()
@@ -993,7 +965,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Prints an array as js object. can call itself in case of nested arrays
-		 *
 		 * @param array $objects
 		 * @param boolean $print
 		 * @param string $passed
@@ -1059,7 +1030,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Helper function that prints all the javascript templates
-		 *
 		 * @return void
 		 */
 		static public function print_templates()
@@ -1077,7 +1047,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Creates a new javascript template to be called
-		 *
 		 * @param string $key
 		 * @param string $html
 		 */
@@ -1088,7 +1057,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Fetches all "public" post types.
-		 *
 		 * @since ???
 		 * @since 6.0					use 'object' to fetch labels and return sorted list, use self::$cache
 		 * @return array $post_types
@@ -1135,7 +1103,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Fetches all taxonomies attached to public post types.
-		 *
 		 * @param array|false $post_types
 		 * @param boolean $merged
 		 * @return array
@@ -1186,7 +1153,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Helper function to ensure backwards comp. for WP version < 4.5
-		 *
 		 * @since 4.4.2
 		 * @added_by Günter
 		 * @param array $term_args
@@ -1209,13 +1175,11 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 			/**
 			 * Always a list of terms, even when there are none to give.
-			 *
 			 * get_terms() answers with a WP_Error when the taxonomy is not registered - the case
 			 * of a page brought over from an installation that had a post type or plugin this one
 			 * does not. Every caller here treats the result as a list and none of them asks what
 			 * went wrong, so handing the error on only moved the failure further away: counting it
 			 * or reading a term id off it warned on PHP 7 and is fatal on PHP 8.
-			 *
 			 * @since 8.1
 			 */
 			if( ! is_array( $terms ) )
@@ -1228,7 +1192,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Helper function that converts an array into a html data string
-		 *
 		 * @param array $data				example input: array('modal'=>'true')
 		 * @return string $data_string		example output: data-modal='true'
 		 */
@@ -1252,7 +1215,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Create a lower case version of a string and sanatize it to be valid classnames.
 		 * Space separated strings are kept as separate to allow several classes
-		 *
 		 * @since 4.5.7.2
 		 * @param string $string
 		 * @param string $replace
@@ -1281,7 +1243,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
     	 * Create a lower case version of a string without spaces so we can use that string for database settings.
 		 * Returns a fallback if empty is rendered or resulting string would be empty.
-    	 *
 		 * @since 4.5.7.2 extended
 		 * @since 4.6.3 added $context to allow case sensitive
     	 * @param string|mixed $string_to_convert
@@ -1402,7 +1363,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Create a lower case version of a string without spaces and special characters so we can use that string for a href anchor link.
 		 * Returns the default if the remaining string is empty or invalid (not at least one a-z, 0-9).
-		 *
 		 * @param string $link
 		 * @param string $replace
 		 * @param string $default
@@ -1453,7 +1413,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
     	/**
 		 * Helper function that fetches the active value of the builder. also adds a filter
-		 *
 		 * @deprecated since version 4.2.1
 		 */
 		static public function builder_status( $post_ID )
@@ -1469,7 +1428,6 @@ if( ! class_exists( 'AviaHelper', false ) )
     	/**
 		 * Helper function that builds css styling strings which are applied to html elements.
 		 * $new_key allows to replace $key with a different value.
-		 *
 		 * @since ????
 		 * @param array|string $atts
 		 * @param string|false $key
@@ -1554,7 +1512,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
         /**
 		 * Helper function for css declaration with 4 values such as margin/padding/border-radius
-		 *
 		 * @deprecated 4.9.1
 		 * @param string $value			padding/margin/border-radius
 		 * @return string
@@ -1581,11 +1538,9 @@ if( ! class_exists( 'AviaHelper', false ) )
          * Helper function that builds background css styling strings
          * Useful when there are multiple background settings like an image and a gradient
          * Returns a string to be used with the background property, e.g. style="background: $string";
-         *
 		 * @param array $bg_image		= array('url','position','repeat','attachment')
 		 * @param array $bg_gradient	= array('direction','color1','color2')
 		 *									direction: vertical, horizontal, radial, diagonal_tb, diagonal_bt
-         *
          */
         static public function css_background_string( $bg_image = array(), $bg_gradient = array() )
 		{
@@ -1687,7 +1642,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		}
 
 		/**
-		 *
 		 * @since < 4.0
 		 * @return string
 		 */
@@ -1724,13 +1678,10 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Returns an array of ALB font size classes for responsive design.
 		 * Font Styles are compressed to necessary sizes and prepared for output in footer.
-		 *
 		 * @since 4.8.4
 		 * Adding to header would be possible but as we have to take care of shortcodes outside content.
 		 * This makes it complicate to figure out what has been put to header CSS and this might cause problems.
 		 * Therefore we leave it in footer which is valid w3c since HTML 5.2 !!
-		 *
-		 *
 		 * @since < 4.0
 		 * @since 4.8				added $default - needed for custom element template overrides
 		 * @param array $atts
@@ -1834,7 +1785,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Return CSS for media queries in footer area. This is valid w3c since HTML 5.2
 		 * Also see comment to av_mobile_sizes.
-		 *
 		 * @since < 4.0
 		 * @return string
 		 */
@@ -1878,7 +1828,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Creates a date query for a standard WP query with the given dates and adds it to an existing query
-		 *
 		 * @since 4.5.6.1
 		 * @param array $query
 		 * @param string $start_date
@@ -1947,7 +1896,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Returns a WP date query arg for WP_Query class.
-		 *
 		 * @since 4.8.7
 		 * @param array $query
 		 * @param array $args
@@ -1993,9 +1941,7 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Accespts a formatted datestring. In case of empty format uses default php function strtotime
 		 * https://www.php.net/manual/de/function.strtotime.php
-		 *
 		 * Returns time() if invalid
-		 *
 		 * @since 4.5.6.1
 		 * @param string $date_string		'yy/mm/dd' | 'dd-mm-yy' | 'yyyymmdd' | any valid php date format
 		 * @param string $format
@@ -2057,7 +2003,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Scans an array and returns key and value unslashed.
-		 *
 		 * @since 4.8
 		 * @param array $data
 		 * @return array
@@ -2078,7 +2023,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Removes the aviaTB prefix in option key and unlashes key and value -
 		 * can be found in raw attribute array returned in a js callback from modal popup window
-		 *
 		 * @since 4.8
 		 * @param array $attr
 		 * @return array
@@ -2100,7 +2044,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 
 		/**
 		 * Wrapper to avoid isset() and return a valid value from array or default if empty()
-		 *
 		 * @since 4.8.4
 		 * @param array $date
 		 * @param string $key
@@ -2127,7 +2070,6 @@ if( ! class_exists( 'AviaHelper', false ) )
 		/**
 		 * Returns if an element is empty. Is intendend to use for objects,
 		 * but all types are checked with empty().
-		 *
 		 * @since 5.3
 		 * @param mixed $var
 		 * @return boolean

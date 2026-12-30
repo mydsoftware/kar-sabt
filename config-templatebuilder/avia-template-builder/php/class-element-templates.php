@@ -2,9 +2,7 @@
 /**
  * The 'Element Templates' class handles a hierarchical structure of styling templates to provide an easy way for a consistent layout of elements.
  * Derived templates inherit settings from parents and can override values of parent template(s) if not locked.
- *
- * As templates is an often used term (in WP and Enfold Page Templates) UI will be using "Custom Elements"
- *
+ * As templates is an often used term (in WP and Kar-Sabt Page Templates) UI will be using "Custom Elements"
  * @author		Günter
  * @since		4.8
  */
@@ -20,7 +18,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 4.8
 		 * @var aviaElementTemplates
 		 */
@@ -28,7 +25,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Flag if this feature has been enabled
-		 *
 		 * @since 4.8
 		 * @var boolean|null
 		 */
@@ -36,7 +32,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Filterable post type
-		 *
 		 * @since 4.8
 		 * @var string
 		 */
@@ -44,7 +39,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Filterable taxonomy
-		 *
 		 * @since 4.8
 		 * @var string
 		 */
@@ -52,7 +46,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * For performance reason only
-		 *
 		 * @since 4.8
 		 * @var boolean|null
 		 */
@@ -60,7 +53,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * For performance reason only
-		 *
 		 * @since 4.8
 		 * @var boolean|null
 		 */
@@ -80,7 +72,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Temp array used on update post to avoid double building of shortcode array
 		 *		- [0]['template_id']
-		 *
 		 * @since 4.8
 		 * @var array
 		 */
@@ -88,7 +79,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Save the filter value - set in "posts_where" filter hook
-		 *
 		 * @since 4.8
 		 * @var string
 		 */
@@ -96,7 +86,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Backend editor buttons info
-		 *
 		 * @since 4.8
 		 * @var array
 		 */
@@ -104,7 +93,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Message to inform user about expired nonce
-		 *
 		 * @since 4.8
 		 * @var string
 		 */
@@ -112,7 +100,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Message to inform user cannot perform requested action
-		 *
 		 * @since 4.8
 		 * @var string
 		 */
@@ -120,7 +107,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Tab name for condensed tab
-		 *
 		 * @since 4.8
 		 * @var string|null
 		 */
@@ -128,7 +114,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Store filtered option value how to handle custom element for modal group subitems
-		 *
 		 * @since 4.8
 		 * @var string			'first' | 'individually' | 'none'
 		 */
@@ -136,7 +121,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 4.8
 		 * @return aviaElementTemplates
 		 */
@@ -151,7 +135,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		}
 
 		/**
-		 *
 		 * @since 4.8
 		 */
 		protected function __construct()
@@ -196,7 +179,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns the filtered post type for ALB Element Templates
-		 *
 		 * @since 4.8
 		 * @return string
 		 */
@@ -217,7 +199,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns the filtered taxonomy for ALB Element Templates
-		 *
 		 * @since 4.8
 		 * @return string
 		 */
@@ -238,7 +219,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Attach to filters
-		 *
 		 * @since 4.8
 		 */
 		protected function activate_filters()
@@ -292,7 +272,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Refuse the custom element list and editor screens to users the "Custom Elements Management"
 		 * setting does not let in.
-		 *
 		 * @since 8.3.1
 		 */
 		public function handler_load_admin_screen()
@@ -312,7 +291,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Force register CPT when import a demo
-		 *
 		 * @since 6.0
 		 */
 		public function handler_avia_import_hook()
@@ -322,7 +300,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Filter to force usage of ALB for alb_elements posts. This will also hide the switch button with CSS
-		 *
 		 * @since 6.0
 		 * @param boolean $force_alb
 		 * @param WP_Post $post
@@ -350,7 +327,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Remove our CPT from list to allow modify edit table and default term settings
 		 * We handle in this class.
-		 *
 		 * @since 6.0
 		 * @param WP_Post_Type[] $pt_objs
 		 * @return array
@@ -367,7 +343,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Check post content for parent element id
-		 *
 		 * @since 4.8
 		 * @param int $post_parent
 		 * @param int $post_ID
@@ -395,7 +370,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add extra classes
-		 *
 		 * @since 4.8
 		 * @param string $classes
 		 * @return string
@@ -490,7 +464,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add a message to backend
-		 *
 		 * @since 4.8
 		 * @param array $params
 		 * @return array
@@ -526,7 +499,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add ALB Elements as submenu to Theme Options Page
-		 *
 		 * @since 4.8
 		 * @param string $top_level
 		 * @param avia_adminpages $adminpages
@@ -553,11 +525,9 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 			}
 
 			/**
-			 * Possible WP Bug (WP 5.5.1 - Enfold 4.8)
-			 *
+			 * Possible WP Bug (WP 5.5.1 - Kar-Sabt 4.8)
 			 * Main menu has capability 'manage_options'.
 			 * If user has less capabilty than the added menus from here are shown but user cannot access the page because WP rechecks capability of main menu.
-			 *
 			 * In this case we have to add our own main menu with less cap.
 			 */
 			$cap_new = $this->get_capability( 'new' );
@@ -599,7 +569,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add a link to "New" in admin bar
-		 *
 		 * @since 4.8
 		 * @param WP_Admin_Bar $wp_admin_bar
 		 * @return WP_Admin_Bar
@@ -652,7 +621,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Remove slug metabox
-		 *
 		 * @since 4.8
 		 */
 		public function handler_add_meta_boxes()
@@ -665,7 +633,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add a duplicate element link to WP actions meta box
-		 *
 		 * @since 4.8
 		 */
 		public function handler_wp_post_submitbox_start()
@@ -686,7 +653,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 			/**
 			 * Currently copying to another shortcode is not supported (makes only sense for columns)
-			 *
 			 * Might be added in a future release if requested
 			 */
 			$sc_array = $this->get_element_template_info_from_content( $shortcode );
@@ -724,7 +690,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * - Remove not wanted links in overview table
 		 * - Add a link to duplicate
-		 *
 		 * @since 4.8
 		 * @param array $actions
 		 * @param WP_Post $post
@@ -765,7 +730,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Remove info set by theme
-		 *
 		 * @since 4.8
 		 * @param array $post_states
 		 * @param WP_Post $post
@@ -785,8 +749,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		}
 
 		/**
-		 * We have a custom duplicate logic - remove Enfold link
-		 *
+		 * We have a custom duplicate logic - remove Kar-Sabt link
 		 * @since 5.6.9
 		 * @param array $post_types
 		 * @return array
@@ -805,7 +768,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add custom columns
-		 *
 		 * @since 4.8
 		 * @param array $columns
 		 * @return array
@@ -827,7 +789,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add custom values to columns
-		 *
 		 * @since 4.8
 		 * @param string $column
 		 * @param int $post_id
@@ -893,7 +854,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add our custom select boxes to top of the table before filter button
-		 *
 		 * @since 4.8
 		 * @param string $post_type
 		 * @return void
@@ -963,9 +923,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * We add our filter parameters from the select boxes to the WP query
-		 *
 		 * @since v1.0.0
-		 *
 		 * @param string $where
 		 * @param WP_Query $query
 		 * @return string
@@ -1000,10 +958,8 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * We add our filter parameters from the select boxes to the WP query
-		 *
 		 * @since v1.0.0
 		 * @global type $wpdb
-		 *
 		 * @param string $join
 		 * @param WP_Query $query
 		 * @return string
@@ -1038,7 +994,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Request to duplicate an element template.
 		 * Called from links in element overview page or from single element action meta box
 		 * Reroutes to new created element for editing
-		 *
 		 * @since 4.8
 		 */
 		public function handler_admin_action_duplicate_element_template()
@@ -1105,7 +1060,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if the title for a custom element template is unique
-		 *
 		 * @since 4.8
 		 */
 		public function handler_ajax_element_check_title()
@@ -1164,16 +1118,13 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Callback handler for Custom Elements CPT actions from modal popup in ALB editor:
-		 *
 		 *		'new_custom_element':		Creates a new element template based on a clean ALB element
 		 *		'update_element_post_data':	Updates title and tooltip for an existing element
 		 *		'new_element_from_alb':		Creates a new custom element template based on the settings of an ALB element (supports base and item elements)
-		 *
 		 * Logic for subitem custom elements subitem_custom_element_handling():
 		 *		'':					One template is used for all subitems, creating and editing is managed in base element
 		 *		'individually':		Each subitem can have a different template, templates must be created manually and selected for each subitem
 		 *		'none':				No templates at all are allowed for subitems
-		 *
 		 * @since 4.8
 		 */
 		public function handler_ajax_element_template_cpt_actions()
@@ -1510,7 +1461,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Update an existing element template.
-		 *
 		 * @since 4.8
 		 */
 		public function handler_ajax_element_template_update_content()
@@ -1767,7 +1717,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Delete the element and depending on theme option setting also subitem element
-		 *
 		 * @since 4.8
 		 */
 		public function handler_ajax_element_template_delete()
@@ -1882,7 +1831,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Register the ALB Element Template Post Type and Categories
-		 *
 		 * @since 4.8
 		 */
 		public function register_post_types()
@@ -1909,19 +1857,15 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 			/**
 			 * Not public, and that is the whole point of it.
-			 *
 			 * A custom element is a piece of a page - a heading, a button, a box - kept aside to be used
 			 * on pages. It is not a page itself, and it was reachable as one: the frontend served it as a
 			 * standalone entry, header, breadcrumb and footer around a single element. From there the
 			 * admin bar offered to edit it, which led to the one screen where editing is not supported.
-			 *
 			 * Taking it off the frontend closes both, and one more besides: the link pickers list the post
 			 * types that are public, so a custom element is no longer offered as something a Custom Layout
 			 * element could display. Anything already pointing at one keeps working - see the entry that
 			 * is put back in aviaModalElements.
-			 *
 			 * show_ui stays on: the entries are still listed and edited in the backend, from the builder.
-			 *
 			 * @since 8.0
 			 */
 			$args = array(
@@ -1933,7 +1877,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 						'capability_type'	=> 'post',
 						'hierarchical'		=> true,
 						'rewrite'			=> false,
-						/*
 						 * Off, and it has to be: with a query var and no permalink structure WordPress
 						 * still builds ?alb_elements=<slug> for these entries, while refusing to answer
 						 * it - so every address a custom element ever had would return the front page
@@ -1982,7 +1925,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns, if the feature has been enabled in theme options
-		 *
 		 * @since 4.8
 		 * @return boolean
 		 */
@@ -2006,7 +1948,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns the filtered string for a capability to show menus to edit elements.
-		 *
 		 * @since 4.8
 		 * @param string $which				'new' | 'edit'
 		 * @return string
@@ -2024,7 +1965,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 			/**
 			 * Filter the user capability to create and edit ALB Element Templates
 			 * Make sure to return a valid capability.
-			 *
 			 * @since 4.8
 			 * @param string $cap
 			 * @param string $which				'new' | 'edit'
@@ -2036,7 +1976,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * May the current user change this custom element (an existing element post)?
-		 *
 		 * @since 8.3.1
 		 * @param int $element_id
 		 * @return boolean
@@ -2048,7 +1987,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Check if current user has capability to manage custom elements
-		 *
 		 * @since 4.8
 		 * @return boolean
 		 */
@@ -2067,7 +2005,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Check if user allows CPT screens in backend for custom element templates.
 		 * This is only intended for developers. Also plugins like WPML might use CPT screens for translating.
-		 *
 		 * @since 4.8
 		 * @param string $context				'menu_page' | 'body_class' | 'builder_button_params'
 		 * @return boolean
@@ -2090,7 +2027,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if shortcode is an editable element template base
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate|array $sc
 		 * @return boolean
@@ -2111,7 +2047,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if shortcode supports an editable modal group element - and returns a possible index.
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $sc
 		 * @param string $result					'bool' | 'index'
@@ -2142,7 +2077,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Checks if looking for a locked value should be skipped.
 		 * When editiong modal group subitems depending on theme option "Custom Elements For Subitems" it might be necessary not to lock options.
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $sc
 		 * @return boolean
@@ -2174,7 +2108,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if we have a custom element post type
-		 *
 		 * @since 4.8
 		 * @param string $post_type
 		 * @return boolean
@@ -2186,7 +2119,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if we are on the list table overview page for ALB Element templates
-		 *
 		 * @since 4.8
 		 * @return boolean
 		 */
@@ -2243,7 +2175,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if we are on the edit screen for the element (new or edit).
-		 *
 		 * @since 4.8
 		 * @return boolean
 		 */
@@ -2311,7 +2242,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks if we need to add custom element templates options in modal popup editor
-		 *
 		 * @since 4.8
 		 * @param boolean
 		 */
@@ -2332,7 +2262,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Return filtered option how custom element templates are handled for modal group subitems
-		 *
 		 * @since 4.8
 		 * @return string 				'first' | 'individually' | 'none'
 		 */
@@ -2368,7 +2297,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add the container to allow edit element templates in ALB environment
-		 *
 		 * @since 4.8
 		 * @return string
 		 */
@@ -2394,7 +2322,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Add tabs for managing element templates
-		 *
 		 * @since 4.8
 		 * @param string $tabs_title
 		 * @param string $tabs_content
@@ -2606,7 +2533,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Sort the shortcode buttons
-		 *
 		 * @since 4.8
 		 * @param array $a
 		 * @param array $b
@@ -2629,7 +2555,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Create JS templates
-		 *
 		 * @since 4.8
 		 */
 		public function js_template_editor_elements()
@@ -2664,7 +2589,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Updates the element template setting to reflect the latest theme options setting in subelements.
 		 * This should avoid breaking existing elements in pages if user switches options.
-		 *
 		 * @since 4.8
 		 * @param array $elements
 		 * @param array $elementValues
@@ -2742,7 +2666,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Change custom element template settings when opening a modal popup depending on
 		 * theme options settings for subitems
-		 *
 		 * @since 4.8
 		 * @param string $shortcode
 		 * @param array $elements
@@ -2861,7 +2784,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Creates a shortcode button for the backend canvas to add or edit a custom element
-		 *
 		 * @since 4.8
 		 * @param array $shortcode
 		 * @param int $sort_order
@@ -2882,7 +2804,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 			/**
 			 * Add a 4th action button
-			 *
 			 * @used_by			avia_WPML				10
 			 * @since 4.8
 			 */
@@ -2916,9 +2837,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns a script array for "Element Template Edit" and "Use as ALB element"
-		 *
 		 *		template_id => script
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $shortcode
 		 * @param array $args
@@ -2960,7 +2879,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Prepares shortcode to create an item template and set the default value(s)
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $sc
 		 * @param array $std					array of default settings for subitems (array of array)
@@ -3012,16 +2930,12 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Extends the predefined elements to support editable elements modal popup.
 		 * This function does not make any checks. Make sure to call it only when the additional
 		 * elements are needed.
-		 *
 		 * Element must define:
-		 *
 		 *		'lockable'		=> true,
 		 *		'editable_el'	=> true			//	for modal_group elements to define item templates
-		 *
 		 * Only on edit ALB elements screen:
 		 *		- Adds a checkbox below to allow disabling override
 		 *		- Adds a selectbox to allow creating templates for 'modal_group' elements
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $sc
 		 */
@@ -3039,7 +2953,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Extends the predefined elements for subitems to support editable elements modal popup.
 		 * See function aviaElementTemplates::add_element_template_options() for more details.
 		 * Wrapper for aviaElementTemplates::add_subitem_element_template_options()
-		 *
 		 * @since 4.8
 		 * @param array $sub_elements
 		 * @return array
@@ -3056,7 +2969,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Recursive: Scans the element array and subelement array
-		 *
 		 * @since 4.8
 		 * @param array $elements
 		 * @param boolean $subelements
@@ -3178,7 +3090,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Checks for element settings
-		 *
 		 * @since 4.8
 		 * @param array $element
 		 * @return array
@@ -3203,7 +3114,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * - Assign the correct shortcode category to the post.
 		 *   Creates the category, if it does not exist.
-		 *
 		 * @since 4.8
 		 * @param string $content
 		 * @param int $post_id
@@ -3279,7 +3189,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Returns an array of custom element templates that have a basic shortcode button
 		 * (modal group shortcodes are filtered)
-		 *
 		 * @since 4.8
 		 * @return array
 		 */
@@ -3366,7 +3275,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Returns the input elements for a modal popup to create a new custom element template.
 		 * Can be rendered as "content" to modal popur.
-		 *
 		 * @since 4.8
 		 * @return string
 		 */
@@ -3461,7 +3369,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 					'name'		=> __( 'What is a custom element?', 'avia_framework' ),
 					'desc'		=> $desc,
 					'docu'		=> [
-										'url'	=> 'https://kriesi.at/documentation/enfold/custom-element-templates/#basics'
 									],
 					'id'		=> 'add_new_element_shortcode_heading',
 					'description_class' => 'av-builder-note av-notice',
@@ -3477,7 +3384,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returnns the input fields bound to the element post type
-		 *
 		 * @since 4.8
 		 * @param array $std
 		 * @return array
@@ -3519,7 +3425,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Returns the subtype array with available element templates for modal popup select box.
 		 * The current element is put in ( xxx ) and will not be possible to select.
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $shortcode
 		 * @param boolean $item_element
@@ -3587,7 +3492,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Recursive function to indent list elements
-		 *
 		 * @since 4.8
 		 * @param array $args
 		 * @param int $parent
@@ -3678,7 +3582,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Scan shortcode for a requested template and loads all templates into local object cache.
 		 * Returns the ID of the top template. Called from popup editor - needs to handle only one shortcode (basic or item)
-		 *
 		 * @since 4.8
 		 * @param string $shortcode
 		 * @return array
@@ -3726,7 +3629,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Returns a valid hierarchical queue of templates ( parent -> children )
 		 * Can be used to iterate over the templates to find first locked element.
 		 * Loads templates into cache if necessary.
-		 *
 		 * @since 4.8
 		 * @param array $templates_info
 		 * @return array
@@ -3758,7 +3660,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns the template if the template has the correct shortcode
-		 *
 		 * @since 4.8
 		 * @param int $template_id
 		 * @param string $shortcode
@@ -3793,7 +3694,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Returns the name of the custom element template (= post_title)
-		 *
 		 * @since 4.8
 		 * @param int $element_id
 		 * @param string|false
@@ -3818,9 +3718,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 *  - $element['locked'] is empty  => value for $param_id is returned
 		 *  - $element['locked'] 1 value   => string is returned
 		 *  - $element['locked'] more      => json encoded string with array of values for each id
-		 *
 		 * Make sure to call this function only when the first template has the same base element.
-		 *
 		 * @since 4.8
 		 * @param array $templates_info
 		 * @param string $param_id
@@ -3876,9 +3774,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Check in template hierarchie for the last set value for the option (if element allows a default to copy).
 		 * If parameter is locked, then the locked value is returned.
-		 *
 		 * Make sure to call this function only when the first template has the same base element.
-		 *
 		 * @since 4.8
 		 * @param array $templates_info
 		 * @param string $param_id
@@ -3945,7 +3841,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * attributes of the custom element the element is directly based on. Unlike
 		 * default_value() this tells an attribute the custom element does not carry apart from
 		 * an empty one - the window shows the element default for the first.
-		 *
 		 * @since 8.2
 		 * @param array $templates_info		as returned by load_shortcode_templates()
 		 * @return array|null				null when the element is not based on an available custom element
@@ -3961,7 +3856,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * The custom element the element is directly based on, parsed: its shortcode array with
 		 * 'template_attr' - the settings it passes on - and, for an item custom element, its item
 		 * as the first entry of 'content'.
-		 *
 		 * @since 8.2
 		 * @param array $templates_info		as returned by load_shortcode_templates()
 		 * @return array|null				null when the element is not based on an available custom element
@@ -3980,9 +3874,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Adds the template class to the custom class. Checks first in $atts, then in $default
-		 *
 		 * Make sure to call this function after loading the locked values !!!
-		 *
 		 * @since 4.8
 		 * @param array $atts
 		 * @param array $meta
@@ -4014,7 +3906,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Override shortcode attribute values with locked values from templates.
 		 * Missing attributes are filled from $default.
 		 * The list of locked attributes is returned in $locked;
-		 *
 		 * @since 4.8
 		 * @param array $attr
 		 * @param aviaShortcodeTemplate $sc_templ
@@ -4133,8 +4024,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Checks in a template for locked value and returns it (checkbox "locked" selected).
 		 * The lock checkbox value is also returned.
-		 *
-		 *
 		 * @since 4.8
 		 * @param array $templates_info
 		 * @param string|array $param_ids
@@ -4231,7 +4120,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Return the shortcode array, in [0] needed element template id is set for quick reference
 		 * and the attributes from shortcode
 		 * Also extracts info in case first modal group should be used as template for all other group elements
-		 *
 		 * @since 4.8
 		 * @param string $shortcode			shortcode string
 		 * @return array
@@ -4322,9 +4210,7 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Recursive function - load ALB Element Templates in cache and make sure that all referenced
 		 * parent templates are loaded as well. There is no check, if the parent template has the same
 		 * base element (could have been changed).
-		 *
 		 * It is recommended to call this function whenever you try to access templates.
-		 *
 		 * @since 4.8
 		 * @param int $template_id
 		 * @param boolean $force_original			force to load original untranslated element template when using translation plugins like WPML
@@ -4388,7 +4274,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Limit allowed characters for element title and length
-		 *
 		 * @since 4.8
 		 * @param string $title
 		 * @param int $length
@@ -4408,7 +4293,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Get ALB Layout Builder Metabox title
-		 *
 		 * @since 4.8
 		 * @return string
 		 */
@@ -4473,7 +4357,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 		/**
 		 * Wrapper function for default WP function get_post that is not hooked by e.g. WPML
-		 *
 		 * @since 4.8
 		 * @param int $post_id
 		 * @param boolean $force_original			force to load requested ID and not a translated
@@ -4509,7 +4392,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		 * Settings can e.g. come from an existing ALB element edited in canvas.
 		 * Locked values override the default settings.
 		 * Element templates are reset to "Base Element" when $skip_locking === false (= we create a new independent custom element)
-		 *
 		 * @since 4.8
 		 * @param aviaShortcodeTemplate $shortcode
 		 * @param array $attr
@@ -4641,7 +4523,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 		/**
 		 * Checks if we need to use 1 tab only for all custom element templates.
 		 * In case we have 1 empty tab only we return this as condensed.
-		 *
 		 * @since 4.8
 		 * @param array $tabs
 		 * @return boolean
@@ -4685,7 +4566,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 			/**
 			 * Maximum number of custom element shortcode buttons to use one tab only
-			 *
 			 * @since 4.8
 			 */
 			$limit = apply_filters( 'avf_max_custom_elements_one_tab_only', 300 );
@@ -4716,7 +4596,6 @@ if( ! class_exists( 'aviaElementTemplates', false ) )
 
 	/**
 	 * Returns the main instance of aviaElementTemplates to prevent the need to use globals
-	 *
 	 * @since 4.8
 	 * @return aviaElementTemplates
 	 */

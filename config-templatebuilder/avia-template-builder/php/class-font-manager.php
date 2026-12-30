@@ -1,9 +1,7 @@
 <?php
 /**
  * Icon Font and SVG Icon Sets Management Class
- *
- * Should be changed to extend enfold\framework\php\font-management\class-avia-font-management-base.php in future - risk of breaking existing sites is big
- *
+ * Should be changed to extend Kar-Sabt\framework\php\font-management\class-avia-font-management-base.php in future - risk of breaking existing sites is big
  * @since ????
  * @since 7.0					additional support for svg icon sets
  */
@@ -48,11 +46,8 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Array to translate unicode to svg icon file
-		 *
 		 *			'icon_key'   =>  'icon.svg'
-		 *
 		 * Currently only needed to update entypo fontello default font hardcoded.
-		 *
 		 * @since 7.0
 		 * @var array
 		 */
@@ -60,7 +55,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Stores type of uploaded font file
-		 *
 		 * @since 7.0
 		 * @var string					'iconfont' | 'svg_icons' | ''
 		 */
@@ -68,9 +62,7 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Array containing characters for icon font
-		 *
 		 *		'iconfont_name'		=>  array(  $icon_key => $value   )
-		 *
 		 * @since ????
 		 * @var array
 		 */
@@ -78,9 +70,7 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Array containing names for icon font characters or config info for svg icon set
-		 *
 		 *		'iconfont_name'		=>  array(  $icon_key => $icon_name|$config_info   )
-		 *
 		 * @since 5.6.11
 		 * @var array
 		 */
@@ -88,11 +78,8 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Array containing svg files for icon font characters
-		 *
 		 *		'iconfont_name'		=>  array(  $icon_key => $iconfile.svg  )
-		 *
 		 * Currently not used - will be filled later in load_charlist() if ever needed
-		 *
 		 * @since 7.0
 		 * @var array
 		 */
@@ -107,9 +94,7 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Array containing config info about icon fonts (defaults and uploaded)
-		 *
 		 *		'iconfont_name'		=>  array(  $config_info   )
-		 *
 		 * @since ????
 		 * @var array
 		 */
@@ -117,7 +102,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Allows theme or 3rd party to add icon fonts (e.g. ALB)
-		 *
 		 * @since 7.0
 		 * @var array
 		 */
@@ -125,20 +109,17 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Shortcuts for icons used for mapping
-		 *
 		 * e.g.
 		 *		array(
 		 *			'standard' => array( 'font' => 'entypo-fontello', 'icon' => 'ue836' )
 		 *			....
 		 *		)
-		 *
 		 * @since 7.0
 		 * @var array
 		 */
 		static protected $icon_shortcuts = [];
 
 		/**
-		 *
 		 * @since ????
 		 */
 		public function __construct()
@@ -162,12 +143,10 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 			/**
 			 * Backwards compatibility because directory info is stored in db and risk to break existing sites is too big.
-			 *
 			 * Existing sites with already uploaded fonts:
 			 *   - delete the fonts
 			 *   - reupload the fonts again
 			 *   - delete empty folder ../uploads/avia_fonts  (might contain custom type fonts - same procedure there)
-			 *
 			 * @since 5.3
 			 */
 			if( 'dynamic' != $icon_font_location )
@@ -303,7 +282,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
   		 * extract the zip file to a flat folder and remove the files that are not needed
-		 *
 		 * @since 7.0
 		 * @param string $zipfile
 		 * @return boolean
@@ -457,7 +435,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * iterate over xml file and extract the glyphs for the font
-		 *
 		 * @access public					called from avia_wp_import
 		 * @since ????
 		 * @param boolean $config_only
@@ -549,7 +526,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Scan the svg directory and create a json config that can be edited by user
-		 *
 		 * @since 7.0
 		 * @return boolean
 		 */
@@ -670,7 +646,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns a unique default iconset name
-		 *
 		 * @since 7.0
 		 * @return string
 		 */
@@ -702,7 +677,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * writes the php config file for the font
-		 *
 		 * @since ????
 		 * @return void			only returns when successfull  !!!!
 		 */
@@ -800,7 +774,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????
 		 */
 		protected function rename_files()
@@ -828,7 +801,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * rename the temp folder and all its font files
-		 *
 		 * @since ????
 		 */
 		protected function rename_folder()
@@ -843,7 +815,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * delete a folder and contents if they already exist
-		 *
 		 * @since ????
 		 * @access public					called from avia_wp_import
 		 * @param string $new_name
@@ -854,7 +825,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????
 		 */
 		protected function add_font()
@@ -883,7 +853,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????
 		 * @param string $font
 		 */
@@ -938,7 +907,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * finds the svg file we need to create the config
-		 *
 		 * @since ????
 		 * @return string
 		 */
@@ -953,7 +921,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 			/**
 			 * If directory svg exist we assume it is a svg icon set and not an iconfont
-			 *
 			 * @since 7.0
 			 */
 			foreach( $files as $file )
@@ -993,7 +960,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????
 		 * @param string $output
 		 * @param array $element
@@ -1093,7 +1059,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		/**
 		 * Allows to add additional iconfonts used by 3-rd party like e.g. ALB
 		 * Should be called very early when loading
-		 *
 		 * @since 7.0
 		 * @param array $list
 		 */
@@ -1104,13 +1069,11 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Adds a shortcut mapping array
-		 *
 		 * e.g.
 		 *		array(
 		 *			'standard' => array( 'font' => 'entypo-fontello', 'icon' => 'ue836' )
 		 *			....
 		 *		)
-		 *
 		 * @since 7.0
 		 * @param array $shortcuts
 		 */
@@ -1121,7 +1084,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns array of shortcut icons
-		 *
 		 * @since 7.0
 		 * @return array
 		 */
@@ -1132,7 +1094,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Return the mapped values for a shortcode icon string
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @return bool|array
@@ -1148,7 +1109,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????
 		 * @since 7.0				added default fonts to option to allow deactivation/activation
 		 * @return array
@@ -1211,7 +1171,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Fetch default and extra iconfonts that were uploaded and merge them into an array
-		 *
 		 * @since ????
 		 * @return array
 		 */
@@ -1305,11 +1264,9 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Scans the json file and returns an array with
-		 *
 		 *		'iconfont_name'		=>  array(  character_key  =>  name   )
 		 *    or
 		 *		'iconfont_name'		=>  array(  svg icon name  =>  array( config info )   )
-		 *
 		 * @since 5.6.11
 		 * @param string $font_name
 		 * @param array $config
@@ -1370,8 +1327,7 @@ if( ! class_exists( 'avia_font_manager', false ) )
 				{
 					/**
 					 * Customize meta values for svg icon set icons
-					 *
-					 * @link https://github.com/KriesiMedia/enfold-library/blob/master/actions%20and%20filters/Images%20and%20Lightbox/avf_svg_icon_set_config.php
+					 * @link 
 					 * @since 7.0
 					 * @param array $config_json
 					 * @param string $font_name
@@ -1395,7 +1351,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Helper function that creates the necessary css code to include a custom font
-		 *
 		 * @since ????
 		 * @return string
 		 */
@@ -1429,7 +1384,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 					/**
 					 * Allow to change default behaviour of browsers when loading external fonts
 					 * https://developers.google.com/web/updates/2016/02/font-display
-					 *
 					 * @since 4.5.6
 					 * @param string $font_display
 					 * @param string $font_name
@@ -1465,10 +1419,8 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Helper function that displays the icon symbol string in the frontend
-		 *
 		 * Kept for backwards compatibilty with icon font - to support inline svg icons
 		 * use avia_font_manager::get_frontend_icon()
-		 *
 		 * @since ????
 		 * @deprecated 7.0
 		 * @param string $icon
@@ -1520,7 +1472,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns class string for an svg icon shortcode
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @return string
@@ -1541,7 +1492,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns the requested shortcut icon array or 'svg__standard' or 'standard'
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @param string $icon_type			'svg' | 'font'
@@ -1579,7 +1529,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Checks for a shortcut icon and returns 'svg__standard' if the shortcut does not exist
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @param array $additional_atts
@@ -1594,10 +1543,8 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns the code for an icon in frontend
-		 *
 		 *		- icon font returns attributes for icon container - CSS classes for font display are generated automatically
 		 *		- svg icon returns both to be added
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @param string|false $font				false checks for shortcut icons
@@ -1660,7 +1607,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns HTML for Read More arrow that can be used in blog excerpts. RTL is supported.
-		 *
 		 * @since 7.0
 		 * @param array $additional_atts
 		 * @param string $tag
@@ -1689,7 +1635,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns HTML for a shortcut icon
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @param string $extra_class
@@ -1706,7 +1651,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns HTML for an icon
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @param string $extra_class
@@ -1730,7 +1674,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		 * Should return a string to be added directly into CSS class.
 		 * Suggested by ChatGTP - but does not work.
 		 * Only left for testing purpose.
-		 *
 		 * @since 7.0
 		 * @param type $icon
 		 * @param array $additional_atts
@@ -1747,7 +1690,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		 * Should return a string to be added directly into CSS class.
 		 * Suggested by ChatGTP - but does not work.
 		 * Only left for testing purpose.
-		 *
 		 * @since 7.0
 		 * @param type $icon
 		 * @param array $additional_atts
@@ -1789,7 +1731,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Helper function that displays the icon symbol in backend
-		 *
 		 * @since ????
 		 * @param array $params
 		 * @return array
@@ -1816,7 +1757,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		/**
 		 * Needed for backward fallback in case an icon is requested without rendering a font
 		 * In this case we use 'entypo-fontello' if hex string
-		 *
 		 * @since 7.0
 		 * @param string $icon
 		 * @return string
@@ -1836,7 +1776,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		 *		- charactercode of icon when iconfont
 		 *		- <svg> including markup to add inline
 		 *		- name of svg icon
-		 *
 		 * @since ????
 		 * @since 7.0					added $svg_content, $additional_atts
 		 * @param string $icon
@@ -1875,7 +1814,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns the icon font character name or the search text for svg icon
-		 *
 		 * @since 7.0
 		 * @param string $char
 		 * @param string $font
@@ -1899,7 +1837,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns the icon font character name or the hex value
-		 *
 		 * @since 5.6.11
 		 * @param string $char
 		 * @param string $font
@@ -1943,7 +1880,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Returns the raw svg tag for a given svg icon - can be added directly into code
-		 *
 		 * @since 7.0
 		 * @param string $icon_char
 		 * @param string $font
@@ -1968,7 +1904,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 			/**
 			 * Modify svg icons meta data like title, description, alt, search text
 			 * Allows to skip editing config.json file
-			 *
 			 * @since 7.0
 			 * @param array $names[ $font ][ $icon_char ]
 			 * @param string $icon_char
@@ -1994,7 +1929,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		/**
 		 * Sets first icon as default backend icon for selected icon font (or first icon font).
 		 * $icon is expected to be unknown on entry
-		 *
 		 * @since ????
 		 * @since 7.0					completly refactored
 		 * @param string $icon
@@ -2048,7 +1982,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * decode icon from \ueXXX; format to actual icon
-		 *
 		 * @since ????
 		 * @param string $icon
 		 * @return string
@@ -2065,7 +1998,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * modify icon if neccessary for compat reasons with special chars or older builder versions
-		 *
 		 * @since ????
 		 * @deprecated 5.6.7
 		 * @param int|string $key
@@ -2095,7 +2027,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		}
 
 		/**
-		 *
 		 * @since ????
 		 * @deprecated 5.6.7
 		 * @param string $key
@@ -2126,7 +2057,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Checks if the given font name are svg icons
-		 *
 		 * @since 7.0
 		 * @param string $font_name
 		 * @return boolean
@@ -2138,7 +2068,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Get array of classes to identify svg icon or iconfont icon
-		 *
 		 * @since 7.0
 		 * @param string $font_name
 		 * @param string $return				'array' | 'string'
@@ -2174,7 +2103,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 		/**
 		 * Checks if the given font name exists in font list
-		 *
 		 * @since 7.0
 		 * @param string $font_name
 		 * @return boolean
@@ -2187,7 +2115,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 		/**
 		 * Switches from a default iconfont to svg icons on the fly when the default font is deactivated
 		 * Is intended for existing sites.
-		 *
 		 * @since 7.0
 		 * @param string $font_name
 		 * @param string $icon
@@ -2246,7 +2173,6 @@ if( ! class_exists( 'avia_font_manager', false ) )
 
 /**
  * easily access the icon string, or char. you have to manually pass each param
- *
  * @since ????
  * @deprecated since 7.0
  * @param string $icon
@@ -2263,7 +2189,6 @@ function av_icon( $icon, $font = false, $string = 'string' )
 
 /**
  * used for the backend. simply pass the $paramas array of the shortcode that contains font and icon value
- *
  * @since ????
  * @deprecated since 7.0
  * @param array $params
@@ -2278,7 +2203,6 @@ function av_backend_icon( $params )
 
 /**
  * pass a string that matches one of the key of the global font_icons array to get the font class
- *
  * @since ????
  * @deprecated since 7.0
  * @param string $char
@@ -2288,14 +2212,13 @@ function av_icon_class( $char )
 {
 	global $avia_config;
 
-	_deprecated_function( 'av_icon_class', '7.0', 'No longer used by Enfold' );
+	_deprecated_function( 'av_icon_class', '7.0', 'No longer used by Kar-Sabt' );
 
 	return 'avia-font-' . $avia_config['font_icons'][ $char ]['font'];
 }
 
 /**
  * pass a string that matches one of the key of the global font_icons array to get the encoded icon
- *
  * @since ????
  * @deprecated since 7.0
  * @param string $char
@@ -2305,14 +2228,13 @@ function av_icon_char( $char )
 {
 	global $avia_config;
 
-	_deprecated_function( 'av_icon_char', '7.0', 'No longer used by Enfold' );
+	_deprecated_function( 'av_icon_char', '7.0', 'No longer used by Kar-Sabt' );
 
 	return avia_font_manager::frontend_icon( $avia_config['font_icons'][ $char ]['icon'], $avia_config['font_icons'][ $char ]['font'], false );
 }
 
 /**
  * Pass a string that matches one of the key of the global font_icons array to get the whole string
- *
  * @since ????
  * @deprecated since 7.0
  * @param string $char
@@ -2335,7 +2257,6 @@ function av_icon_string( $char, $aria_hidden = true )
 
 /**
  * pass a string that matches one of the key of the global font_icons array to get a css rule with content:$icon and font-family:$font
- *
  * @used_by						..\css\dynamic-css.php
  * @since ????
  * @param string $char
@@ -2350,7 +2271,6 @@ function av_icon_css_string( $char )
 
 /**
  * pass a string that matches one of the key of the global font_icons array to get the whole icon in a neutral span
- *
  * @since ????
  * @deprecated since 7.0
  * @param string $char

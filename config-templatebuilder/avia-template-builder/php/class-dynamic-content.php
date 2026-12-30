@@ -11,7 +11,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 	{
 		/**
 		 * Holds the instance of this class
-		 *
 		 * @since 6.0
 		 * @var aviaDynamicContent
 		 */
@@ -19,7 +18,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Flag if this feature has been enabled
-		 *
 		 * @since 6.0
 		 * @var boolean|null
 		 */
@@ -27,9 +25,7 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Array of field groups (human readable text)
-		 *
 		 *			'short_name'	=> 'readable'
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -37,9 +33,7 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Grouped array of fields
-		 *
 		 *			'group'	=> [   'name'  =>  'key'   ]
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -47,7 +41,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Array of data formats
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -55,7 +48,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Array of predefined "shortcodes" in { .... } for $fields keys
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -63,7 +55,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Cached custom fields to avoid multiple queries
-		 *
 		 * @since 6.0
 		 * @var array|null
 		 */
@@ -78,7 +69,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		/**
 		 * Post to read data from
 		 * On ALB modal preview in CPT it is set to a dummy post selected by user
-		 *
 		 * @since 6.0
 		 * @var WP_Post|null
 		 */
@@ -86,9 +76,7 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Cache for posts to read data from (for WPML,... $post is translated post)
-		 *
 		 *		Post_ID => $post
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -96,7 +84,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Return the instance of this class
-		 *
 		 * @since 6.0
 		 * @return aviaDynamicContent
 		 */
@@ -111,7 +98,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		}
 
 		/**
-		 *
 		 * @since 6.0
 		 */
 		protected function __construct()
@@ -137,7 +123,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		}
 
 		/**
-		 *
 		 * @since 6.0
 		 */
 		public function __destruct()
@@ -153,7 +138,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Fills the datastructures
-		 *
 		 * @since 6.0
 		 */
 		protected function register_dynamic_data_sources()
@@ -205,7 +189,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * To add a special custom field shortcode styling via filter 'avf_register_dynamic_data_sources' (see function create_sc_data_string()):
-			 *
 			 *				'your custom field name'	=> '{av_dynamic_el src="wp_custom_field" key="your custom field name" default="" link="" linktext="" format=""}',
 			 */
 
@@ -231,7 +214,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Allows to add more groups to support 3rd party plugins
-			 *
 			 * @since 6.0
 			 * @param array $this->groups
 			 * @param string $context					'groups' | 'fields' | 'data_formats' | 'shortcodes'
@@ -241,7 +223,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Allows to add more fields to support 3rd party plugins
-			 *
 			 * @since 6.0
 			 * @param array $this->groups
 			 * @param string $context					'groups' | 'fields' | 'data_formats' | 'shortcodes'
@@ -251,7 +232,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Allows to add more fields to support 3rd party plugins
-			 *
 			 * @since 6.0
 			 * @param array $this->data_formats
 			 * @param string $context					'groups' | 'fields' | 'data_formats' | 'shortcodes'
@@ -261,7 +241,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Allows to add more fields to support 3rd party plugins
-			 *
 			 * @since 6.0
 			 * @param array $this->shortcodes
 			 * @param string $context					'groups' | 'fields' | 'data_formats' | 'shortcodes'
@@ -279,7 +258,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Attach to filters
-		 *
 		 * @since 6.0
 		 */
 		protected function activate_filters()
@@ -294,7 +272,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Add extra classes
-		 *
 		 * @since 6.0
 		 * @param string $classes
 		 * @return string
@@ -315,7 +292,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Add dynamic shortcodes to tinyMCE menu
-		 *
 		 * @since 6.0
 		 * @param array $tiny
 		 * @param array $shortcode_class
@@ -334,7 +310,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 				{
 					/**
 					 * Filter select list dropdown. Does not work - called too early - $this->source_post is null
-					 *
 					 * @used_by				avia_ACF::handler_avf_dynamic_filter_select_list		10
 					 * since 6.0
 					 * @param array $this->fields
@@ -373,7 +348,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		}
 
 		/**
-		 *
 		 * @since 6.0
 		 * @param string $content
 		 * @return string
@@ -399,7 +373,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Shortcode handler
-		 *
 		 * @since 6.0
 		 * @param array $atts
 		 * @param string $content
@@ -458,7 +431,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 			{
 				/**
 				 * apply filter for 3-rd party integration
-				 *
 				 * @since 6.0
 				 * @used_by				avia_ACF::handler_avf_sc_av_dynamic_el		10
 				 * @param string $html
@@ -479,7 +451,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		/**
 		 * Is the value being output trusted? Both the post the data comes from (the field's owner) and the
 		 * content holding the shortcode (its fallback text, link text) must be - see Avia_Content_Trust.
-		 *
 		 * @since 8.3.1
 		 * @return boolean
 		 */
@@ -498,7 +469,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		/**
 		 * Output of the dynamic content shortcode: unchanged when trusted; otherwise filtered like the
 		 * post text of an untrusted user. Plain text (no "<" or "&") is never touched.
-		 *
 		 * @since 8.3.1
 		 * @param mixed $html
 		 * @return mixed
@@ -515,7 +485,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Returns, if the feature has been enabled in theme options
-		 *
 		 * @since 6.0
 		 * @return boolean
 		 */
@@ -539,7 +508,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Scans the shortcode attributes and fills the dynamic data fields
-		 *
 		 * @since 6.0
 		 * @param array $atts
 		 * @param aviaShortcodeTemplate $sc_templ
@@ -622,7 +590,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 				{
 					/**
 					 * Allows to display undecoded dynamic content (e.g. for debugging, development, ...)
-					 *
 					 * @since 6.0
 					 * @param boolean $show_undecoded_content
 					 * @return boolean
@@ -657,7 +624,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		/**
 		 * Replaces the pseudo shortcodes with real shortcode.
 		 * This also replaces it in the attributes of the shortcode attributes.
-		 *
 		 * @since 6.0
 		 * @param string $content
 		 * @param string $format					'' | 'auto' | 'undefined' | ......
@@ -677,7 +643,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Allow to hook 3-rd party to replace pseudo shortcodes
-			 *
 			 * @used_by				avia_ACF::handler_avf_replace_pseudo_shortcode		10
 			 * @since 6.0
 			 * @param string $content
@@ -696,7 +661,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Callback to replace shorthand pseudo shortcode with real shortcode
-		 *
 		 * @since 6.0
 		 * @param array $matches
 		 * @return string
@@ -727,7 +691,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Callback to replace shorthand pseudo shortcode with real shortcode for a custom field
-		 *
 		 * @since 6.0
 		 * @param array $matches
 		 * @return string
@@ -746,7 +709,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Checks if dynamic string contains a link
-		 *
 		 * @since 6.0
 		 * @param array $atts
 		 * @param array|string $keys
@@ -788,7 +750,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Sets the post ID to read data from
-		 *
 		 * @since 6.0
 		 * @param int|null $post_id   ?????
 		 */
@@ -876,7 +837,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Reads dynamic post date
-		 *
 		 * @since 6.0
 		 * @param array $atts
 		 * @return string
@@ -955,7 +915,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 				case 'post_categories':
 				case 'post_tags':
 					//	based on config-templatebuilder\avia-shortcodes\post_metadata\post_metadata.php
-					//
 					// Get post type taxonomies.
 					$taxonomies = get_object_taxonomies( $this->source_post->post_type, 'objects' );
 					$names = array();
@@ -963,7 +922,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 					/**
 					 * Filter excluded taxonomies
-					 *
 					 * @since 4.8.9.1
 					 * @param array $taxonomies
 					 * @return array
@@ -1087,7 +1045,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Reads default WP postmeta data
-		 *
 		 * @since 6.0
 		 * @param array $atts
 		 * @return string
@@ -1110,9 +1067,7 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 						/**
 						 * Filter custom field format - by default we must use string because some numbers might be interpreted wrong
 						 * (e.g. ID 2024 is returned as date_time) with
-						 *
 						 *		$format = $this->get_data_format( $value, $atts['format'] );
-						 *
 						 * @since 6.0
 						 * @param string $format
 						 * @param string $key
@@ -1142,7 +1097,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Filter and alter the final output of custom field content
-			 *
 			 * @since 6.0
 			 * @param string $data
 			 * @param array $atts
@@ -1154,7 +1108,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Tries to decode format of $data
-		 *
 		 * @since 6.0
 		 * @param mixed $data
 		 * @param string $format
@@ -1196,7 +1149,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Returns the formatted string
-		 *
 		 * @since 6.0
 		 * @param string $source_data
 		 * @param array $atts
@@ -1321,7 +1273,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Filter the formatted output
-			 *
 			 * @since 6.0
 			 * @param string $ret_val
 			 * @param string $source_data
@@ -1335,7 +1286,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Returns the HTML string for target based on selectbox entry
-		 *
 		 * @since 6.0
 		 * @param string $link
 		 * @return string
@@ -1347,7 +1297,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Wrapper function for default WP function get_post that is not hooked by e.g. WPML
-		 *
 		 * @since 6.0
 		 * @param int $post_id
 		 * @param boolean $force_original			force to load requested ID and not a translated
@@ -1392,7 +1341,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Based on WP function meta_form() in ..\wp-admin\includes\template.php
-		 *
 		 * @since 6.0
 		 * @return array
 		 */
@@ -1412,7 +1360,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Filters to limit custom fields to public only
-			 *
 			 * @since 6.0
 			 * @param boolean $filter
 			 * @return boolean
@@ -1426,7 +1373,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 				$limit = ( '' == $limit || ! is_numeric( $limit ) ) ? '100' : $limit;
 
 				/* Filters the number of custom fields to retrieve. If 0 there is no limit
-				 *
 				 * @since 6.0
 				 * @param int $limit				Number of custom fields to retrieve.
 				 * @return int
@@ -1438,7 +1384,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 			 * Allow to short circuit the query against post meta table.
 			 * Return an array filled with the keys.
 			 * Query for _ only might get much longer than other queries
-			 *
 			 * @since 6.0
 			 * @param array|null $keys
 			 * @param bool $filter
@@ -1459,8 +1404,7 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 				/**
 				 * ATTENTION: Do not use ORDER BY as this dramatically increases query time in large sites !!!!
 				 * ============================================================================================
-				 *
-				 * @link https://kriesi.at/support/topic/really-slow-website-with-enfold-6-0/
+				 * @link 
 				 * @since 6.0.1
 				 */
 				$sql  = "SELECT DISTINCT meta_key FROM $wpdb->postmeta ";
@@ -1491,7 +1435,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 			/**
 			 * Filter the query against post meta table.
 			 * Return an array filled with the keys.
-			 *
 			 * @since 6.0
 			 * @used_by						avia_ACF::handler_avf_query_wp_default_custom_fields		10
 			 * @param array $wp_custom_fields
@@ -1517,7 +1460,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 			}
 
 			/**
-			 *
 			 * @since 6.0
 			 * @param array $custom_fields_cache
 			 * @return array
@@ -1529,7 +1471,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Returns class for surrounding container to style selectlist element
-		 *
 		 * @since 6.0
 		 * @param array $element
 		 * @return string
@@ -1541,7 +1482,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Adds the dynamic part to modal popup window element
-		 *
 		 * @since 6.0
 		 * @param array $element
 		 * @return string
@@ -1580,7 +1520,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Creates the popup select list to insert replaceable dynamic content string
-		 *
 		 * @since 6.0
 		 * @param array $element
 		 * @return string
@@ -1608,7 +1547,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 				/**
 				 * Filter select list dropdown
-				 *
 				 * @used_by				avia_ACF::handler_avf_dynamic_filter_select_list		10
 				 * @since 6.0
 				 * @param array $this->fields
@@ -1651,13 +1589,9 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Creates the data attribute string to insert as replaceable dynamic content or as shortcode
-		 *
 		 * key
-		 *
 		 * or
-		 *
 		 * Key => value | key => value
-		 *
 		 * @since 6.0
 		 * @param string $group_key
 		 * @param string $field_key
@@ -1700,7 +1634,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 			/**
 			 * Allow 3rd party to modify defaults or react to own groups or fields
-			 *
 			 * @used_by					avia_ACF::handler_avf_create_sc_data_string		10
 			 * @since 6.0
 			 * @param string $data
@@ -1727,7 +1660,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 		/**
 		 * Returns an info string when enabled
-		 *
 		 * @since 6.0
 		 * @return string
 		 */
@@ -1744,7 +1676,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		/**
 		 * Gets a comma separated string of ID's from a custom field, checks for integer and returns as comma separated string.
 		 * As fallback $fallback is returned.
-		 *
 		 * @since 6.0
 		 * @param string $check
 		 * @param string $fallback
@@ -1783,7 +1714,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 		/**
 		 * Checks if the content of a custom field is a valid link.
 		 * As fallback $fallback is returned.
-		 *
 		 * @since 6.0
 		 * @param string $check
 		 * @param string $fallback
@@ -1840,7 +1770,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 	/**
 	 * Returns the main instance of aviaDynamicContent to prevent the need to use globals
-	 *
 	 * @since 6.0
 	 * @return aviaDynamicContent
 	 */
@@ -1851,7 +1780,6 @@ if( ! class_exists( 'aviaDynamicContent', false ) )
 
 	/**
 	 * Activate filter and action hooks
-	 *
 	 * @since 6.0
 	 */
 	Avia_Dynamic_Content();
