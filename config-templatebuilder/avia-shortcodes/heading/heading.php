@@ -1,7 +1,6 @@
 <?php
 /**
  * Special Heading
- *
  * Creates a special Heading
  */
 
@@ -21,7 +20,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 		 * Font size option value that stretches the heading to the width of its container.
 		 * Stored like any other font size, but never rendered as a CSS font-size - the
 		 * actual size is measured in the browser (heading.js).
-		 *
 		 * @since 8.2
 		 * @var string
 		 */
@@ -63,10 +61,8 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -177,7 +173,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -600,7 +595,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -647,7 +641,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -777,7 +770,7 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 			$element_styling->add_responsive_styles( 'container', 'padding', $atts, $this );
 
 			/**
-			 * @link https://github.com/KriesiMedia/Enfold-Feature-Requests/issues/93
+			 * @link 
 			 * @since 6.0.1
 			 */
 			if( current_theme_supports( 'avia_builder_add_heading_type_size_class' ) && ! empty( $atts['tag_extra_class'] ) )
@@ -817,8 +810,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 				/**
 				 * responsive behaviour for "default" is font-size: 0.8em; - media query prior post css implementation
-				 * https://kriesi.at/support/topic/bug-new-typography-tools-clash-with-settings-on-the-page/
-				 *
 				 * @since 5.0.1
 				 */
 				if( '' == $atts['av-small-font-size-title'] )
@@ -894,7 +885,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 		/**
 		 * Font size option ids of the heading, keyed by the breakpoint they belong to.
-		 *
 		 * @since 8.2
 		 * @return array
 		 */
@@ -912,11 +902,9 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 		/**
 		 * Removes all "fit to container width" font sizes from the attributes and returns
 		 * the breakpoints they were set for.
-		 *
 		 * Those breakpoints must not get a CSS font-size - the final size is measured in
 		 * the browser (heading.js). Removing them here keeps the shared responsive font
 		 * size handling unaware of the option.
-		 *
 		 * @since 8.2
 		 * @param array $atts
 		 * @return array				e.g. array( 'default', 'av-mini' )
@@ -943,10 +931,8 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 		 * Flags the breakpoints the heading is stretched at with a --av-fit-active custom
 		 * property, so heading.js can ask the element itself instead of repeating the
 		 * breakpoint widths in javascript.
-		 *
 		 * A breakpoint that has a font size of its own switches the flag off again, else it
 		 * would inherit an active default and the browser would overrule that font size.
-		 *
 		 * @since 8.2
 		 * @param array $fit_breakpoints				result of extract_fit_breakpoints()
 		 * @param array $atts
@@ -1010,10 +996,8 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 		/**
 		 * Loads the script that measures and applies the stretched font size.
-		 *
 		 * Called from the shortcode handler and not from extra_assets(), because only there
 		 * we know that a heading on this page actually uses the option.
-		 *
 		 * @since 8.2
 		 * @return void
 		 */
@@ -1027,7 +1011,6 @@ if( ! class_exists( 'avia_sc_heading', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name

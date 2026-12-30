@@ -1,18 +1,15 @@
 <?php
 /**
  * Icon Grid / Flipbox Grid Shortcode
- *
  * @author tinabillinger
  * @since 4.5
  * @since 5.1.2			complete restructured and redesigned
- *
  * Creates an icon grid with toolips or flip content
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 /**
  * Fallback to old icon grid for sites that need the old function and stylings
- *
  * @since 5.1.2
  * @param boolean $fallback
  * @return boolean					true for fallback
@@ -61,7 +58,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 		protected $row_item;
 
 		/**
-		 *
 		 * @since 4.5.1
 		 * @param AviaBuilder $builder
 		 */
@@ -131,10 +127,8 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -246,7 +240,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -351,7 +344,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 							'name'		=> __( 'Cell Alignment', 'avia_framework' ),
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/icon-flipbox-grid/#cell-alignment'
 											],
 							'id'		=> 'cell_alignment',
 							'type'		=> 'select',
@@ -925,7 +917,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Creates the modal popup for a single icongrid entry
-		 *
 		 * @since 4.6.4
 		 * @return array
 		 */
@@ -1026,7 +1017,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -1589,7 +1579,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -1617,7 +1606,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.8
 		 * @param array $args
 		 * @return array
@@ -1940,7 +1928,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 		/**
 		 * Create custom stylings for items
 		 * (also called when creating header implicit)
-		 *
 		 * @since 4.8.8
 		 * @param array $args
 		 * @return array
@@ -2131,7 +2118,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -2176,7 +2162,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 
 		/**
 		 * Shortcode Handler
-		 *
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -2360,7 +2345,6 @@ if( ! class_exists( 'avia_sc_icongrid', false ) )
 		}
 
 		/**
-		 *
 		 * @since 5.1.2
 		 * @param string $which
 		 * @param array $atts

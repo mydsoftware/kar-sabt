@@ -57,7 +57,7 @@ Image
 }
 
 .avia-image-overlay-wrap a.avia_image .image-overlay{
-	/*transform: scale(1.5);			removed 5.6.10   https://kriesi.at/support/topic/attachment-source-for-av-tab-section-image/#post-1430008  */
+	/*transform: scale(1.5);			removed 5.6.10     */
 }
 
 .avia-image-container .avia_image,
@@ -80,10 +80,10 @@ Image
 .avia-image-container.av-img-box-shadow .avia-image-overlay-wrap .avia_image,
 .avia-image-container.av-img-box-shadow.av-styling-circle .avia-image-container-inner,
 .avia-image-container.av-img-box-shadow.av-styling-circle .avia_image{
-    overflow: revert;				/*  https://github.com/KriesiMedia/wp-themes/issues/4025  changed from visible -> revert   */
+    overflow: revert;				/*    changed from visible -> revert   */
 }
 
-/*  https://github.com/KriesiMedia/wp-themes/issues/4025  changed from hidden -> revert
+/*    changed from hidden -> revert
 update: added "avia-image-container-inner" selector and changed back to hidden to fix Zoom issue  */
 .avia-image-container.av-hover-grow.av-hide-overflow .avia-image-container-inner {
     overflow: hidden;

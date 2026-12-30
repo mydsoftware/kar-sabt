@@ -3,12 +3,9 @@
 /**
  * Smash Balloon Social Photo Feed Plugin Integration
  * https://wordpress.org/plugins/instagram-feed/ and Pro Version https://smashballoon.com/instagram-feed/demo/
- *
  * Display an instagram feed using this plugin (including pro version)
- *
  * This class does not support post css files
  * ==========================================
- *
  * @since 4.7.3.1
  * @added_by Günter
  */
@@ -50,7 +47,6 @@ if ( ! class_exists( 'avia_sc_sb_instagram_feed', false ) )
 	{
 
 		/**
-		 *
 		 * @var int
 		 */
 		static $feed_count = 0;
@@ -78,10 +74,8 @@ if ( ! class_exists( 'avia_sc_sb_instagram_feed', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -210,7 +204,6 @@ if ( ! class_exists( 'avia_sc_sb_instagram_feed', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -228,7 +221,6 @@ if ( ! class_exists( 'avia_sc_sb_instagram_feed', false ) )
 							'name'		=> __( 'Select Content', 'avia_framework' ),
 							'desc'		=> __( 'Show posts from a user or from hashtags.', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/instagram/#enfold-instagram-smash-balloon-widget-and-element'
 											],
 							'id'		=> 'type',
 							'type'		=> 'select',
@@ -1097,7 +1089,6 @@ if ( ! class_exists( 'avia_sc_sb_instagram_feed', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @since 4.7.3.1
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
@@ -1112,7 +1103,6 @@ if ( ! class_exists( 'avia_sc_sb_instagram_feed', false ) )
 
 			/**
 			 * Use apply_filters( "shortcode_atts_{$shortcode}", $out, $pairs, $atts, $shortcode ); to extend attributes not supported in ALB options:
-			 *
 			 * add_filter( 'shortcode_atts_av_sb_instagram_feed', 'custom_shortcode_atts_av_sb_instagram_feed', 10, 4 );
 			 * @since 4.7.3.1
 			 */
