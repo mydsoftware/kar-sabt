@@ -90,8 +90,6 @@ function transform(relative, input) {
   for (const [placeholder, token] of protectedValues) {
     source = source.split(placeholder).join(token);
   }
-    relative.endsWith('.css') ? ':is(.karsabt-force-rtl, .enfold-force-rtl)' : 'karsabt-force-rtl'
-  );
   return source;
 }
 
