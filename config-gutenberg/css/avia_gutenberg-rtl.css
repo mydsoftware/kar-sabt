@@ -75,12 +75,12 @@ body.block-editor-page.avia-advanced-editor-enabled .avia-template-save-button-c
     bottom: 6px;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.:is(.karsabt-force-rtl, .enfold-force-rtl)) .avia-template-save-button-container {
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(:is(.karsabt-force-rtl, .enfold-force-rtl)) .avia-template-save-button-container {
     left: 14px;
 }
 
 body.block-editor-page.avia-advanced-editor-enabled.rtl .avia-template-save-button-container,
-body.block-editor-page.avia-advanced-editor-enabled.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-template-save-button-container,
+body.block-editor-page.avia-advanced-editor-enabled:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-template-save-button-container,
 html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled .avia-template-save-button-container {
     right: auto;
     left: 25px;
@@ -168,8 +168,8 @@ body.block-editor-page.avia-advanced-editor-enabled .avia_meta_box #titlediv #ti
 
 body.block-editor-page.avia-advanced-editor-enabled.rtl .avia_layout_builder,
 body.block-editor-page.avia-advanced-editor-enabled.rtl .avia-controll-bar,
-body.block-editor-page.avia-advanced-editor-enabled.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia_layout_builder,
-body.block-editor-page.avia-advanced-editor-enabled.:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-controll-bar,
+body.block-editor-page.avia-advanced-editor-enabled:is(.karsabt-force-rtl, .enfold-force-rtl) .avia_layout_builder,
+body.block-editor-page.avia-advanced-editor-enabled:is(.karsabt-force-rtl, .enfold-force-rtl) .avia-controll-bar,
 html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled .avia_layout_builder,
 html[dir="rtl"] body.block-editor-page.avia-advanced-editor-enabled .avia-controll-bar {
     box-sizing: border-box;
