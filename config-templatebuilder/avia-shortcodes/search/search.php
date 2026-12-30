@@ -1,13 +1,10 @@
 <?php
 /**
  * Search form as Avia Layout Builder element
- *
  * Displays a search field that stretches across the available space
  * Option: select the post types that should be included in the search
  * Option: enable/disable ajax
  * Option: Display results either on a separate page (classic search page) or on the same page below the search form
- *
- *
  * @author tinabillinger
  * @since 4.4
  * @since 4.8.7		modified by Guenter
@@ -55,10 +52,8 @@ if( ! class_exists( 'avia_sc_search', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -175,7 +170,6 @@ if( ! class_exists( 'avia_sc_search', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -684,7 +678,6 @@ if( ! class_exists( 'avia_sc_search', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -718,7 +711,6 @@ if( ! class_exists( 'avia_sc_search', false ) )
 
         /**
 		 * Create custom stylings
-         *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -951,7 +943,6 @@ if( ! class_exists( 'avia_sc_search', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -1046,8 +1037,6 @@ if( ! class_exists( 'avia_sc_search', false ) )
 
 					/**
 					 * Fixes a bug in plugins like WooCommerce that do not support post_type[] in search
-					 *
-					 * https://kriesi.at/support/topic/page-search-on-tags/#post-1334958
 					 */
 					if( count( $post_types_custom ) == 1 )
 					{

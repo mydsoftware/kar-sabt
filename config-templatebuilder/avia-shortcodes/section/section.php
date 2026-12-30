@@ -1,7 +1,6 @@
 <?php
 /**
  * Color Section
- *
  * Shortcode creates a section with unique background image and colors for better content sepearation
  */
 
@@ -15,30 +14,25 @@ if( ! class_exists( 'avia_sc_section', false ) )
 	class avia_sc_section extends aviaShortcodeTemplate
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $section_count = 0;
 
 		/**
-		 *
 		 * @var string
 		 */
 		static public $add_to_closing = '';
 
 		/**
-		 *
 		 * @var string
 		 */
 		static public $close_overlay = '';
 
 		/**
 		 * padding classes -> results in class 'avia-section-...'
-		 *
 		 *		[
 		 *			'description text'	=> 'section padding class'
 		 *		]
-		 *
 		 * @since 6.0
 		 * @var array
 		 */
@@ -46,7 +40,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * default 'section padding class'
-		 *
 		 * @since 6.0
 		 * @var string
 		 */
@@ -70,14 +63,12 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 			/**
 			 * Add custom padding classes. These need to be styled with custom css:
-			 *
 			 * e.g.
 			 *		.avia-section-huge .content,
 			 *		.avia-section-huge .sidebar {
 			 *			padding-top: 130px;
 			 *			padding-bottom: 130px;
 			 *		}
-			 *
 			 * @since 6.0
 			 * @param array $section_paddings
 			 * @return array
@@ -86,7 +77,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 			/**
 			 * Set the default section padding for new elements
-			 *
 			 * @since 6.0
 			 * @param string $section_padding_default
 			 * @return string
@@ -139,10 +129,8 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -276,7 +264,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -296,7 +283,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 							'id'		=> 'min_height',
 							'desc'		=> $desc,
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/color-section/#responsive-section-height'
 											],
 							'type'		=> 'select',
 							'std'		=> '',
@@ -364,7 +350,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 						array(
 							'name'		=> __( 'Section Bottom Border Styling', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/color-section/#diagonal-border'
 											],
 							'id'		=> 'bottom_border',
 							'type'		=> 'select',
@@ -571,7 +556,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 						array(
 							'name'		=> __( 'Background Attachment', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/color-section/#parallax-effect'
 											],
 							'id'		=> 'attach',
 							'type'		=> 'select',
@@ -611,7 +595,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 						array(
 							'name'		=> __( 'Background Video', 'avia_framework' ),
 							'docu'		=> [
-										'url'	=> 'https://kriesi.at/documentation/enfold/color-section/#background-video'
 										],
 							'desc'		=> __( 'A YouTube or Vimeo link, or a link to an mp4, webm or ogv file.', 'avia_framework' ) . '<br/><br/>' .
 											__( 'Examples:', 'avia_framework' ) . '<br/>' .
@@ -662,7 +645,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 							'name'		=> __( 'Enable Overlay', 'avia_framework' ),
 							'desc'		=> __( 'Check to place a transparent color or pattern over the background.', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/color-section/#section-overlay'
 											],
 							'id'		=> 'overlay_enable',
 							'type'		=> 'checkbox',
@@ -784,7 +766,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -893,7 +874,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -974,7 +954,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 			/**
 			 * Removed option, allows to place top of folded container from screen top when top of container unvisible
-			 *
 			 * @since 5.6
 			 * @param int $avf_fold_top_offset
 			 * @param array $atts
@@ -1084,9 +1063,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 			{
 				/**
 				 * background image from Theme Options -> "General Styling" overrides background-color
-				 *
-				 * https://kriesi.at/support/topic/coloursection-colour-is-not-shown/
-				 *
 				 * @since 4.9.1
 				 */
 				$custom_bg_styles = array(
@@ -1345,7 +1321,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * Returns the modal popups svg divider preview windows in $svg_list
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @param array $svg_list
@@ -1440,7 +1415,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -1611,7 +1585,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 			}
 
 			/**
-			 *
 			 * @since 5.6.11
 			 * @param string $output			HTML content
 			 * @param array $atts				shortcode attributes
@@ -1641,7 +1614,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 
 		/**
 		 * Get background image for ALB editor canvas only
-		 *
 		 * @param array $args
 		 * @return string
 		 */
@@ -1702,7 +1674,6 @@ if( ! class_exists( 'avia_sc_section', false ) )
 if( ! function_exists( 'avia_new_section' ) )
 {
 	/**
-	 *
 	 * @param array $params
 	 * @return string
 	 */
@@ -1853,8 +1824,7 @@ if( ! function_exists( 'avia_new_section' ) )
 
 				/**
 				 * We can't just overwrite style since it might be passed by a function. eg the menu element passes z-index. need to merge the style strings
-				 *
-				 * @since 4.5.1 by Kriesi
+				 * @since 4.5.1 by MYD Software
 				 */
 				$extra_style = trim( "{$bg} {$custom_margin}" );
 				if( ! empty( $extra_style ) )
@@ -1914,7 +1884,6 @@ if( ! function_exists( 'avia_new_section' ) )
 if( ! function_exists( 'avia_section_close_markup' ) )
 {
 	/**
-	 *
 	 * @return string
 	 */
 	function avia_section_close_markup()
@@ -1938,7 +1907,6 @@ if( ! function_exists( 'avia_section_close_markup' ) )
 if( ! function_exists( 'avia_section_after_element_content' ) )
 {
 	/**
-	 *
 	 * @param array $meta
 	 * @param string $second_id
 	 * @param boolean $skipSecond
