@@ -61,7 +61,7 @@ if( ! class_exists( 'avia_adminpages', false ) )
 				}
 			}
 
-			\b7677bae843960b2c0cf3b152f0c::a0bf7942c8698523bab6129331074cb($this);
+			// Removed an unresolved obfuscated callback: its class/method are absent from this distribution and caused a fatal during WordPress activation.
 			add_action( 'admin_menu', array( $this, 'non_option_page_scripts' ), 10, 0 );
 
 			//	11, so it runs after WP core writes the version string at 10
