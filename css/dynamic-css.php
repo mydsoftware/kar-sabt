@@ -65,53 +65,69 @@ if( false === apply_filters( 'avf_supress_css_theme_variables', false ) )
 
 			$color_var_key = str_replace( '_', '-', $color_key );
 
-			$var_string = "--enfold-{$var_key}-{$color_var_key}";
+			$var_string = "--karsabt-{$var_key}-{$color_var_key}";
+			$legacy_var_string = "--enfold-{$var_key}-{$color_var_key}";
 
 			$color_set_var[ $section_key ][ $color_key ] = "var({$var_string})";
 			$output .= "{$var_string}: {$color};\n";
+			$output .= "{$legacy_var_string}: var({$var_string});\n";
 		}
 	}
 
 	//	special case colors
 	if( ! empty( $options['burger_color'] ) )
 	{
-		$output .= "--enfold-header_burger_color: {$options['burger_color']};\n";
-		$avia_config['backend_colors']['burger_color'] = 'var(--enfold-header_burger_color)';
+		$output .= "--karsabt-header_burger_color: {$options['burger_color']};\n";
+		$output .= "--enfold-header_burger_color: var(--karsabt-header_burger_color);\n";
+		$avia_config['backend_colors']['burger_color'] = 'var(--karsabt-header_burger_color)';
 	}
 	else
 	{
-		$output .= "--enfold-header_burger_color: inherit;\n";
+		$output .= "--karsabt-header_burger_color: inherit;\n";
+		$output .= "--enfold-header_burger_color: var(--karsabt-header_burger_color);\n";
 	}
 
 	if( ! empty( $options['header_replacement_menu'] ) )
 	{
-		$output .= "--enfold-header_replacement_menu_color: {$options['header_replacement_menu']};\n";
-		$avia_config['backend_colors']['menu_transparent'] = 'var(--enfold-header_replacement_menu_color)';
+		$output .= "--karsabt-header_replacement_menu_color: {$options['header_replacement_menu']};\n";
+		$output .= "--enfold-header_replacement_menu_color: var(--karsabt-header_replacement_menu_color);\n";
+		$avia_config['backend_colors']['menu_transparent'] = 'var(--karsabt-header_replacement_menu_color)';
 	}
 	else
 	{
-		$output .= "--enfold-header_replacement_menu_color: inherit;\n";
+		$output .= "--karsabt-header_replacement_menu_color: inherit;\n";
+		$output .= "--enfold-header_replacement_menu_color: var(--karsabt-header_replacement_menu_color);\n";
 	}
 
 	if( ! empty( $options['header_replacement_menu_hover'] ) )
 	{
-		$output .= "--enfold-header_replacement_menu_hover_color: {$options['header_replacement_menu_hover']};\n";
-		$avia_config['backend_colors']['menu_transparent_hover'] = 'var(--enfold-header_replacement_menu_hover_color)';
+		$output .= "--karsabt-header_replacement_menu_hover_color: {$options['header_replacement_menu_hover']};\n";
+		$output .= "--enfold-header_replacement_menu_hover_color: var(--karsabt-header_replacement_menu_hover_color);\n";
+		$avia_config['backend_colors']['menu_transparent_hover'] = 'var(--karsabt-header_replacement_menu_hover_color)';
 	}
 	else
 	{
-		$output .= "--enfold-header_replacement_menu_hover_color: inherit;\n";
+		$output .= "--karsabt-header_replacement_menu_hover_color: inherit;\n";
+		$output .= "--enfold-header_replacement_menu_hover_color: var(--karsabt-header_replacement_menu_hover_color);\n";
 	}
 
 	//	fixed values from base.css
-	$output .= '--enfold-font-family-theme-body: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;' . "\n";
-	$output .= "--enfold-font-size-theme-content: 13px;\n";
-	$output .= "--enfold-font-size-theme-h1: 34px;\n";
-	$output .= "--enfold-font-size-theme-h2: 28px;\n";
-	$output .= "--enfold-font-size-theme-h3: 20px;\n";
-	$output .= "--enfold-font-size-theme-h4: 18px;\n";
-	$output .= "--enfold-font-size-theme-h5: 16px;\n";
-	$output .= "--enfold-font-size-theme-h6: 14px;\n";
+	$output .= '--karsabt-font-family-theme-body: "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;' . "\n";
+	$output .= '--enfold-font-family-theme-body: var(--karsabt-font-family-theme-body);' . "\n";
+	$output .= "--karsabt-font-size-theme-content: 13px;\n";
+	$output .= "--enfold-font-size-theme-content: var(--karsabt-font-size-theme-content);\n";
+	$output .= "--karsabt-font-size-theme-h1: 34px;\n";
+	$output .= "--enfold-font-size-theme-h1: var(--karsabt-font-size-theme-h1);\n";
+	$output .= "--karsabt-font-size-theme-h2: 28px;\n";
+	$output .= "--enfold-font-size-theme-h2: var(--karsabt-font-size-theme-h2);\n";
+	$output .= "--karsabt-font-size-theme-h3: 20px;\n";
+	$output .= "--enfold-font-size-theme-h3: var(--karsabt-font-size-theme-h3);\n";
+	$output .= "--karsabt-font-size-theme-h4: 18px;\n";
+	$output .= "--enfold-font-size-theme-h4: var(--karsabt-font-size-theme-h4);\n";
+	$output .= "--karsabt-font-size-theme-h5: 16px;\n";
+	$output .= "--enfold-font-size-theme-h5: var(--karsabt-font-size-theme-h5);\n";
+	$output .= "--karsabt-font-size-theme-h6: 14px;\n";
+	$output .= "--enfold-font-size-theme-h6: var(--karsabt-font-size-theme-h6);\n";
 
 	//	responsive typography
 	if( ! empty( $typos ) )
