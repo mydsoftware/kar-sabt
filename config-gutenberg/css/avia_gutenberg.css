@@ -64,13 +64,13 @@ body.block-editor-page.avia-advanced-editor-enabled .avia-expanded .avia-builder
 	padding: 70px 0 0 0;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.enfold-force-rtl) .avia-expand-button {
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.karsabt-force-rtl) .avia-expand-button {
 	display: none;
 	right: 30px;
 	bottom: 19px;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.enfold-force-rtl) .avia-template-save-button-container {
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.karsabt-force-rtl) .avia-template-save-button-container {
 	bottom: 16px;
 	right: 25px;
 }
@@ -91,14 +91,14 @@ body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand .ed
 	width: 100%;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.enfold-force-rtl) .avia-expanded #titlediv {
+body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.karsabt-force-rtl) .avia-expanded #titlediv {
 	z-index: 1000;
 	width: calc(100% + 28px);
 	left: -13px;
 	top: -10px;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.enfold-force-rtl) .avia-expanded #titlediv:before {
+body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.karsabt-force-rtl) .avia-expanded #titlediv:before {
 	content: '';
 	width: calc(100% + 30px);
 	height: 79px;
@@ -117,7 +117,7 @@ body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand .av
 	box-shadow: 0 4px 4px 0px rgb(0 0 0 / 10%)
 }
 
-body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.enfold-force-rtl) .avia-expanded #avia-sort-list-dropdown {
+body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.karsabt-force-rtl) .avia-expanded #avia-sort-list-dropdown {
 	top: 191px;
 	right: 50px;
 	left: auto;
@@ -125,7 +125,7 @@ body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not
 	position: fixed;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.enfold-force-rtl) .avia-expanded .avia-hotkey-info {
+body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.karsabt-force-rtl) .avia-expanded .avia-hotkey-info {
 	top: 198px;
 	right: 20px;
 	z-index: 500;
@@ -164,7 +164,7 @@ body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand .av
 	}
 }
 
-body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.enfold-force-rtl) .avia-template-save-button-container {
+body.block-editor-page.avia-advanced-editor-enabled.avia-block-editor-expand:not(.rtl):not(.karsabt-force-rtl) .avia-template-save-button-container {
 	right: 24px;
 }
 
@@ -228,8 +228,8 @@ body.block-editor-page.avia-advanced-editor-enabled .avia_meta_box #titlediv #ti
 	padding: 4px 10px;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.enfold-force-rtl) .avia_layout_builder,
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.enfold-force-rtl) .avia-controll-bar {
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.karsabt-force-rtl) .avia_layout_builder,
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.karsabt-force-rtl) .avia-controll-bar {
 	box-sizing: border-box;
 	left: 0;
 }
@@ -253,12 +253,12 @@ body.block-editor-page.avia-advanced-editor-enabled div#titlewrap+.inside #edit-
 	display: none;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.enfold-force-rtl) .avia-hotkey-info {
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.karsabt-force-rtl) .avia-hotkey-info {
 	top: 68px;
 	right: 25px;
 }
 
-body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.enfold-force-rtl) #avia-sort-list-dropdown {
+body.block-editor-page.avia-advanced-editor-enabled:not(.rtl):not(.karsabt-force-rtl) #avia-sort-list-dropdown {
 	top: 61px;
 	right: 55px;
 }
