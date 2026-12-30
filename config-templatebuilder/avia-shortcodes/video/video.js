@@ -35,7 +35,7 @@
 			}
 		}
 
-		//	allow 3-rd party plugins to hook (see enfold\config-cookiebot\cookiebot.js)
+		//	allow 3-rd party plugins to hook (see Kar-Sabt\config-cookiebot\cookiebot.js)
 		if( window['wp'] && wp.hooks )
 		{
 			allow_continue = wp.hooks.applyFilters( 'aviaCookieConsent_allow_continue', allow_continue );

@@ -3,7 +3,6 @@
 /**
  * Creates a timeline element with milestones that consist of a date, icon or image and text
  * Can be displayed in a vertical order or as a horizontal carousel slider
- *
  * @author tinabillinger
  * @since 4.3
  */
@@ -24,7 +23,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 		static protected $timeline_count = 0;
 
 		/**
-		 *
 		 * @since 4.8.7.5
 		 * @var boolean
 		 */
@@ -37,7 +35,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 		protected $milestone_count;
 
 		/**
-		 *
 		 * @since 4.5.5
 		 * @param AviaBuilder $builder
 		 */
@@ -107,10 +104,8 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -216,7 +211,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -614,7 +608,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Creates the modal popup for a single entry
-		 *
 		 * @since 4.6.4
 		 * @return array
 		 */
@@ -728,7 +721,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -742,7 +734,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 							'name'		=> __( 'Milestone Date', 'avia_framework' ),
 							'desc'		=> __( 'Any format, for example 2024 or May 2024.', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/timeline/#milestone-heading-tags'
 											],
 							'id'		=> 'date',
 							'type'		=> 'input',
@@ -754,7 +745,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 							'name'		=> __( 'Milestone Title', 'avia_framework' ),
 							'desc'		=> __( 'Leave empty for no title.', 'avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/timeline/#milestone-heading-tags'
 											],
 							'id'		=> 'title',
 							'type'		=> 'input',
@@ -972,7 +962,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Return a config array for the nested shortcde
-		 *
 		 * @since 4.6.4
 		 * @param string $nested_shortcode
 		 * @return array
@@ -993,7 +982,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -1020,7 +1008,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Override base class - we have global attributes here
-		 *
 		 * @since 4.8.7
 		 * @return boolean
 		 */
@@ -1031,7 +1018,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -1181,7 +1167,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 		/**
 		 * Create custom stylings for items
 		 * (also called when creating header implicit)
-		 *
 		 * @since 4.8.7
 		 * @param array $args
 		 * @return array
@@ -1359,7 +1344,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -1416,7 +1400,6 @@ if( ! class_exists( 'avia_sc_timeline', false ) )
         }
 
 		/**
-		 *
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename

@@ -165,7 +165,7 @@ display:block;
 
 .single_toggle{
 	width:100%;
-	/* @since 5.6.7 - fixes chrome bug https://kriesi.at/support/topic/bug-in-chrome-for-accordion-toggles/  */
+	/* @since 5.6.7 - fixes chrome bug   */
 	/* float:left; */
 	display: block;
 	margin: 0 0 -2px 0;

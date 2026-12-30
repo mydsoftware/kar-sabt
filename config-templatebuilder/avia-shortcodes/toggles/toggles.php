@@ -1,7 +1,6 @@
 <?php
 /**
  * Accordion and toggles
- *
  * Creates toggles or accordions
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -12,60 +11,51 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 	class avia_sc_toggle extends aviaShortcodeTemplate
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $toggle_id = 1;
 
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $counter = 1;
 
 		/**
-		 *
 		 * @var int
 		 */
 		static protected $initial = 0;
 
 		/**
-		 *
 		 * @var array
 		 */
 		static protected $tags = array();
 
 		/**
 		 * Google search only accepts 1 Tag “FAQPage”
-		 *
 		 * @since 5.0
 		 * @var int
 		 */
 		static protected $faq_count = 0;
 
 		/**
-		 *
 		 * @since 4.8.8
 		 * @var boolean
 		 */
 		protected $in_sc_exec;
 
 		/**
-		 *
 		 * @since 4.9
 		 * @var string
 		 */
 		protected $heading_tag;
 
 		/**
-		 *
 		 * @since 4.9
 		 * @var string
 		 */
 		protected $heading_class;
 
 		/**
-		 *
 		 * @since 4.5.5
 		 * @param AviaBuilder $builder
 		 */
@@ -138,10 +128,8 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -252,7 +240,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -682,7 +669,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Creates the modal popup for a single entry
-		 *
 		 * @since 4.6.4
 		 * @return array
 		 */
@@ -752,7 +738,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Register all templates for the modal group popup
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_modal_group_templates()
@@ -841,7 +826,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 							'name'		=> __( 'For Developers: Custom Toggle ID', 'avia_framework' ),
 							'desc'		=> __( 'Used in links to this toggle. Only latin letters, numbers, dashes and underscores.','avia_framework' ),
 							'docu'		=> [
-												'url'	=> 'https://kriesi.at/documentation/enfold/accordion/#custom-tab-and-toggle-ids-for-prettier-url-hashes'
 											],
 							'id'		=> 'custom_id',
 							'type'		=> 'input',
@@ -883,7 +867,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -904,7 +887,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -1130,7 +1112,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Create custom stylings for items
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -1193,7 +1174,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -1210,7 +1190,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 			$markup_faq = '';
 
-			//	https://kriesi.at/support/topic/google-search-console-error-duplicate-field-faqpage/
 			if( ! empty( $atts['faq_markup'] ) && 0 == avia_sc_toggle::$faq_count )
 			{
 				$markup_faq = avia_markup_helper( array( 'context' => 'faq_section', 'echo' => false ) );
@@ -1241,7 +1220,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Shortcode handler
-		 *
 		 * @param array $atts
 		 * @param string $content
 		 * @param string $shortcodename
@@ -1385,7 +1363,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Returns the data string for the tags
-		 *
 		 * @param string $tags
 		 * @param array $toggle_atts
 		 * @return string
@@ -1417,7 +1394,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 		/**
 		 * Returns the HTML for the sort tags
-		 *
 		 * @param array $toggle_atts
 		 * @return string
 		 */
@@ -1432,7 +1408,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 				/**
 				 * Allow to reorder sorted tags (e.g. in case special characters are not ordered correctly)
-				 *
 				 * @since 5.6.10
 				 * @param array $avia_sc_toggle::$tags
 				 * @param array $toggle_atts
@@ -1442,7 +1417,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 				/**
 				 * Filter first label text
-				 *
 				 * @since ???
 				 * @param string $first_item_text
 				 * @param array $toggle_atts
@@ -1455,7 +1429,6 @@ if( ! class_exists( 'avia_sc_toggle', false ) )
 
 				/**
 				 * Filter toggles separator
-				 *
 				 * @since ???
 				 * @param string $sep
 				 * @param array $toggle_atts

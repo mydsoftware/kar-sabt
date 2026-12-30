@@ -1,7 +1,6 @@
 <?php
 /**
  * Table
- *
  * Creates a data or pricing table
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
@@ -12,13 +11,11 @@ if( ! class_exists( 'avia_sc_table', false ) )
 	class avia_sc_table extends aviaShortcodeTemplate
 	{
 		/**
-		 *
 		 * @var int
 		 */
 		static $table_count = 0;
 
 		/**
-		 *
 		 * @since 4.5.6
 		 * @param AviaBuilder $builder
 		 */
@@ -88,10 +85,8 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Popup Elements
-		 *
 		 * If this function is defined in a child class the element automatically gets an edit button, that, when pressed
 		 * opens a modal window that allows to edit the element properties
-		 *
 		 * @return void
 		 */
 		protected function popup_elements()
@@ -186,7 +181,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Create and register templates for easier maintainance
-		 *
 		 * @since 4.6.4
 		 */
 		protected function register_dynamic_templates()
@@ -330,7 +324,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 		 * Editor Element - this function defines the visual appearance of an element on the AviaBuilder Canvas
 		 * Most common usage is to define some markup in the $params['innerHtml'] which is then inserted into the drag and drop container
 		 * Less often used: $params['data'] to add data attributes, $params['class'] to modify the className
-		 *
 		 * @param array $params			holds the default values for $content and $args.
 		 * @return array				usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -343,7 +336,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 		/**
 		 * Editor Sub Element - this function defines the visual appearance of an element that is displayed within a modal window and on click opens its own modal window
 		 * Works in the same way as Editor Element
-		 *
 		 * @param array $params		holds the default values for $content and $args.
 		 * @return array			usually holds an innerHtml key that holds item specific markup.
 		 */
@@ -361,7 +353,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Create custom stylings
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -410,7 +401,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Create custom stylings for items
-		 *
 		 * @since 4.8.4
 		 * @param array $args
 		 * @return array
@@ -421,12 +411,9 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 			/**
 			 * !!!!!!!!!!!!!!!!!
-			 *
 			 * Currently not used as we have no styling for row elements at the moment.
 			 * Ýou have to separate av_row and av_cell shortcodes here as both are called when creating the header.
-			 *
 			 * This also needs a refactor of get_element_styles() and the main shortcode handler.
-			 *
 			 * @since 4.8.4
 			 */
 
@@ -435,7 +422,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Create stylings for "Pricing Table"
-		 *
 		 * @since 4.8.4
 		 * @param array $result
 		 */
@@ -470,7 +456,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Create stylings for "Tabular Data Table"
-		 *
 		 * @since 4.8.4
 		 * @param array $result
 		 */
@@ -509,7 +494,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Frontend Shortcode Handler
-		 *
 		 * @param array $atts array of attributes
 		 * @param string $content text within enclosing form of shortcode element
 		 * @param string $shortcodename the shortcode found, when == callback name
@@ -543,7 +527,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * resort the array so that its easier to do a liststlye output when using pricing tables
-		 *
 		 * @param array $table_rows
 		 * @return array
 		 */
@@ -566,7 +549,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Pricing table uses unordered lists to display the table structure
-		 *
 		 * @param array $atts
 		 * @param array $meta
 		 * @param string $element_id
@@ -643,7 +625,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 
 		/**
 		 * Data table uses the real table html tag to display its structure
-		 *
 		 * @param array $atts
 		 * @param array $meta
 		 * @param string $element_id
@@ -700,7 +681,6 @@ if( ! class_exists( 'avia_sc_table', false ) )
 					if( $row_attributes['row_style'] == 'avia-heading-row' && $cell_attributes['col_style'] == 'avia-desc-col' )
 					{
 						//fixes issues like
-						//https://kriesi.at/support/topic/display-of-a-table-displays-wron-headlines-on-mobile/.
 
 						$responsive_style_nth_modifier = 0;
 					}
