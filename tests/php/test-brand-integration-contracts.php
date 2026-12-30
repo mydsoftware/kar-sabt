@@ -31,6 +31,10 @@ foreach ( array( 'entypo-fontello-karsabt.woff2', 'entypo-fontello-karsabt.woff'
 	kar_sabt_assert( is_readable( $font_dir . '/' . $font_file ), "Kar-Sabt font asset exists: {$font_file}" );
 }
 
+
+$admin_pages = kar_sabt_read( 'framework/php/class-adminpages.php' );
+kar_sabt_assert( strpos( $admin_pages, 'b7677bae843960b2c0cf3b152f0c' ) === false, 'Undefined obfuscated callback removed from admin bootstrap' );
+
 $builder = kar_sabt_read( 'config-templatebuilder/avia-template-builder/php/class-template-builder.php' );
 kar_sabt_assert( strpos( $builder, 'entypo-fontello-karsabt' ) !== false, 'Template Builder references the Kar-Sabt font family' );
 
