@@ -3,7 +3,7 @@
 تاریخ به‌روزرسانی: ۱۴۰۵/۱۰/۰۹  
 مخزن: `mydsoftware/kar-sabt`  
 شاخه توسعه: `phase-2/kar-sabt-rebrand`  
-آخرین commit ثبت‌شده در این نوبت: `29e0ddea5c2b2de238b355ade550257d8394e8a6`
+آخرین commit ثبت‌شده در این نوبت: `443416126292c29fbcecddf01a1899a5c0d41037`
 
 ## ۱. مرزبندی قطعی فازها
 
@@ -39,6 +39,7 @@
 | فایل‌های تنظیمات و رابط صفحه‌ساز | متن‌های نمایشی باقی‌مانده در فایل‌های `config/meta.php`، `javascript_strings.php`، `class-custom-layout.php`، `class-shortcode-parser.php`، `class-popup-templates.php` و `class-modal-elements.php` اصلاح شدند. |
 | فایل‌های Shortcode | متن‌های نمایشی در ماژول‌های Leaflet، Audio Player، Custom Layout، Blog، Menu، Section، Video، Google Maps، Contact و Comments اصلاح شدند. |
 | `config-woocommerce/config.php` و `config-356.php` | متن‌های توضیحی نمایشی باقیمانده اصلاح شدند. |
+| `config-events-calendar/event-mod-css-dynamic.php`، `event-mod.css` و `event-mod.min.css` | selectorهای پوسته از `tribe-theme-enfold` به `tribe-theme-kar-sabt` تغییر کردند تا با slug جدید پوسته هماهنگ باشند. |
 | `config-templatebuilder/avia-shortcodes/chart/chart.js` | پیام‌های کنسول با نام Kar-Sabt هماهنگ شدند. |
 
 تمام تغییرات فوق روی شاخه توسعه اعمال شده‌اند؛ شناسه‌های Avia در این اصلاحات تغییر داده نشده‌اند.
@@ -62,7 +63,7 @@
 
 ### ۴.۲. کلاس یکپارچه‌سازی The Events Calendar
 
-کلاس CSS `tribe-theme-enfold` هنوز در فایل‌های استایل رویدادها دیده می‌شود. چون این selector به یکپارچه‌سازی افزونه ثالث مربوط است، پیش از تغییر باید مشخص شود افزونه The Events Calendar آن را چگونه تولید یا مصرف می‌کند. تا آن زمان دست‌نخورده باقی می‌ماند تا سازگاری تقویم رویدادها خراب نشود.
+کلاس CSS به `tribe-theme-kar-sabt` تغییر یافت. بررسی مستندات فنی The Events Calendar نشان می‌دهد این افزونه کلاس پوسته را بر اساس مقدار theme/template slug به body اضافه می‌کند؛ بنابراین selector باید با slug جدید کارثبت هماهنگ باشد. این تغییر در سه فایل CSS/PHP مربوط به استایل رویدادها اعمال شد. آزمون runtime افزونه در WordPress هنوز لازم است.
 
 ### ۴.۳. پیوندها و انتساب‌های قدیمی Kriesi
 
@@ -117,7 +118,7 @@
 
 1. تعیین تکلیف Block IDs و assetهای مفقود با حفظ محتوای قدیمی.
 2. تکمیل پاک‌سازی پیوندها و انتساب‌های Kriesi و سایر متن‌های نمایشی/metadata.
-3. بررسی سازگاری و تصمیم نهایی درباره `tribe-theme-enfold`.
+3. اجرای smoke test افزونه The Events Calendar با slug جدید پوسته.
 4. اسکن نهایی مسیرها و محتوای همه فایل‌های متنی شاخه.
 5. اجرای مجدد PHP lint، JS syntax و Build روی آخرین commit.
 6. تست نصب/فعال‌سازی و smoke test افزونه‌ها در محیط WordPress.
