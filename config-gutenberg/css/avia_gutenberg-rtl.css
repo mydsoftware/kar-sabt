@@ -1,3 +1,4 @@
+/*
 	Backend CSS for Block Editor
 
     Created on : 15.10.2018, 15:32:20
@@ -123,6 +124,7 @@ body.block-editor-page.avia-advanced-editor-enabled .edit-post-meta-boxes-area #
     display: none;
 }
 
+/*
  *	Hide gutenberg elements when editing the pretty permalink
  */
 body.block-editor-page.avia-edit-permalink .edit-post-layout .editor-block-list__layout,
