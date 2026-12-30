@@ -2848,7 +2848,7 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 
 	//						'error' | 'warning' | 'update' | 'fatal_error' | 'success'
 
-			$head = __( 'Enfold Shortcode Parser Info Panel', 'avia_framework' );
+			$head = __( 'Kar-Sabt Shortcode Parser Info Panel', 'avia_framework' );
 
 			$out .=		"[av_heading heading='{$head}' tag='h2' style='blockquote modern-quote' size='' subheading_active='subheading_below' subheading_size='15' padding='10' color='' custom_font='' av-medium-font-size-title='' av-small-font-size-title='' av-mini-font-size-title='' av-medium-font-size='' av-small-font-size='' av-mini-font-size='' custom_class='' admin_preview_bg='']";
 			$out .=			__( 'Finds problems in the shortcode structure of this page that may break the layout.', 'avia_framework' );
@@ -2858,7 +2858,7 @@ if( ! class_exists( 'ShortcodeParser', false ) )
 			switch( $active )
 			{
 				case 'active':
-					$current = __( 'Enfold Advanced Layout Editor enabled', 'avia_framework' );
+					$current = __( 'Kar-Sabt Advanced Layout Editor enabled', 'avia_framework' );
 					$keys = array(
 									'_alb_shortcode_status_clean_data',
 									'_alb_shortcode_status_content',
