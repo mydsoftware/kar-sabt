@@ -80,3 +80,7 @@ console.log('Brand scan summary: ' + JSON.stringify({
 for (const item of review) {
   console.log('REVIEW ' + item.token + ' ' + item.path + ':' + item.line + ' ' + item.excerpt);
 }
+
+if (process.argv.includes('--strict') && review.length > 0) {
+  process.exitCode = 1;
+}
