@@ -1930,8 +1930,8 @@ $key .widget_display_stats dd{
 /**
  * filter to plug in, in case a plugin/extension/config file wants to make use of it
  *
- * @used_by		enfold\config-events-calendar\event-mod-css-dynamic.php			10
- * @used_by		enfold\config-woocommerce\woocommerce-mod-css-dynamic.php		10
+ * @used_by		Kar-Sabt\config-events-calendar\event-mod-css-dynamic.php			10
+ * @used_by		Kar-Sabt\config-woocommerce\woocommerce-mod-css-dynamic.php		10
  * @used_by		Avia_WC_Block_Editor											10
  * @since ???
  * @param string $output
@@ -2038,8 +2038,8 @@ if( ! empty( $quick_css ) )
 
 
 /**
- * @used_by		functions-enfold.php	avia_generate_grid_dimension()
- * @used_by		functions-enfold.php	avia_framed_layout()
+ * @used_by		functions-karsabt.php	avia_generate_grid_dimension()
+ * @used_by		functions-karsabt.php	avia_framed_layout()
  */
 do_action( 'ava_generate_styles', $options, $color_set, $styles );
 
