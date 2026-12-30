@@ -1,0 +1,43 @@
+name: Kar-Sabt Phase 3 Brand Audit
+
+on:
+  push:
+    branches:
+      - phase-2/kar-sabt-rebrand
+    paths:
+      - '.github/workflows/phase-3-brand-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audited branch
+        uses: actions/checkout@v4
+        with:
+          ref: phase-2/kar-sabt-rebrand
+          fetch-depth: 1
+
+      - name: Scan tracked repository content
+        shell: bash
+        run: |
+          set +e
+          echo "=== AUDIT COMMIT ==="
+          git rev-parse HEAD
+          echo "=== EXACT LEGACY BRAND MATCHES ==="
+          git grep -a -n -i -E 'Enfold|Kriesi|kriesi[.]at|ThemeForest|Envato|Zhaket|zhaket[.]ir' HEAD -- . > /tmp/brand-hits.txt
+          rc=$?
+          if [ -s /tmp/brand-hits.txt ]; then
+            wc -l /tmp/brand-hits.txt
+            cat /tmp/brand-hits.txt
+          else
+            echo "NO_MATCHES"
+          fi
+          echo "=== LEGACY BRAND FILE/PATH NAMES ==="
+          git ls-tree -r --name-only HEAD | grep -i -E 'enfold|kriesi|themeforest|envato|zhaket' || echo "NO_PATH_MATCHES"
+          echo "=== ATTRIBUTION AND LICENSE MARKERS ==="
+          git grep -a -n -i -E 'theme by|developed by|created by|powered by|copyright|all rights reserved|license' HEAD -- '*.php' '*.js' '*.css' '*.html' '*.md' '*.txt' '*.xml' '*.svg' '*.po' '*.pot' | head -n 500 || true
+          echo "=== SCAN COMPLETE ==="
