@@ -243,7 +243,7 @@ if( ! class_exists( 'Avia_Config_LayerSlider', false ) )
 									'std'		=> '',
 									'no_first'	=> true,
 									'subtype'	=> array(
-														__( 'Use Enfold default settings (recommended)', 'avia_framework' )				=> '',
+														__( 'Use Kar-Sabt default settings (recommended)', 'avia_framework' )				=> '',
 														__( 'Individually set all options in Layerslider options', 'avia_framework' )	=> 'layerslider'
 													)
 							);
