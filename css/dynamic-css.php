@@ -1,11 +1,14 @@
 <?php
+/*
  * ATTENTION: Changes to this file will only be visible in your frontend after you have re-saved your Themes Styling Page
  * ==========
+ *
  * @since 5.7 refactored to support var() instead of fixed color values
  */
 if( ! defined( 'ABSPATH' ) ) {  exit;  }    // Exit if accessed directly
 
 
+/*
 This file holds ALL color information of the theme that is applied with the styling backend admin panel.
 It is recommended to not edit this file, instead create new styles in custom.css and overwrite the styles within this file
 
@@ -33,6 +36,7 @@ $color_set_var = null;
 
 /**
  * Add theme options colors as CSS variables
+ *
  * @since 5.2
  * @param boolean $supress_variables
  * @return boolean
@@ -141,6 +145,7 @@ if( false === apply_filters( 'avf_supress_css_theme_variables', false ) )
 
 	/**
 	 * before :root is closed - intended to add additional var defs
+	 *
 	 * @since 5.7
 	 * @param string $output
 	 * @return string
@@ -157,6 +162,7 @@ $avia_config['backend_colors']['color_set_var'] = $color_set_var;
 
 /**
  * :root is closed - intended to add :root e.g. wrapped in media query
+ *
  * @since 5.7
  * @param string $output
  * @return string
@@ -1923,8 +1929,9 @@ $key .widget_display_stats dd{
 
 /**
  * filter to plug in, in case a plugin/extension/config file wants to make use of it
- * @used_by		Kar-Sabt\config-events-calendar\event-mod-css-dynamic.php			10
- * @used_by		Kar-Sabt\config-woocommerce\woocommerce-mod-css-dynamic.php		10
+ *
+ * @used_by		enfold\config-events-calendar\event-mod-css-dynamic.php			10
+ * @used_by		enfold\config-woocommerce\woocommerce-mod-css-dynamic.php		10
  * @used_by		Avia_WC_Block_Editor											10
  * @since ???
  * @param string $output
@@ -2031,8 +2038,8 @@ if( ! empty( $quick_css ) )
 
 
 /**
- * @used_by		functions-karsabt.php	avia_generate_grid_dimension()
- * @used_by		functions-karsabt.php	avia_framed_layout()
+ * @used_by		functions-enfold.php	avia_generate_grid_dimension()
+ * @used_by		functions-enfold.php	avia_framed_layout()
  */
 do_action( 'ava_generate_styles', $options, $color_set, $styles );
 
