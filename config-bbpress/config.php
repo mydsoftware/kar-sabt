@@ -300,7 +300,7 @@ if( ! function_exists( 'avia_bbpress_before_page_in_footer_compile' ) )
 		}
 
 		/**
-		 * https://kriesi.at/support/topic/bbpress-enfold-custom-footer-issue/#post-1195677
+		 * Compatibility note: restore the_content filters on bbPress pages.
 		 *
 		 * @since 4.7.4.1
 		 */
