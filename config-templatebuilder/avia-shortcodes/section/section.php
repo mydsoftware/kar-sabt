@@ -495,7 +495,7 @@ if( ! class_exists( 'avia_sc_section', false ) )
 			$c = array(
 						array(
 							'name'		=> __( 'Section Colors', 'avia_framework' ),
-							'desc'		=> __( 'Color schemes are set in Enfold > General Styling.', 'avia_framework' ) .
+							'desc'		=> __( 'Color schemes are set in Kar-Sabt > General Styling.', 'avia_framework' ) .
 												' <a target="_blank" href="' . admin_url( 'admin.php?page=avia#goto_styling' ) . '">' . __( 'Open General Styling', 'avia_framework' ) . '</a>',
 							'id'		=> 'color',
 							'type'		=> 'select',
