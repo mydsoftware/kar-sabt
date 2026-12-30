@@ -25,8 +25,8 @@ var aviaJS = aviaJS || {};
 			{
 				/**
 				 * Solution provided by Jan Thiel
-				 * see https://kriesi.at/support/topic/cookiebot-support-feature-request-with-patch/
-				 * see https://github.com/KriesiMedia/Enfold-Feature-Requests/issues/91
+				 * Community implementation reference.
+				 * Cookiebot consent integration.
 				 *
 				 * Check if user has accepted marketing cookies in Cookiebot
 				 */
